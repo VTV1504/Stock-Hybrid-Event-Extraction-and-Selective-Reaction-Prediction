@@ -1,0 +1,39 @@
+# Local credentials and runtime environments
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Reproducible compilation and temporary runtime outputs
+*.aux
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.synctex.gz
+*.tmp
+*.bak
+/tmp/
+/paper_ieee/layout_audit/build-*/
+/camera_ready/build/
+/camera_ready/round1_checkpoint/build/
+
+# Keep research PDFs, bibliography output, models and datasets trackable.

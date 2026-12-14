@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "PVT",
+      "exchange": "HoSE",
+      "company_name": "Tổng Công ty Cổ phần Vận tải Dầu khí (PVTrans)",
+      "event_type": "rights_issue",
+      "event_description": "PVTrans lên kế hoạch phát hành gần 47 triệu cổ phiếu trả cổ tức cho cổ đông với tỷ lệ thực hiện quyền 100:10.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": "100:10",
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

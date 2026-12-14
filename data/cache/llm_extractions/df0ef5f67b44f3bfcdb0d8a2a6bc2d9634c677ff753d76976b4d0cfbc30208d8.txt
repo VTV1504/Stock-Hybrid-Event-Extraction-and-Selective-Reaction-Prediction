@@ -1,0 +1,20 @@
+{
+  "events": [
+    {
+      "ticker": "MSH",
+      "exchange": "HoSE",
+      "company_name": "CTCP May Sông Hồng",
+      "event_type": "cash_dividend",
+      "event_description": "Chi trả cổ tức đợt 2 năm 2025 bằng tiền mặt với tỷ lệ 10%.",
+      "announcement_date": "2026-04-25",
+      "record_date": "2026-05-19",
+      "payment_date": "2026-06-10",
+      "cash_dividend_rate": 0.10,
+      "cash_dividend_per_share": 1000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

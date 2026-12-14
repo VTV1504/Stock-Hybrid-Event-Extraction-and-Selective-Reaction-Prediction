@@ -1,0 +1,6 @@
+stage,definition,eligible_rows,members,excess_rows_keep_first,groups
+articles,exact URL,1596,0,0,0
+articles,literal article text,1596,0,0,0
+recovered_events,identical exported event except id,7035,0,0,0
+recovered_events,coarse identity; parseable dates only,3154,2284,1537,747
+modeling_rows,coarse identity,2470,1961,1444,517

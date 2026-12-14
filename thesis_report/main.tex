@@ -1,0 +1,165 @@
+\documentclass[12pt, a4paper, onecolumn]{book}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[left=4cm, right=2cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[numbers]{natbib}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{emptypage}
+\usepackage{subcaption}
+\usepackage{tablefootnote}
+\usepackage[T1]{fontenc}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+% Set line spacing to 1.5
+\onehalfspacing
+
+% Configure listings
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    breaklines=true,
+    breakatwhitespace=true,
+    showstringspaces=false,
+    language=Python,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny,
+    stepnumber=1
+}
+
+% Configure hyperref
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=black,
+    bookmarksnumbered=true
+}
+
+% Configure page style
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[RE,LO]{}
+\fancyhead[LE,RO]{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% Title
+\title{LLM-Assisted Event-Based Stock Price Reaction Prediction for Vietnamese Corporate Actions}
+\author{}
+\date{2024}
+
+\begin{document}
+
+% Title Page
+\begin{titlepage}
+\begin{center}
+
+\textsc{\large \textcolor{black}{\textbf{HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY }}}\\[0.5cm]
+
+{\huge \Large \uppercase{School of Information Communication Technology} \\[1cm] }
+
+\includegraphics[scale=0.13]{logo-soict-hust-1.png}\\[1cm]
+\textsc{\Large \textbf{Bachelor Thesis Report:}}\\[0.4cm]	
+
+\rule{\linewidth}{0.7mm} \\[0.4cm]
+{ \huge \bfseries\color{black!70!black} LLM-Assisted Event-Based Stock Price Reaction Prediction for Vietnamese Corporate Actions  \\[0.4cm] }
+\rule{\linewidth}{0.7mm} \\[1cm]
+
+\color{black!80!black}{\large \textbf{Supervised by:}}\\[0.6cm]
+
+\begin{tabular}{l}
+\large  Assoc. Prof. Dr. Cao Tuan Dung
+\end{tabular}
+\\[1cm]
+
+\color{black!80!black}{\large \textbf{Student in-charge:}}\\[0.6cm]
+\color{black}
+\begin{tabular}{l}
+
+\large Vo Thanh Vinh - 20226074 \\[0.4cm]
+
+\end{tabular}
+
+\vfill
+\vfill
+{\large \color{black!80!black}{\textbf{Hanoi - Vietnam}}\\[0.2cm] \color{blue!90!black}June 2026}
+
+\end{center}
+\end{titlepage}
+\setstretch{1.5}
+
+% Abstract
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+This thesis presents a framework for predicting Vietnamese stock price reactions to corporate actions using event-driven methodology combined with large language model (LLM) assisted information extraction. The primary contribution is demonstrating that predictive signals are not uniformly distributed across all events; rather, they are concentrated in specific event-type and market-regime subsets.
+
+The work develops a complete pipeline encompassing event extraction from Vietnamese financial news, real OHLCV price collection, event-window construction, abnormal-return labeling, feature engineering, and selective prediction modeling. The final experiments evaluate Logistic Regression, Random Forest, LightGBM, and XGBoost across T+1, T+3, T+7, and T+10 horizons, five event groups, and two split strategies. The pooled all-event time-split results remain moderate, while random-split subset experiments reveal stronger separability in regimes such as rights issues, cash dividends, mixed events under bearish pretrend, and bearish-pretrend events.
+
+The results support a selective prediction interpretation rather than a universal stock-direction prediction claim. High subset accuracies are reported with split-type and sample-size caveats, and the framework explicitly distinguishes out-of-time generalization evidence from exploratory high-signal-zone discovery.
+
+\textit{Keywords:} event study, corporate actions, LLM information extraction, selective prediction, abnormal returns, Vietnamese stock market
+
+% Acknowledgements
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+
+I would like to express my sincere gratitude to my supervisor, Assoc. Prof. Dr. Cao Tuan Dung, for his guidance, feedback, and encouragement throughout the development of this thesis. His academic direction and constructive comments helped me clarify the research problem, refine the experimental design, and present the results in a careful and responsible manner.
+
+I am also grateful for the opportunity to work on a research topic that combines financial data analysis, natural language processing, and machine learning. The process of building the event-based prediction pipeline, validating the data, and interpreting the experimental results has been an important learning experience.
+
+\vfill
+
+\begin{flushright}
+\begin{tabular}{c}
+\rule{7cm}{0.4pt} \\
+Supervisor's Signature and Full Name \\
+\vspace{0.6cm}\\
+Assoc. Prof. Dr. Cao Tuan Dung
+\end{tabular}
+\end{flushright}
+
+\clearpage
+
+% Table of Contents
+\tableofcontents
+
+% Main Chapters
+\include{chapters/chapter1_introduction}
+\include{chapters/chapter2_theoretical_background}
+\include{chapters/chapter3_research_methodology}
+\include{chapters/chapter4_proposed_framework}
+\include{chapters/chapter5_experimental_setup}
+\include{chapters/chapter6_results_and_discussion}
+\include{chapters/chapter7_conclusion}
+
+% Appendices
+\appendix
+\include{appendices/appendix_a_event_schema}
+\include{appendices/appendix_b_feature_list}
+\include{appendices/appendix_c_dataset_statistics}
+\include{appendices/appendix_d_hyperparameters}
+\include{appendices/appendix_e_additional_results}
+
+% References
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

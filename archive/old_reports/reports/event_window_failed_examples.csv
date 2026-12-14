@@ -1,0 +1,16 @@
+event_id,ticker,event_type,validation_status,ex_right_date,parsed_ex_right_date,adjusted_event_date,adjustment_direction,failure_reason,source_url
+0,NHT,mixed_dividend,valid,2026-05-22,2026-05-22,2026-05-20,previous_trading_day,close_a_plus_3_missing,https://cafef.vn/so-sanh-voi-lai-suat-ngan-hang-ndt-tim-doanh-nghiep-tra-co-tuc-tien-mat-cao-188260520140846083.chn
+1,NHT,mixed_dividend,valid,2026-05-22,2026-05-22,2026-05-20,previous_trading_day,close_a_plus_3_missing,https://cafef.vn/so-sanh-voi-lai-suat-ngan-hang-ndt-tim-doanh-nghiep-tra-co-tuc-tien-mat-cao-188260520140846083.chn
+2,VEA,mixed_dividend,warning,,,,,ex_right_date_parse_fail,https://cafef.vn/so-sanh-voi-lai-suat-ngan-hang-ndt-tim-doanh-nghiep-tra-co-tuc-tien-mat-cao-188260520140846083.chn
+3,VEA,mixed_dividend,warning,,,,,ex_right_date_parse_fail,https://cafef.vn/so-sanh-voi-lai-suat-ngan-hang-ndt-tim-doanh-nghiep-tra-co-tuc-tien-mat-cao-188260520140846083.chn
+4,TOW,mixed_dividend,warning,2026-05-26,2026-05-26,2026-05-20,previous_trading_day,close_a_plus_3_missing,https://cafef.vn/mot-doanh-nghiep-chuan-bi-lan-chot-co-tuc-30-bang-tien-mat-18826051922121562.chn
+5,TOW,mixed_dividend,valid,2026-05-26,2026-05-26,2026-05-20,previous_trading_day,close_a_plus_3_missing,https://cafef.vn/mot-doanh-nghiep-chuan-bi-lan-chot-co-tuc-30-bang-tien-mat-18826051922121562.chn
+6,TOW,cash_dividend,valid,2026-05-26,2026-05-26,2026-05-20,previous_trading_day,close_a_plus_3_missing,https://cafef.vn/mot-doanh-nghiep-chuan-bi-lan-chot-co-tuc-30-bang-tien-mat-18826051922121562.chn
+15,ACB,mixed_dividend,warning,,,,,ex_right_date_parse_fail,https://cafef.vn/tuan-toi-hai-ngan-hang-tu-nhan-lon-nhat-he-thong-chot-quyen-nhan-co-tuc-tien-mat-188260517084912186.chn
+16,SHB,mixed_dividend,warning,,,,,ex_right_date_parse_fail,https://cafef.vn/tuan-toi-hai-ngan-hang-tu-nhan-lon-nhat-he-thong-chot-quyen-nhan-co-tuc-tien-mat-188260517084912186.chn
+17,VIB,mixed_dividend,warning,,,,,ex_right_date_parse_fail,https://cafef.vn/tuan-toi-hai-ngan-hang-tu-nhan-lon-nhat-he-thong-chot-quyen-nhan-co-tuc-tien-mat-188260517084912186.chn
+486,VCI,rights_issue,invalid,2026-03-26,2026-03-26,,,validation_status_not_usable,https://cafef.vn/chung-khoan-vietcap-chot-ngay-thanh-toan-co-tuc-dot-2-nam-2025-cho-co-dong-188260325093407494.chn
+1586,HPP,mixed_dividend,invalid,2025-06-04,2025-06-04,,,validation_status_not_usable,https://cafef.vn/lich-chot-quyen-co-tuc-2-6-6-6-co-tuc-tien-mat-cao-nhat-20-mot-cong-ty-chung-khoan-chot-tra-co-tuc-43-bang-co-phieu-188250531232235696.chn
+1587,HPP,rights_issue,invalid,2025-06-04,2025-06-04,,,validation_status_not_usable,https://cafef.vn/lich-chot-quyen-co-tuc-2-6-6-6-co-tuc-tien-mat-cao-nhat-20-mot-cong-ty-chung-khoan-chot-tra-co-tuc-43-bang-co-phieu-188250531232235696.chn
+1588,HPP,rights_issue,invalid,2025-06-04,2025-06-04,,,validation_status_not_usable,https://cafef.vn/lich-chot-quyen-co-tuc-2-6-6-6-co-tuc-tien-mat-cao-nhat-20-mot-cong-ty-chung-khoan-chot-tra-co-tuc-43-bang-co-phieu-188250531232235696.chn
+1745,ACB,mixed_dividend,invalid,2025-05-23,2025-05-23,,,validation_status_not_usable,https://cafef.vn/mot-ngan-hang-sap-lan-chot-tra-co-tuc-25-bang-ca-tien-mat-va-co-phieu-188250514163747435.chn

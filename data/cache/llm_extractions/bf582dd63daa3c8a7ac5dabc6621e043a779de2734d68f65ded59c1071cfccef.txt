@@ -1,0 +1,16 @@
+{
+  "events": [
+    {
+      "ticker": "PGS",
+      "exchange": "HNX",
+      "company_name": "CTCP Kinh doanh Khí miền Nam",
+      "event_type": "cash_dividend",
+      "event_description": "Công ty công bố chi trả cổ tức tiền mặt 20% cho cổ đông.",
+      "announcement_date": "2026-05-11",
+      "ex_right_date": "2026-05-08",
+      "payment_date": "2026-05-19",
+      "cash_dividend_per_share": 2000,
+      "confidence": 1.0
+    }
+  ]
+}

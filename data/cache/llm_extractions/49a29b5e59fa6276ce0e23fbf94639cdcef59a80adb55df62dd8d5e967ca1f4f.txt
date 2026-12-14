@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "VGR",
+      "exchange": "UPCoM",
+      "company_name": "CTCP Cảng Xanh Vip",
+      "event_type": "cash_dividend",
+      "event_description": "Công bố ngày đăng ký cuối cùng để chi trả cổ tức tiền mặt đợt 2/2025.",
+      "announcement_date": null,
+      "ex_right_date": "2026-04-08",
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": 0.35,
+      "cash_dividend_per_share": 3500,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+model,candidate_id,fold,score
+logistic_regression,C=0.1,train_before_2022_validate_2022,0.542732716385411
+logistic_regression,C=0.1,train_before_2023_validate_2023,0.4333791208791209
+logistic_regression,C=1.0,train_before_2022_validate_2022,0.5528529717424655
+logistic_regression,C=1.0,train_before_2023_validate_2023,0.5085851648351648

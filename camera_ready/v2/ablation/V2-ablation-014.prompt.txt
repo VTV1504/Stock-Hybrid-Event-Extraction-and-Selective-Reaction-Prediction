@@ -1,0 +1,48 @@
+Bạn là bộ trích xuất dữ liệu sự kiện tài chính từ tin tức tiếng Việt.
+Chỉ trả về JSON hợp lệ. Không markdown. Không giải thích. Không thêm text ngoài JSON.
+
+Sự kiện cần nhận diện: cổ tức tiền mặt, cổ tức cổ phiếu, cổ tức hỗn hợp, quyền mua, chào bán/phát hành thêm cho cổ đông hiện hữu.
+Nếu bài có nhiều mã cổ phiếu, trả nhiều phần tử trong mảng events.
+Nếu không có sự kiện phù hợp, trả đúng: {"events": []}
+Không dự đoán giá cổ phiếu. Không phân tích cảm xúc.
+Chỉ lấy thông tin tường minh; không chắc thì điền null và giảm confidence.
+Mỗi event phải có ticker nếu văn bản có mã cổ phiếu. Nếu không xác định được ticker cho event thì không trả event đó, hoặc chỉ trả với confidence rất thấp.
+
+event_type chỉ được là: cash_dividend, stock_dividend, mixed_dividend, rights_issue, public_offering, unknown.
+Ngày dùng YYYY-MM-DD hoặc null. 25% -> 0.25. 2.500 đồng/cp -> 2500.
+
+Schema bắt buộc:
+{
+  "events": [
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": null,
+      "event_type": "unknown",
+      "event_description": null,
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.0
+    }
+  ]
+}
+
+Tiêu đề: Nhơn Trạch 2 (NT2) chuẩn bị chi hơn 430 tỷ trả cổ tức, PV Power sắp "bỏ túi" gần 260 tỷ đồng
+URL nguồn: https://cafef.vn/nhon-trach-2-nt2-chuan-bi-chi-hon-430-ty-tra-co-tuc-pv-power-sap-bo-tui-gan-260-ty-dong-188230907174040997.chn
+
+Văn bản:
+Nhơn Trạch 2 (NT2) chuẩn bị chi hơn 430 tỷ trả cổ tức, PV Power sắp "bỏ túi" gần 260 tỷ đồng
+Tỷ lệ cổ tức chi trả là 15%, tương ứng cổ đông sở hữu mỗi 1 cổ phiếu sẽ nhận về 1.500 đồng.
+Ngày 15/9 tới đây, CTCP Điện lực Dầu khí Nhơn Trạch 2 (mã: NT2) sẽ chốt danh sách cổ động để thực hiện chi trả cổ tức bằng tiền mặt còn lại năm 2022. Tỷ lệ chi trả là 15%, tương ứng cổ đông sở hữu mỗi 1 cổ phiếu sẽ nhận về 1.500 đồng. Thời gian thanh toán dự kiến là 29/9.
+Với gần 288 triệu cổ phiếu đang lưu hành, ước tính NT2 sẽ chi ra khoảng 432 tỷ đồng để thực hiện trả cổ tức cho cổ đông. Trước đó, trong tháng 3/2023, NT2 đã chi trả cổ tức đợt 1/2022 bằng tiền với tỷ lệ 10%. Hoàn tất, NT2 sẽ ghi nhận mức cổ tức cho năm 2022 là 25% bằng tiền mặt, tương ứng chi khoảng 719 tỷ đồng.
+Theo danh sách cổ đông, hiện Tổng Công ty Điện lực Dầu khí Việt Nam (PV Power, mã: POW) là cổ đông lớn nhất tại NT2 với việc nắm hơn 59% vốn. Như vậy sắp tới POW sẽ nhận về khoảng 257 tỷ đồng tiền cổ tức.
+Về tình hình kinh doanh , doanh thu thuần trong 6 tháng đầu năm của NT2 đạt đạt 4.366 tỷ đồng, giảm 7% so với cùng kỳ do hoạt động sản xuất điện không khả quan. Giá vốn giảm chậm khiến lợi nhuận sau thuế giảm tới 28% xuống mức 378 tỷ đồng. So với kế hoạch, sau nửa đầu năm 2023, NT2 đã thực hiện được 53% mục tiêu doanh thu và 80% mục tiêu lợi nhuận cả năm.
+Trên thị trường chứng khoán, đóng cửa phiên 7/9, thị giá cổ phiếu NT2 đạt 28.750 đồng/cp.
+Source publication date: 2023-09-07

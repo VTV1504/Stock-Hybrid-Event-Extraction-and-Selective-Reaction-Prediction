@@ -1,0 +1,72 @@
+{
+  "events": [
+    {
+      "ticker": "LPB",
+      "exchange": "HOSE",
+      "company_name": "Ngân hàng TMCP Lộc Phát Việt Nam",
+      "event_type": "cash_dividend",
+      "event_description": "Chia cổ tức bằng tiền mặt với tỷ lệ 30%, tương ứng cổ đông sở hữu 1 cổ phiếu sẽ được nhận 3.000 đồng.",
+      "announcement_date": null,
+      "ex_right_date": "2025-05-14",
+      "record_date": null,
+      "payment_date": "2025-05-25",
+      "cash_dividend_rate": 0.3,
+      "cash_dividend_per_share": 3000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "HPG",
+      "exchange": "HOSE",
+      "company_name": "Công ty Cổ phần Tập đoàn Hòa Phát",
+      "event_type": "cash_dividend",
+      "event_description": "Trả cổ tức bằng tiền mặt với tỷ lệ 5%, tương ứng cổ đông sở hữu mỗi một cổ phiếu sẽ nhận về 500 đồng.",
+      "announcement_date": "2026-05-12",
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": "2026-06-03",
+      "cash_dividend_rate": 0.05,
+      "cash_dividend_per_share": 500,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "SIP",
+      "exchange": "HOSE",
+      "company_name": "CTCP Đầu tư Sài Gòn VRG",
+      "event_type": "cash_dividend",
+      "event_description": "Chốt danh sách cổ đông nhận cổ tức đợt 2 năm 2025 bằng tiền mặt với tỷ lệ 40%, tương đương mỗi cổ phiếu nhận 4.000 đồng.",
+      "announcement_date": "2025-05-15",
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": "2025-06-05",
+      "cash_dividend_rate": 0.4,
+      "cash_dividend_per_share": 4000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "DHG",
+      "exchange": "HOSE",
+      "company_name": "CTCP Dược Hậu Giang",
+      "event_type": "cash_dividend",
+      "event_description": "Trả cổ tức bằng tiền mặt với tỷ lệ 50%, tương ứng mỗi cổ phiếu nhận 5.000 đồng.",
+      "announcement_date": "2025-05-12",
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": "2025-05-28",
+      "cash_dividend_rate": 0.5,
+      "cash_dividend_per_share": 5000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

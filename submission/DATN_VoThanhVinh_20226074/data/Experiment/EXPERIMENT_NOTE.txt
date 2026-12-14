@@ -1,0 +1,26 @@
+Experiment Reproduction Note
+
+Final datasets:
+- Main full dataset: data/Input/ml_dataset_abnormal_full.csv
+- Main binary dataset: data/Input/ml_dataset_abnormal_binary.csv
+- Event windows: data/Input/event_windows.csv
+- Real prices: data/Input/price_data_real.csv
+
+Split definitions:
+- Time split uses earlier observations for training and later observations for testing.
+- Stratified random split uses an 80/20 split with label stratification and is reported as a robustness or subset experiment, not as the main chronological generalization claim.
+
+Label definition:
+stock_return_h = close[a+h] / close[a] - 1
+abnormal_return_h = stock_return_h - market_return_h when market-return data are available.
+Binary labels use the abnormal return direction after excluding neutral samples.
+
+Neutral zone:
+The experimental setup uses a neutral zone around zero abnormal return to reduce noisy labels. Neutral observations are kept in full datasets but excluded from binary classifier training.
+
+Thesis table mapping:
+- four_model_horizon_comparison.md summarizes T+1, T+3, T+7, and T+10 model comparisons.
+- baseline_model_comparison.csv and baseline_subset_comparison.csv support baseline comparison tables.
+- t1_exright_model_results.csv, t7_exright_model_results.csv, and t10_exright_model_results.csv support horizon-specific result tables.
+- final_evaluation_table.csv and final_high_signal_candidates.csv support selective-prediction results.
+- thesis_assets/ contains tables and charts prepared for the LaTeX report.

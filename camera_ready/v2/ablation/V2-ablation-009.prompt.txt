@@ -1,0 +1,63 @@
+Bạn là bộ trích xuất dữ liệu sự kiện tài chính từ tin tức tiếng Việt.
+Chỉ trả về JSON hợp lệ. Không markdown. Không giải thích. Không thêm text ngoài JSON.
+
+Sự kiện cần nhận diện: cổ tức tiền mặt, cổ tức cổ phiếu, cổ tức hỗn hợp, quyền mua, chào bán/phát hành thêm cho cổ đông hiện hữu.
+Nếu bài có nhiều mã cổ phiếu, trả nhiều phần tử trong mảng events.
+Nếu không có sự kiện phù hợp, trả đúng: {"events": []}
+Không dự đoán giá cổ phiếu. Không phân tích cảm xúc.
+Chỉ lấy thông tin tường minh; không chắc thì điền null và giảm confidence.
+Mỗi event phải có ticker nếu văn bản có mã cổ phiếu. Nếu không xác định được ticker cho event thì không trả event đó, hoặc chỉ trả với confidence rất thấp.
+
+event_type chỉ được là: cash_dividend, stock_dividend, mixed_dividend, rights_issue, public_offering, unknown.
+Ngày dùng YYYY-MM-DD hoặc null. 25% -> 0.25. 2.500 đồng/cp -> 2500.
+
+Schema bắt buộc:
+{
+  "events": [
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": null,
+      "event_type": "unknown",
+      "event_description": null,
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.0
+    }
+  ]
+}
+
+Tiêu đề: Lịch chốt quyền cổ tức, thưởng, chào bán cổ phiếu tuần  31/10 - 4/11
+URL nguồn: https://cafef.vn/lich-chot-quyen-co-tuc-thuong-chao-ban-co-phieu-tuan-31-10-4-11-20221029123142951.chn
+
+Văn bản:
+Lịch chốt quyền cổ tức, thưởng, chào bán cổ phiếu tuần 31/10 - 4/11
+Trong tuần, có 4 doanh nghiệp trả cổ tức bằng tiền mặt, cao nhất 30%.
+Theo thống kê, có 7 doanh nghiệp thông báo chốt quyền cổ tức, trả cổ phiếu trong tuần 31/10 – 4/11.
+Trong đó, 4 doanh nghiệp trả cổ tức bằng tiền mặt, 1 doanh nghiệp thưởng cổ phiếu, 1 doanh nghiệp phát hành thêm và duy nhất 1 doanh nghiệp trả cổ tức bằng cổ phiếu.
+Ngày 1/11 tới đây CTCP Nam Việt (mã chứng khoán ANV) sẽ chốt danh sách cổ đông chi trả cổ tức năm 2021 bằng tiền tỷ lệ 10 %, tương ứng cổ đông sở hữu 1 cổ phiếu được nhận về 1.000 đồng.
+Thời gian thanh toán 1/12/2022.
+CTCP Dây cáp điện Việt Nam (Cadivi, mã CAV) vừa thông qua phương án tạm ứng trả cổ tức đợt 1 năm 2022 bằng tiền với tỷ lệ 20% , tương đương 1 cổ phiếu nhận được 2.000 đồng.
+Với hơn 57 triệu cổ phiếu đang lưu hành, CAV cần chi 114 tỷ đồng cho đợt trả cổ tức.
+Ngày 1/11 là ngày chốt danh sách cổ đông, tương ứng ngày giao dịch không hưởng quyền là 31/10.
+Thời gian thanh toán dự kiến là ngày 16/11.
+CTCP Tập đoàn PC1 (mã PC1) dự kiến phát hành hơn 35,27 triệu cổ phiếu để chia cổ tức năm 2021 với tỷ lệ 15% , tức cổ đông sở hữu cứ 100 cổ phiếu sẽ nhận về 15 cổ phiếu mới.
+Ngày 2/11 là ngày đăng ký cuối cùng để nhận cổ tức, 1/11 là ngày giao dịch không hưởng quyền.
+Nguồn vốn phát hành được lấy từ lợi nhuận sau thuế kiểm toán tính đến 31/12/2021.
+Sau phát hành, vốn điều lệ của PC1 sẽ tăng thêm hơn 352 tỷ đồng lên mức hơn 2.670 tỷ đồng.
+Tỷ lệ cổ tức năm 2021 vừa rồi cũng là mức cổ tức thấp nhất trong 4 năm trở lại đây của PC1.
+Từ năm 2018 đến 2020, công ty trả cổ tức mỗi năm tỷ lệ 20% bằng cổ phiếu.
+CTCP Bê tông Ly tâm Thủ Đức (mã BTD) thông báo ngày 4/11 tới đây sẽ chốt danh sách cổ đông trả cổ tức bằng tiền mặt với tỷ lệ 30% , tương ứng cổ đông sở hữu 1 cổ phiếu sẽ được nhận 3.000 đồng.
+Với 6,4 triệu cổ phiếu đang lưu hành, ước tính BTD cần chi khoảng 19,2 tỷ đồng cho đợt trả cổ tức này.
+Tổng Công ty CP Xây dựng Công nghiệp Việt Nam (mã VVN) đang là cổ đông lớn của BTD với tỷ lệ sở hữu 51%.
+Như vậy, doanh nghiệp này sẽ nhận được gần 10 tỷ đồng tiền cổ tức từ BTD.
+Thời gian thanh toán dự kiến là ngày 24/11.
+Trong vài năm gần đây, BTD liên tục duy trì việc trả cổ tức bằng tiền mặt với tỷ lệ cao: cổ tức năm 2018 bằng tiền tỷ lệ 20%, cổ tức năm 2019 và 2020 tỷ lệ 40%.
+Source publication date: 2022-10-30

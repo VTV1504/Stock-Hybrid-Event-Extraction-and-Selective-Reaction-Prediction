@@ -1,0 +1,23 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+ZJDIQG+NimbusRomNo9L-Regu            Type 1            Custom           yes yes yes      7  0
+LREKMX+NimbusRomNo9L-MediItal        Type 1            Custom           yes yes yes      8  0
+AFFZHL+NimbusRomNo9L-Medi            Type 1            Custom           yes yes yes      9  0
+TPFKBG+NimbusRomNo9L-ReguItal        Type 1            Custom           yes yes yes     10  0
+SHGSZK+NimbusMonL-Regu               Type 1            Custom           yes yes yes     15  0
+GDSHQL+CMMI10                        Type 1            Builtin          yes yes yes     16  0
+WFLMCD+CMSY10                        Type 1            Builtin          yes yes yes     17  0
+SPIFWU+CMR10                         Type 1            Builtin          yes yes yes     18  0
+HKZNMN+CMMI7                         Type 1            Builtin          yes yes yes     19  0
+ZEWWSJ+CMR7                          Type 1            Builtin          yes yes yes     20  0
+UAGOMC+CMBX10                        Type 1            Builtin          yes yes yes     21  0
+WURAYD+CMMI8                         Type 1            Builtin          yes yes yes     31  0
+BMQQDV+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     33  0
+BMQQDV+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     47  0
+UUTIOV+CMMI6                         Type 1            Builtin          yes yes yes     63  0
+BMQQDV+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     65  0
+log4cxx: setFile(C:\Users\Admin\AppData\Local\MiKTeX\miktex\log/pdffonts.log,true) call failed.
+log4cxx: IO Exception : status code = 720005(Access is denied.  )
+
+
+MiKTeX requires Windows 10 (or greater): https://miktex.org/announcement/legacy-windows-deprecation

@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "F88",
+      "exchange": "UPCoM",
+      "company_name": "Công ty Cổ phần Kinh doanh F88 (F88)",
+      "event_type": "cash_dividend",
+      "event_description": "Chi trả cổ tức bằng tiền mặt năm 2025",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": "2026-05-11",
+      "payment_date": "2026-05-14",
+      "cash_dividend_rate": 28.5,
+      "cash_dividend_per_share": 2850,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

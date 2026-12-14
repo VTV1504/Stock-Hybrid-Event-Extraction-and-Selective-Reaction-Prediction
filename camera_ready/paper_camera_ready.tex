@@ -1,0 +1,279 @@
+\documentclass[a4paper,conference]{IEEEtran}
+\pdfminorversion=6
+\pdfinfo{/Title (Hybrid Financial Event Extraction and Out-of-Time Prediction of Corporate-Action Price Reactions in Vietnam) /Author (Dung T. Cao and Vinh T. Vo)}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{url}
+\usetikzlibrary{arrows.meta,positioning}
+\newcommand{\correspondingauthoricon}{\tikz[baseline=-0.1ex,x=1ex,y=1ex]{%
+  \draw[line width=0.6pt] (0,0) rectangle (1.9,1.25);
+  \draw[line width=0.6pt] (0,1.25) -- (0.95,0.5) -- (1.9,1.25);}}
+
+\setlength{\textfloatsep}{6pt plus 1pt minus 2pt}
+\setlength{\floatsep}{5pt plus 1pt minus 2pt}
+\setlength{\intextsep}{5pt plus 1pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{1pt}
+
+\begin{document}
+
+\title{Hybrid Financial Event Extraction and Out-of-Time Prediction of Corporate-Action Price Reactions in Vietnam}
+
+\author{\IEEEauthorblockN{Dung T. Cao\,\correspondingauthoricon{} and Vinh T. Vo}
+\IEEEauthorblockA{School of Information and Communication Technology\\
+Hanoi University of Science and Technology\\
+Hanoi, Vietnam\\
+\footnotesize Corresponding author: Dung T. Cao}}
+
+\maketitle
+
+\begin{abstract}
+Corporate-action news is economically structured but linguistically irregular, while its price effect changes across event types and market periods. This paper presents an auditable Vietnamese-market framework that combines rule-first extraction, optional local large-language-model (LLM) assistance, deterministic validation, trading-session event windows, tabular machine learning, and selective classification. The LLM is restricted to structured extraction; the evaluated cohort is rule-derived and does not establish LLM uplift. Models are fitted on 2020--2023 events, calibrated and policy-tuned on disjoint halves of 2024, and evaluated under frozen policies on 1 January 2025--20 May 2026 with purging and embargo. At the primary T+3 horizon, XGBoost attains 0.5928 balanced accuracy, 0.6437 ROC-AUC, and 0.5024 PR-AUC on 676 observations; Random Forest attains the stronger F1 of 0.6253. Confidence filtering retains all T+3 cases and thus provides no abstention benefit. Longer confirmatory horizons are weak, and rolling-origin evaluation reveals substantial prevalence and calibration shifts. The evidence supports modest short-horizon structure, subject to extraction and information-availability limitations.
+\end{abstract}
+
+\begin{IEEEkeywords}
+corporate actions, event extraction, abnormal return, selective classification, temporal shift, XGBoost, Vietnamese stock market
+\end{IEEEkeywords}
+
+\section{Introduction}
+Corporate actions alter shareholder cash flows or issuer capital structure. Cash dividends transfer value, stock dividends change shares outstanding, and rights issues offer existing shareholders additional shares under stated terms. Their reactions need not be homogeneous: event magnitude, liquidity, pre-event trend, volatility, and market conditions can alter both direction and timing. Event studies provide a standard basis for measuring short-window security-price reactions \cite{brown1985,mackinlay1997}, while Vietnamese ex-dividend evidence also points to market-specific behavior \cite{tran2017}.
+
+Vietnamese corporate-action schedules are commonly reported in semi-structured financial articles. A single list-style article may contain several firms, dates, and event components. Before statistical modeling, these texts must be converted into records containing a ticker, event type, ex-right date, record date, payment date, dividend terms, and issue terms. Extraction errors then propagate into price alignment and labels. Financial event extraction is itself difficult because trigger and argument classes overlap in domain text \cite{jacobs2020}; recent work also emphasizes direct extraction of financial events from raw text \cite{huang2024}.
+
+A second problem is temporal validity. Random splits mix market periods, whereas a practical model must generalize to later regimes. Confidence-based abstention is attractive because a model may decline uncertain cases, but it is useful only when confidence ranks future errors. Selective claims must therefore report retained coverage and risk rather than a favorable selected-subset accuracy alone \cite{elyaniv2010}.
+
+This study asks whether structured corporate-action information supports out-of-time prediction of market-adjusted reactions and whether confidence-based abstention remains useful under temporal shift. Its contributions are an auditable rule-first/LLM-assisted extraction pipeline, ticker-specific trading-session alignment, chronological leakage controls, and joint evaluation of discrimination, calibration, and risk--coverage behavior. The contribution is an empirical integration for Vietnamese corporate actions rather than a new learning algorithm. The analysis deliberately excludes earlier random-split high-signal results from confirmatory evidence.
+
+\section{Related Work}
+Classical event studies estimate whether returns around an event differ from an expected benchmark \cite{brown1985,mackinlay1997}. Here, event-window construction is used for prediction rather than causal identification: abnormal return is the stock return minus an equal-weighted benchmark used as a market proxy, not a security-specific market-model residual.
+
+Deterministic extraction is transparent but brittle; learned extraction can generalize beyond templates but requires domain validation. Jacobs and Hoste report that fine-grained economic triggers and arguments remain substantially harder than general-domain benchmarks \cite{jacobs2020}. Huang \emph{et al.} introduce a manually annotated financial event dataset and a raw-text extraction method \cite{huang2024}. Our local Gemma component \cite{gemma2024} has a narrower role: it is invoked only when deterministic extraction is incomplete, and every returned record is validated. No LLM output is used as a return predictor.
+
+For tabular prediction, Random Forest captures nonlinear interactions through bagging \cite{breiman2001}, while XGBoost builds a regularized additive tree ensemble \cite{chen2016}. Chronological finance evaluation also requires controls for overlapping outcome windows; purging and embargo reduce boundary leakage \cite{lopez2018}. Probability calibration \cite{guo2017} and predictive uncertainty can deteriorate under distribution shift \cite{ovadia2019}; temporal degradation has likewise been observed in financial NLP \cite{yueguo2023}.
+
+\section{Data and Methodology}
+Figure~\ref{fig:framework} separates source data from deterministic extraction, optional LLM assistance, market alignment, and the frozen evaluation protocol. Article and price identifiers are retained through each stage, allowing a model row to be traced back to its event window and source article.
+
+\begin{figure*}[!t]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\scriptsize,
+  >={Latex[length=2mm]},
+  data/.style={draw=blue!65!black, fill=blue!9, rounded corners=1pt, minimum height=8mm, text width=22mm, align=center},
+  process/.style={draw=green!45!black, fill=green!9, rounded corners=1pt, minimum height=8mm, text width=23mm, align=center},
+  assist/.style={draw=orange!75!black, fill=orange!12, dashed, rounded corners=1pt, minimum height=8mm, text width=22mm, align=center},
+  model/.style={draw=violet!65!black, fill=violet!9, rounded corners=1pt, minimum height=8mm, text width=23mm, align=center},
+  arrow/.style={->, line width=0.65pt, draw=black!70},
+  fallback/.style={->, dashed, line width=0.65pt, draw=orange!75!black}
+]
+\node[data] (news) at (0,1.35) {CafeF news\\2020--May 2026};
+\node[process] (rules) at (3.15,1.35) {Block-based\\rule extraction};
+\node[assist] (gemma) at (6.30,1.35) {Local Gemma\\fallback only};
+\node[process] (validation) at (9.45,1.35) {Schema and\\economic validation};
+\node[data] (prices) at (0,-0.15) {Real OHLCV\\vnstock/CafeF};
+\node[process] (windows) at (3.15,-0.15) {Trading-session\\event windows};
+\node[process] (features) at (6.30,-0.15) {At-anchor features\\and abnormal labels};
+\node[model] (training) at (9.45,-0.15) {Model fitting\\2020--2023};
+\node[model] (policy) at (12.60,-0.15) {Calibration and policy\\2024};
+\node[model] (test) at (15.75,-0.15) {Frozen OOT test and\\selective analysis};
+\draw[arrow] (news) -- (rules);
+\draw[arrow] (rules.north) -- ++(0,0.42) -| (validation.north);
+\draw[fallback] (rules) -- node[above, font=\tiny] {incomplete} (gemma);
+\draw[fallback] (gemma) -- (validation);
+\draw[arrow] (prices) -- (windows);
+\draw[arrow] (validation) -- (windows);
+\draw[arrow] (windows) -- (features);
+\draw[arrow] (features) -- (training);
+\draw[arrow] (training) -- (policy);
+\draw[arrow] (policy) -- (test);
+\end{tikzpicture}
+}
+\caption{Auditable rule-first event extraction and out-of-time prediction framework. Blue nodes are source data, green nodes are deterministic processing, the dashed orange node is optional LLM assistance, and violet nodes are model evaluation stages.}
+\label{fig:framework}
+\end{figure*}
+
+\subsection{Data Construction and Hybrid Extraction}
+CafeF articles were collected by date over 1 January 2020--20 May 2026. Listing titles were filtered for dividends, ex-right schedules, rights subscription, record dates, and additional issuance. Duplicate URLs were removed, yielding 1,596 cached articles. Real daily OHLCV data were collected through \texttt{vnstock} \cite{vnstock} with a CafeF historical-price fallback \cite{cafef}; no synthetic price rows were allowed.
+
+The deterministic parser works on ticker-local blocks separated by line breaks, bullets, semicolons, and ticker-leading patterns. It propagates the current ticker only within a block and validates ticker candidates against the price universe. Label-aware date patterns map Vietnamese phrases for ex-right date, final registration date, and payment date. Day-first formats are normalized; percentages and Vietnamese monetary notation are converted to numeric values. Explicit ex-right dates are preferred. Conservative recovery from a record date uses the previous ticker-specific trading session and retains an audit flag.
+
+Gemma is a fallback, not a first-stage parser. Relevant title and keyword-bearing snippets are sent to a local provider only when rules produce no event or miss critical fields. The prompt requires JSON matching a fixed schema and prohibits price forecasts. Responses are cached, parsed defensively, and passed through the same validator. Validation checks allowed event types, date formats and ordering, ticker presence, and event-specific financial fields. Because no manually annotated extraction gold set exists, validation counts indicate rule consistency rather than extraction accuracy.
+
+The final extraction contains 7,035 rows: 2,453 valid, 4,560 warning, and 22 invalid. Across all statuses, 3,154 have parseable ex-right dates; 3,132 of these are among the 7,013 usable-status events. The modeling export retains 2,470 price-window rows. The real price artifact contains 237,683 rows for 219 tickers.
+
+All 7,035 exported events and all 2,470 modeling rows carry rule-based provenance. Thus, the predictive results do not measure incremental LLM benefit. Historical fallback outputs do not provide a complete matched rule-only/LLM-only/hybrid cohort. A blinded article-level annotation protocol is supplied for future field- and event-level assessment; no human extraction accuracy is inferred from structural validity.
+
+Within each article, exact parser duplicates are removed using ticker, event type, three action dates, and description. Cross-article semantic duplicates are not automatically merged. Among the 2,470 modeling rows, 1,961 belong to 517 repeated ticker--adjusted-date--type groups. These may reflect repeated coverage or distinct components; they are retained under the frozen cohort definition and audited separately.
+
+\subsection{Event Windows, Features, and Timestamp}
+For ticker $i$, the event anchor $a$ is its ex-right trading session. If the stated date is not traded, the nearest subsequent session is used; if none exists, the nearest previous session is recorded with its adjustment direction. Each ticker's prices are sorted and re-indexed before positional offsets are taken, preventing cross-ticker indexing. Windows span trading sessions $a-10$ to $a+10$; an outcome at horizon $h$ requires $P_{i,a}$ and $P_{i,a+h}$.
+
+The frozen feature policy contains 63 raw variables from event records and price/context measurements at or before session $a$, subject to the source-availability limitation discussed below. Groups include event type and terms, cash dividend rate and yield, stock dividend rate, pre-event returns, rolling volatility, volume anomalies, month and quarter, pretrend indicators, extraction confidence, and date-source metadata. Ticker identity is excluded. Future closes, post-event returns, abnormal returns, and labels are excluded from predictors. Numeric imputation and categorical encoding are fitted on training data only.
+
+The nominal prediction timestamp is after the close of $a$, because session-$a$ close and volume are predictors. Article dates are extracted from page text, not verified first-publication metadata; captured clocks do not establish intraday availability. Thus, this feature-timing convention is not evidence of deployability at that timestamp.
+
+\subsection{Targets and Selective Prediction}
+For horizon $h\in\{1,3,5,10\}$, the stock and market-adjusted returns are
+\begin{equation}
+r_{i,h}=\frac{P_{i,a+h}}{P_{i,a}}-1,\qquad
+AR_{i,h}=r_{i,h}-r_{m,h},
+\end{equation}
+where $r_{m,h}$ is the return of an equal-weighted priced-universe proxy used as a market proxy. For each observed date, nonmissing ticker close-to-previous-observed-close returns are averaged, and these daily means are compounded into a proxy level. Its $h$-session level ratio defines $r_{m,h}$. Ticker contributions vary with coverage; absent ticker dates are not filled onto a common calendar. The proxy is reproducible from the stored OHLCV but is neither the official VN-Index nor a verified total-return series. With the prespecified neutral threshold $\tau=1\%$, $y=1$ when $AR_{i,h}>\tau$, $y=0$ when $AR_{i,h}<-\tau$, and observations inside $[-\tau,\tau]$ are retained for analysis but excluded from binary fitting.
+
+A classifier produces $p(x)$ and direction $\mathbf{1}[p(x)\geq\tau_c]$. Confidence is $c(x)=\max(p(x),1-p(x))$ and selection is $g(x)=\mathbf{1}[c(x)\geq\tau_s]$. Thresholds $\tau_c$ and $\tau_s$ are fixed on policy data. Coverage is the selected fraction and selective risk is the selected error rate; lower area under the risk--coverage curve (AURC) is preferable.
+
+\section{Experimental Protocol}
+Models are fitted on 2020--2023 observations. January--June 2024 fits model-specific sigmoid calibration; July--December 2024 selects class and abstention thresholds; 1 January 2025--20 May 2026 is the frozen final test. Hyperparameters are selected by expanding-window validation entirely within training. Outer-partition purging uses a maximum T+10 endpoint on the union of observed sessions, followed by a two-session embargo. The final split counts $(N_{train},N_{cal},N_{policy},N_{test})$ are T+3 $(853,57,28,676)$, T+5 $(969,79,38,728)$, and T+10 $(1044,73,49,917)$. T+1 has $(601,22,22,384)$ observations: calibration-fit contains 22 negatives and no positives, blocking the required sigmoid fit; policy-selection contains 19 negatives and three positives. Only its training-majority baseline is reportable. No final-test data are borrowed to repair calibration.
+
+The comparison includes a training-majority rule, a smoothed event-type prior, L2 Logistic Regression, Random Forest, and XGBoost. Candidate sets are bounded before final testing. The selected forests use 300 trees with maximum depth 6. T+3 XGBoost uses 300 trees, depth 3, learning rate 0.05, subsample and column subsample 0.8, minimum child weight 3, and regularization; T+10 selects 180 trees and depth 2. Random seed 42 is fixed. Metrics are accuracy, balanced accuracy (BAcc), precision, recall, F1, ROC-AUC, PR-AUC, Brier score, ECE, coverage, selective risk, and AURC. Uncertainty uses 500 ticker-clustered bootstrap replicates.
+
+\begin{table*}[!t]
+\caption{Frozen out-of-time confirmatory results.}
+\label{tab:main}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{c l r r r r r r r}
+\toprule
+$h$ & Model & $N$ & Prev. & Acc. & BAcc & F1 & ROC & PR \\
+\midrule
+3 & Majority & 676 & .4172 & .5828 & .5000 & .0000 & .5000 & .4172 \\
+3 & Event prior & 676 & .4172 & .4645 & .5245 & .5800 & .5382 & .4385 \\
+3 & Logistic Regression & 676 & .4172 & .3328 & .3178 & .2211 & .3007 & .3963 \\
+3 & Random Forest & 676 & .4172 & .5621 & \textbf{.6067} & \textbf{.6253} & .6277 & .4685 \\
+3 & XGBoost & 676 & .4172 & .5459 & .5928 & .6167 & \textbf{.6437} & \textbf{.5024} \\
+\midrule
+5 & Majority & 728 & .3338 & .6662 & .5000 & .0000 & .5000 & .3338 \\
+5 & Event prior & 728 & .3338 & .6277 & .4978 & .1610 & .5163 & .3417 \\
+5 & Logistic Regression & 728 & .3338 & .4753 & .4604 & .3459 & .4514 & .3126 \\
+5 & Random Forest & 728 & .3338 & .4299 & .5095 & .4673 & \textbf{.5397} & \textbf{.3629} \\
+5 & XGBoost & 728 & .3338 & .4203 & \textbf{.5105} & \textbf{.4738} & .5212 & .3505 \\
+\midrule
+10 & Majority & 917 & .3642 & .6358 & .5000 & .0000 & .5000 & .3642 \\
+10 & Event prior & 917 & .3642 & .5878 & .4808 & .1330 & \textbf{.4691} & \textbf{.3505} \\
+10 & Logistic Regression & 917 & .3642 & .5289 & .4716 & \textbf{.2871} & .4513 & .3426 \\
+10 & Random Forest & 917 & .3642 & .5049 & .4438 & .2433 & .3949 & .2971 \\
+10 & XGBoost & 917 & .3642 & .5376 & .4388 & .1055 & .4287 & .3101 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Results}
+\subsection{Confirmatory Out-of-Time Performance}
+Table~\ref{tab:main} reports the frozen final test. At T+3, Random Forest has the strongest thresholded performance (BAcc 0.6067, F1 0.6253), while XGBoost has the strongest ranking (ROC-AUC 0.6437, PR-AUC 0.5024). Across 500 ticker-clustered bootstrap replicates, the 95\% CI is [0.5065, 0.6958] for Random Forest BAcc and [0.3227, 0.6842] for XGBoost PR-AUC. Neither learned model exceeds the majority rule in raw accuracy because class imbalance rewards negative predictions. T+5 ranking is near chance. At T+10, all learned ROC-AUC values are below 0.5. Thus, the clearest evidence is modest and short-horizon, not a general forecasting advantage.
+
+Figure~\ref{fig:horizon-discrimination} makes the horizon pattern explicit: nonlinear models provide their clearest separation at T+3, converge toward chance at T+5, and fall below the 0.5 ROC-AUC reference at T+10. T+1 learned models remain absent because the frozen calibration protocol blocks them.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/confirmatory_horizon_discrimination.pdf}
+\caption{Confirmatory out-of-time balanced accuracy and ROC-AUC by horizon. The dashed line denotes 0.5; T+1 learned models are protocol-blocked.}
+\label{fig:horizon-discrimination}
+\end{figure*}
+
+\subsection{Selective Prediction}
+Table~\ref{tab:selective} shows the frozen Random Forest and XGBoost policies. At T+3, both retain all 676 observations, so abstention provides no benefit. T+5 XGBoost retains 76.37\% but selected accuracy remains 43.88\%. At T+10, more than 92\% is retained and weak ranking persists. Confidence therefore does not reliably identify future errors under the observed shift.
+
+Figure~\ref{fig:risk-coverage} displays the complete empirical curves for all confirmatory horizons. T+3 Random Forest risk generally decreases more consistently as coverage is reduced, while XGBoost is less stable at intermediate coverage. At T+5, risk improves only after substantial coverage reduction, and T+10 is non-monotonic. These retrospective curves characterize confidence ranking across the final test; stars identify calibration-policy operating points rather than newly optimized final-test thresholds.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.97\textwidth]{figures/risk_coverage_confirmatory_horizons.pdf}
+\caption{Final-test risk--coverage curves for Random Forest and XGBoost. Stars mark the operating points fixed on late 2024; lower selective risk is better.}
+\label{fig:risk-coverage}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Selective operating points fixed on late 2024.}
+\label{tab:selective}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{c l r r r r r}
+\toprule
+$h$ & Model & Cov. & $N_s$ & Acc.$_s$ & ROC$_s$ & AURC \\
+\midrule
+3 & RF  & 1.000 & 676 & .5621 & .6277 & .3284 \\
+3 & XGB & 1.000 & 676 & .5459 & .6437 & .3615 \\
+5 & RF  & 1.000 & 728 & .4299 & .5397 & .4451 \\
+5 & XGB & .764 & 556 & .4388 & .5312 & .4419 \\
+10 & RF  & .929 & 852 & .5376 & .4315 & .4056 \\
+10 & XGB & .961 & 881 & .5562 & .4494 & .3760 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sensitivity and Temporal Stability}
+Neutral-zone sensitivity (Table~\ref{tab:neutral}) changes both prevalence and task meaning. At $\tau=0.5\%$, policy selection fixes $\tau_c=0.10$ and every final case is classified positive; recall is 1, precision and accuracy equal prevalence (0.4419), and BAcc is 0.5. ROC-AUC 0.6403 describes ranking, not useful separation at that threshold. At 1.5--2\%, accuracy above 0.61 is likewise driven mainly by imbalance. The 1\% target remains controlling because it was fixed before final-test inspection.
+
+\begin{table}[t]
+\caption{T+3 XGBoost neutral-zone sensitivity.}
+\label{tab:neutral}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{r r r r r r r}
+\toprule
+$\tau$ & $N$ & Prev. & Acc. & BAcc & F1 & ROC \\
+\midrule
+0.0\% & 1060 & .475 & .495 & .474 & .104 & .494 \\
+0.5\% & 774  & .442 & .442 & .500 & .613 & .640 \\
+1.0\% & 676  & .417 & .546 & .593 & .617 & .644 \\
+1.5\% & 578  & .388 & .612 & .500 & .000 & .390 \\
+2.0\% & 439  & .385 & .613 & .504 & .056 & .632 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Rolling-origin T+3 results in Table~\ref{tab:rolling} expose strong non-stationarity. In 2024, ROC-AUC is 0.7079 but only eight of 100 cases are positive, so accuracy 0.73 coexists with BAcc below 0.5 and F1 0.069. In 2025, ranking falls to chance while ECE is lowest. In 2026, prevalence reverses to 55.07\%; PR-AUC rises approximately to its prevalence baseline, ROC-AUC falls below chance, and ECE deteriorates. Ranking, threshold performance, and calibration therefore move independently.
+
+Figure~\ref{fig:rolling-origin} visualizes the same shift. The apparent 2026 PR-AUC increase follows the prevalence reversal rather than improved ROC ranking, while calibrated ECE rises sharply.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/rolling_origin_tplus3.pdf}
+\caption{Rolling-origin T+3 discrimination, label prevalence, and calibration. The yearly changes indicate material temporal distribution shift.}
+\label{fig:rolling-origin}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Rolling-origin T+3 XGBoost stability.}
+\label{tab:rolling}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{r r r r r r r r}
+\toprule
+Year & $N$ & Prev. & Acc. & BAcc & F1 & ROC & ECE \\
+\midrule
+2024 & 100 & .080 & .730 & .454 & .069 & .708 & .227 \\
+2025 & 235 & .166 & .536 & .506 & .248 & .505 & .075 \\
+2026 & 434 & .551 & .472 & .512 & .196 & .488 & .390 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The separately reported post-hoc T+7 amendment suggests stronger ranking only at low coverage and is retained exclusively in the supplementary material, not as confirmatory evidence.
+
+\section{Discussion and Limitations}
+The primary T+3 experiment contains measurable but modest ranking structure. Random Forest performs better on thresholded BAcc and F1, whereas XGBoost ranks cases more effectively. Raw accuracy alone is misleading because the majority baseline is strong. The deterioration at T+5 and T+10 suggests that event information may decay or become dominated by unrelated news. The failure of T+3 abstention further shows that confidence is not equivalent to future predictability under shift.
+
+The analysis has important limits. Deterministic validation is not a human gold standard, so extraction precision and recall remain unknown; a complete matched extraction ablation is also unavailable. The retrospectively assembled equal-weighted universe may introduce composition bias. Neither an official-index benchmark sensitivity nor a raw-versus-adjusted comparison is supported by the stored price metadata. Repeated event groups reduce effective independence; ticker-clustered intervals do not resolve economic event identity or all common-date dependence.
+
+Information availability is an additional limitation: 70 of 2,470 modeling rows have recorded article dates after their anchor, including 11 of 676 T+3 final-test rows. Excluding those 11 and 12 same-day cases leaves 653 T+3 observations: rescoring frozen predictions gives RF BAcc 0.5970 and XGBoost ROC-AUC 0.6305. This retrospective date-proxy restriction changes prevalence from 0.4172 to 0.4319; it neither verifies first publication nor removes potentially ineligible training rows. The confirmatory cohort is unchanged. A future test must establish source eligibility before fitting. Small, shifting calibration samples further constrain calibration and block learned T+1 models. The single-market sample and absence of fees, taxes, slippage, liquidity constraints, and execution preclude causal or profitability claims.
+
+\section{Conclusion}
+This paper developed a rule-first framework with optional LLM extraction for Vietnamese corporate actions and a chronological evaluation of market-adjusted price reactions. The frozen rule-derived cohort supports modest T+3 structure but not stable longer-horizon discrimination or a reliable confidence-based abstention advantage. Temporal changes in prevalence, ranking, and calibration are central findings. The system is an auditable event-reaction research framework; its present evidence does not establish LLM uplift or investment performance. Future work requires a blinded extraction gold set, matched extraction ablation, verified benchmark and adjustment conventions, prespecified event identity and publication-time eligibility, and a new locked test period.
+
+\section*{AI Use Declaration}
+OpenAI ChatGPT assisted language refinement, document restructuring, and programming. Local Gemma integration is restricted to fallback structured-event extraction; the evaluated artifact retains rule-based provenance. Neither system is a price predictor, and no experimental metrics or human annotations were fabricated. Labels are computed deterministically from stored prices; scientific decisions and claims remain the authors' responsibility.
+
+\IEEEtriggeratref{10}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

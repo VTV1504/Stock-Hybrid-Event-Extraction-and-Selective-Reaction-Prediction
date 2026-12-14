@@ -1,0 +1,38 @@
+{
+  "events": [
+    {
+      "ticker": "MWG",
+      "exchange": null,
+      "company_name": "Thế Giới Di Động",
+      "event_type": "cash_dividend",
+      "event_description": "Dự kiến chia cổ tức tiền mặt 20% cho cổ đông.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": 0.20,
+      "cash_dividend_per_share": 2000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "MWG",
+      "exchange": null,
+      "company_name": "Thế Giới Di Động",
+      "event_type": "rights_issue",
+      "event_description": "Phương án phát hành cổ phiếu theo chương trình lựa chọn người lao động (ESOP).",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": 0.005,
+      "issue_price": 10000,
+      "confidence": 1.0
+    }
+  ]
+}

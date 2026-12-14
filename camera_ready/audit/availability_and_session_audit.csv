@@ -1,0 +1,17 @@
+horizon,partition,n,published_after_anchor,published_on_anchor,ticker_max_outcome_after_boundary,ticker_max_outcome_unavailable
+1,train,601,29,12,0,0
+1,calibration_fit,22,0,4,0,0
+1,calibration_policy,22,3,7,0,0
+1,final_test,384,12,14,0,0
+3,train,853,33,7,0,0
+3,calibration_fit,57,7,4,0,0
+3,calibration_policy,28,5,7,0,0
+3,final_test,676,11,12,0,0
+5,train,969,31,12,0,0
+5,calibration_fit,79,7,5,0,0
+5,calibration_policy,38,7,8,0,0
+5,final_test,728,11,12,0,0
+10,train,1044,34,18,0,0
+10,calibration_fit,73,7,5,0,0
+10,calibration_policy,49,7,8,0,0
+10,final_test,917,16,14,0,0

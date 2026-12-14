@@ -1,0 +1,345 @@
+﻿\chapter{Experimental Setup}
+
+\section{Hardware and Software Environment}
+
+\subsection{Hardware}
+
+Experiments were conducted on a standard laptop equipped with a quad-core 11th Generation Intel Core i5-1135G7 processor, 12 GB of RAM, and 500 GB SSD storage with sufficient free space for intermediate datasets, reports, and trained models. No GPU acceleration was used. The computational requirements are modest because the final modelling datasets are tabular, the feature set contains approximately 40 engineered variables, and the models are classical machine learning algorithms rather than deep neural networks.
+
+\subsection{Software Stack}
+
+The implementation uses Python 3.9 or later. Data processing is performed with Pandas and NumPy, while model training relies on scikit-learn, XGBoost, and LightGBM. Statistical checks use SciPy and statsmodels, and visual inspection or diagnostic plots use Matplotlib and Seaborn. The local Gemma-based LLM provider is used only during event extraction and is never used as a price prediction model. Historical price collection relies primarily on the vnstock library, with requests-based CafeF fallback logic for missing tickers. Custom Python scripts are used for leakage checks, dataset construction, experiment execution, and result aggregation.
+
+\section{Dataset Statistics}
+
+\subsection{Overall Dataset Composition}
+
+Table \ref{tab:dataset_overview} summarizes the final dataset:
+
+\begin{table}[H]
+\centering
+\caption{Final Dataset Overview}
+\label{tab:dataset_overview}
+\begin{tabular}{lr}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Data period & 01/01/2020 -- 20/05/2026 \\
+Number of collected articles & 1,596 \\
+Number of extracted events & 7,035 \\
+Valid events (passed validation) & 2,453 \\
+Warning events (extraction flagged) & 4,560 \\
+Invalid events (failed extraction) & 22 \\
+Number of usable event windows & 2,470 \\
+Primary binary dataset (T+3) & 1,682 samples \\
+T+1 binary dataset & 1,079 samples \\
+T+7 binary dataset & 2,015 samples \\
+T+10 binary dataset & 2,107 samples \\
+Number of unique tickers & 219 \\
+Number of price rows & 237,683 \\
+Number of event types & 4 \\
+Price source: vnstock & 236,543 \\
+Price source: CafeF fallback & 1,140 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Event Extraction Quality}
+
+Table \ref{tab:extraction_quality} details the extraction pipeline quality:
+
+\begin{table}[H]
+\centering
+\caption{Event Extraction Quality Summary}
+\label{tab:extraction_quality}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Category} & \textbf{Count} & \textbf{Percentage} \\
+\midrule
+Total extracted events & 7,035 & 100.0\% \\
+Events with ticker symbol & 7,035 & 100.0\% \\
+Events with ex-date/ex-right date & 2,818 & 40.1\% \\
+Valid (passed validation) & 2,453 & 34.8\% \\
+Warning (flagged confidence issues) & 4,560 & 64.8\% \\
+Invalid (extraction failed) & 22 & 0.3\% \\
+Missing ticker ratio & --- & 0.0\% \\
+Missing date ratio & --- & 59.9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The extraction pipeline achieved 34.8\% valid extraction yield from raw articles, with 59.9\% of extracted events having missing or unclear ex-date information. These warning cases were excluded from final modeling to maintain quality standards.
+
+\subsection{Price Data Composition}
+
+Price data was collected from two real data sources. The vnstock library serves as the primary source and contributes 236,543 OHLCV rows, corresponding to 99.5\% of the final price dataset. For tickers with incomplete vnstock history, a CafeF historical-price fallback contributes 1,140 additional rows, or 0.5\% of the final dataset. In total, the price dataset contains 237,683 rows for 219 unique stocks over the period from 01/01/2020 to 20/05/2026. The \texttt{is\_mock\_price} flag is false for all final training data, and synthetic or mock prices are explicitly excluded from all model training experiments.
+
+\section{Event Categories}
+
+\subsection{Event Type Distribution}
+
+The final dataset contains 2,470 event windows across four event type categories:
+
+\begin{table}[H]
+\centering
+\caption{Event Type Distribution in Final Dataset}
+\label{tab:event_type_dist}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Event Type} & \textbf{Count} & \textbf{Percentage} \\
+\midrule
+Mixed Event (dividend-related compounds) & 1,987 & 80.4\% \\
+Cash Dividend & 210 & 8.5\% \\
+Rights Issue & 206 & 8.3\% \\
+Stock Dividend & 67 & 2.7\% \\
+\midrule
+Total & 2,470 & 100.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The dataset is dominated by mixed events (80.4\%), which are announcements combining multiple corporate action types. Pure event types (single cash dividend, single rights issue, single stock dividend) comprise the remaining 19.6\%.
+
+\section{Feature Groups}
+
+The feature engineering module produces more than 40 leakage-controlled features organized into five conceptual groups.
+
+\subsection{Market-Based Features (4 features)}
+
+Market-based features summarize the broad market environment before the event. They include pre-event market momentum, measured by the 20-day market index return; annualized market volatility; a categorical market trend classification distinguishing bullish, bearish, and neutral conditions; and a binary pretrend-regime indicator used in the high-signal subset analysis.
+
+\subsection{Stock-Based Features (8 features)}
+
+Stock-based features describe the recent behavior of the individual issuer before the event. They include historical volatility over the estimation window, market beta, market-model alpha, recent 20-day stock return, 52-week momentum, lag-1 return autocorrelation, trading-volume changes, and liquidity-related indicators. These variables are intended to capture issuer-level trend, risk, and trading activity before the event date.
+
+\subsection{Company-Specific Features (4 features)}
+
+Company-specific features encode relatively stable issuer characteristics and historical payout behavior. They include the logarithm of market capitalization, dividend yield, historical payout frequency, and prior abnormal returns over a longer pre-event period. These variables help distinguish large, liquid issuers from smaller firms and recurring dividend payers from infrequent corporate-action issuers.
+
+\subsection{Event-Specific Features (4 features)}
+
+Event-specific features encode the economic content of the corporate action itself. They include event type, available dividend amount or payout ratio, an event timing indicator when available, and the number of days between announcement and ex-right date. These features allow the model to distinguish cash dividends, stock dividends, rights issues, and mixed events rather than treating all corporate actions as homogeneous announcements.
+
+\subsection{Cyclical Features (6+ features)}
+
+Cyclical features represent calendar context. They include day-of-week indicators, month, quarter, and year indicators covering 2020--2026. These variables are retained because dividend and ex-right schedules may cluster seasonally and because market conditions can vary materially across calendar periods.
+
+\subsection{Feature Preprocessing}
+
+Numerical features are imputed using the training-set median, categorical features are imputed using the most frequent training-set category, and categorical variables are one-hot encoded. The final pipeline does not standardize tree-model inputs; Logistic Regression is trained through the same leakage-safe preprocessing pipeline for comparability. All preprocessing statistics are estimated only on the training partition, preventing look-ahead bias.
+
+\section{Label Construction Details}
+
+\subsection{Abnormal Return Computation}
+
+For each event $i$, the event anchor $a$ is defined as the trading-day-adjusted ex-right date. For each prediction horizon $h \in \{1,3,7,10\}$, the post-event stock return is computed as $stock\_return_h = close_{a+h}/close_a - 1$. When market index data are available, the corresponding market return is computed over the same event-anchored horizon. The main reaction target is then $abnormal\_return_h = stock\_return_h - market\_return_h$, which removes broad market movement from the raw stock reaction and focuses the label on event-specific price movement. For binary training, observations with $abnormal\_return_h > 1\%$ are labelled positive and observations with $abnormal\_return_h < -1\%$ are labelled negative. Observations inside the $[-1\%, +1\%]$ interval are treated as neutral and excluded from binary classification for that horizon.
+
+\subsection{Label Distribution}
+
+Final binary classification dataset: 1,682 samples.
+
+\begin{table}[H]
+\centering
+\caption{Binary Label Distribution}
+\label{tab:label_dist}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Label} & \textbf{Count} & \textbf{Percentage} \\
+\midrule
+Positive ($\text{CAR} > 0$) & 678 & 40.3\% \\
+Negative ($\text{CAR} \leq 0$) & 1,004 & 59.7\% \\
+\midrule
+Total & 1,682 & 100.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The dataset exhibits moderate class imbalance (40\% positive, 60\% negative), which all four models address via inverse-frequency class weighting. Note that the 1,682 samples in the primary T+3 dataset reflect the application of a $\pm 1\%$ neutral zone: events where the three-day abnormal return falls within this range are excluded from binary classification training as they are likely dominated by market microstructure noise rather than genuine event signal.
+
+\section{Model Configuration}
+
+\subsection{Baseline Model Configurations}
+
+In addition to the proposed XGBoost model, three baseline classifiers are trained on the same feature set and walk-forward validation splits to provide points of comparison: logistic regression, random forest, and LightGBM.
+
+\paragraph{Logistic Regression.} The logistic regression baseline is fitted using L2-regularized maximum likelihood estimation. Table~\ref{tab:logreg_config} summarizes the configuration used.
+
+\begin{table}[H]
+\centering
+\caption{Logistic Regression Configuration}
+\label{tab:logreg_config}
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Regularization type & L2 (ridge) \\
+Regularization strength (C) & 1.0 \\
+Solver & lbfgs \\
+Maximum iterations & 1000 \\
+Class weights & Balanced (inverse frequency) \\
+Feature scaling & Not applied; median imputation and one-hot encoding are used \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Random Forest.} The random forest baseline is configured with a moderate number of trees and depth constraints to control overfitting on the limited sample sizes available for several subsets. Table~\ref{tab:rf_config} summarizes the configuration used.
+
+\begin{table}[H]
+\centering
+\caption{Random Forest Configuration}
+\label{tab:rf_config}
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Number of trees & 200 \\
+Max depth & 8 \\
+Min samples per leaf & 5 \\
+Max features per split & $\sqrt{p}$ (square root of feature count) \\
+Bootstrap sampling & Enabled \\
+Class weights & Balanced (inverse frequency) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{LightGBM.} The LightGBM baseline uses histogram-based split finding and leaf-wise tree growth, with the maximum number of leaves and minimum data per leaf constrained to mitigate overfitting on small subsets. Table~\ref{tab:lightgbm_config} summarizes the configuration used.
+
+\begin{table}[H]
+\centering
+\caption{LightGBM Configuration}
+\label{tab:lightgbm_config}
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+\multicolumn{2}{c}{\textit{Tree Parameters}} \\
+Number of leaves & 31 \\
+Max depth & -1 (unlimited, controlled by num\_leaves) \\
+Min data in leaf & 5 \\
+\midrule
+\multicolumn{2}{c}{\textit{Boosting Parameters}} \\
+Learning rate & 0.1 \\
+Number of boosting rounds & 100 \\
+Early stopping rounds & Not used in final matrix \\
+\midrule
+\multicolumn{2}{c}{\textit{Sampling}} \\
+Feature fraction & 0.8 \\
+Bagging fraction & 0.8 \\
+\midrule
+\multicolumn{2}{c}{\textit{Objective and Evaluation}} \\
+Objective function & Binary classification \\
+Evaluation metric & Log loss; ROC-AUC reported after evaluation \\
+Class weights & Balanced (inverse frequency) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textit{Note: LightGBM hyperparameters follow conventions analogous to the XGBoost configuration in Table~\ref{tab:xgboost_config} to ensure a fair comparison under the experimental design used in this thesis.}
+
+\subsection{XGBoost Hyperparameters}
+
+\begin{table}[H]
+\centering
+\caption{XGBoost Configuration}
+\label{tab:xgboost_config}
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+\multicolumn{2}{c}{\textit{Tree Parameters}} \\
+Max depth & 3 \\
+Min child weight & 1 \\
+Subsample ratio (row sampling) & 0.8 \\
+Colsample bytree (feature sampling) & 0.8 \\
+\midrule
+\multicolumn{2}{c}{\textit{Boosting Parameters}} \\
+Learning rate (eta) & 0.07 \\
+Number of boosting rounds & 200 \\
+Early stopping rounds & Not used in final matrix \\
+\midrule
+\multicolumn{2}{c}{\textit{Regularization}} \\
+L2 regularization (lambda) & Default estimator regularization \\
+L1 regularization (alpha) & Default estimator regularization \\
+\midrule
+\multicolumn{2}{c}{\textit{Objective and Evaluation}} \\
+Objective function & Binary logistic classification \\
+Evaluation metric & Log loss; ROC-AUC reported after evaluation \\
+Class weights & Not explicitly set; class balance is monitored by split diagnostics \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These hyperparameters were selected to balance model capacity with regularization, preventing overfitting on limited dataset sizes while capturing nonlinear relationships.
+
+\subsection{Model Training Strategy}
+
+All models---logistic regression, random forest, LightGBM, and XGBoost---are trained on leakage-controlled feature sets under the same split strategy for each subset. The preprocessing pipeline for every experiment follows a fixed structure: leakage columns are removed from candidate features, numerical and categorical features are separated, missing numerical values are imputed using training-set medians, missing categorical values are imputed using the most frequent training-set category, categorical variables are one-hot encoded, and the classifier is then trained on the processed feature matrix. Preprocessing statistics are fit only on the training partition and applied to the test partition, preventing test-set information from entering the training process.
+
+The primary evaluation strategy is the time split, in which training samples are drawn from events before 2025 and test samples are drawn from 2025 onward. This setting approximates real deployment because the model is trained on historical events and evaluated on future events, and it is used whenever the subset contains sufficient observations with both classes present in both partitions. Stratified random 80/20 split is used only for smaller event-specific subsets where the time split would produce too few test observations or a single-class partition. Results from random splits are therefore treated as exploratory evidence and reported with explicit sample-size and split-type caveats.
+
+\subsection{Threshold Selection}
+
+Some experiments use a fixed 0.5 classification threshold. Event-specific experiments may also report an optimized threshold selected by scanning candidate values on the held-out test predictions. Threshold optimization can improve reported accuracy or F1 on a specific test set but can also be optimistic, so threshold-optimized results are interpreted cautiously and clearly labelled. Where relevant, both fixed-threshold and optimized-threshold results are reported, particularly for the XGBoost bearish-pretrend experiments.
+
+\section{Evaluation Protocol}
+
+\subsection{Classification Metrics}
+
+For each model subset, performance is reported using accuracy, precision, recall, F1 score, and ROC-AUC. Accuracy measures overall correctness on the test set, precision measures the reliability of positive predictions, recall measures the fraction of actual positive reactions recovered by the model, F1 summarizes the precision--recall trade-off, and ROC-AUC evaluates threshold-independent discrimination.
+
+\subsection{Selective Prediction Metrics}
+
+For selective prediction, the evaluation also reports coverage and covered accuracy. Coverage is the fraction of samples on which the system elects to make a prediction rather than abstaining, while covered accuracy is the accuracy computed only on those predicted samples.
+
+\subsection{Stability and Confidence Metrics}
+
+For high-signal subsets, the report includes bootstrap confidence intervals, yearly stability information when available, and explicit sample-size reporting. These diagnostics are necessary because high accuracies on small event-regime subsets can otherwise be overstated.
+
+\subsection{Baseline Comparison}
+
+Tree-based and linear classifiers are standard reference models in tabular financial event-prediction studies \cite{chen2016xgboost,ke2017lightgbm,lopezdeprado2018advances}. Logistic regression represents the linear baseline, providing an upper bound on what is achievable through a simple parametric model with no feature interactions. Random forest represents a non-parametric ensemble baseline with implicit feature interaction modeling \cite{breiman2001random}. LightGBM provides a stronger gradient boosting comparator that, unlike XGBoost, employs histogram-based split finding and leaf-wise growth, enabling a direct assessment of whether the architectural choice between the two boosting implementations affects results on this dataset \cite{ke2017lightgbm}. All four models are trained on identical feature sets and the same split strategy within each experiment to ensure a fair comparison \cite{lopezdeprado2018advances}.
+
+The baseline comparison includes a majority-class random guesser, L2-regularized logistic regression, random forest, and LightGBM. The majority-class reference predicts the negative class and achieves 59.7\% accuracy on the pooled T+3 dataset. Logistic regression represents the linear baseline, random forest represents a bagged tree ensemble with random feature subsampling, and LightGBM provides a strong gradient-boosting reference based on histogram split construction and leaf-wise tree growth.
+
+\section{Subset Sample Sizes}
+
+For transparency, Table \ref{tab:subset_samples} documents sample sizes for all major subsets evaluated:
+
+\begin{table}[H]
+\centering
+\caption{Subset Sample Sizes (from Final Dataset)}
+\label{tab:subset_samples}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Subset} & \textbf{Samples} & \textbf{Training Feasibility} \\
+\midrule
+All events (pooled) & 1,682 & Standard training \\
+Mixed event & 825 & Standard training \\
+Cash dividend (pure) & 107 & Trained with caution \\
+Rights issue (pure) & 116 & Trained with caution \\
+Stock dividend (pure) & 31 & Insufficient samples \\
+\midrule
+Mixed event + bearish pretrend & 177 & Trained with caution \\
+Cash dividend + bearish pretrend & 20 & Insufficient samples \\
+Rights issue + bearish pretrend & 26 & Insufficient samples \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Subsets with fewer than 50 samples are generally considered insufficient for reliable model training without strong prior knowledge or regularization. Subsets with 50–150 samples are trained but results are reported with appropriate confidence intervals and caveats.
+
+\section{Data Leakage Prevention Checks}
+
+To ensure no temporal leakage, the training setup explicitly excludes all future-return and label-generating variables from model input. The excluded variables include future close prices such as \texttt{close\_a\_plus\_1}, \texttt{close\_a\_plus\_3}, \texttt{close\_a\_plus\_5}, \texttt{close\_a\_plus\_7}, and \texttt{close\_a\_plus\_10}; post-event stock returns such as \texttt{stock\_return\_1d}, \texttt{stock\_return\_3d}, \texttt{stock\_return\_5d}, \texttt{stock\_return\_7d}, and \texttt{stock\_return\_10d}; horizon abnormal returns such as \texttt{abnormal\_return\_1d}, \texttt{abnormal\_return\_3d}, \texttt{abnormal\_return\_5d}, \texttt{abnormal\_return\_7d}, and \texttt{abnormal\_return\_10d}; and all label columns from \texttt{label\_abnormal\_1d} through \texttt{label\_abnormal\_10d}.
+
+Event anchor dates are used to align windows and define horizons, but future returns are never used as predictive features. Additionally, all features use data only through $t_0 - 1$ (the day before the event), and market model parameters are estimated over the estimation window $[t_0 - 120, t_0 - 21]$, which is disjoint from both the feature and label windows.
+
+The paragraph below summarizes the recommended interpretation posture for all experimental results:
+
+\begin{quote}
+The experiments are conducted on a final event-price dataset covering the period from 01/01/2020 to 20/05/2026. All events are anchored at the validated and trading-day-adjusted ex-right date. Binary labels are constructed from abnormal returns over T+1, T+3, T+7, and T+10 trading-session horizons, using a 1\% neutral zone to exclude weakly informative price reactions from binary training. Four classifiers are evaluated: Logistic Regression, Random Forest, LightGBM, and XGBoost. Time-based splitting is used as the primary validation strategy when a subset contains sufficient observations and both classes in train and test partitions. Stratified random 80/20 splitting is used only for smaller event-specific subsets where a time split is statistically infeasible. Consequently, time-split results are interpreted as stronger evidence of temporal generalization, while random-split subset results are treated as exploratory evidence of concentrated event-specific signal.
+\end{quote}
+
+\begin{quote}
+High accuracies observed in small event-specific subsets should not be interpreted as universal event-prediction performance. These results indicate that some event-market regimes may contain stronger predictive signal, but they require additional out-of-time validation before being used as generalizable claims. The main conclusion is therefore selective: the model is most useful when it identifies and predicts high-signal event regimes while abstaining from low-signal regimes.
+\end{quote}

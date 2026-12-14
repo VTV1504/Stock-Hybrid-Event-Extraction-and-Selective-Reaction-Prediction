@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "VRE",
+      "exchange": null,
+      "company_name": "Vincom Retail",
+      "event_type": "cash_dividend",
+      "event_description": "Kế hoạch chia cổ tức bằng tiền mặt tỷ lệ 10% (01 cổ phiếu nhận 1.000 đồng).",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": 0.10,
+      "cash_dividend_per_share": 1000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

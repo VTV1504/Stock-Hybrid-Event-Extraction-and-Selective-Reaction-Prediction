@@ -1,0 +1,56 @@
+\chapter{Additional Experimental Results}\label{app:additional_results}
+
+\section{Supplementary Model Matrix Notes}
+
+This appendix summarizes supplementary results from the final horizon--subset--split experiment matrix. The main body of Chapter 6 reports the primary interpretation, while this appendix records the comparative structure used to verify that all four classifiers were evaluated consistently. The completed matrix contains 160 runs formed by four prediction horizons, five event groups, two split strategies, and four model families. The horizons are T+1, T+3, T+7, and T+10 trading sessions after the adjusted ex-right date. The event groups are all events, cash dividends, rights issues, mixed-event bearish pretrend observations, and all bearish-pretrend observations. The models are Logistic Regression, Random Forest, LightGBM, and XGBoost.
+
+\section{Best Time-Split Rows}
+
+The time split trains on pre-2025 observations and evaluates on events from 2025 onward. This is the strongest validation design in the thesis because it preserves chronological ordering and therefore better approximates future deployment. Table~\ref{tab:appendix_best_time_rows} records representative best rows from the final matrix.
+
+\begin{table}[H]
+\centering
+\caption{Representative Best Time-Split Results}
+\label{tab:appendix_best_time_rows}
+\small
+\begin{tabular}{lllrrr}
+\toprule
+\textbf{Horizon} & \textbf{Subset} & \textbf{Best Model} & \textbf{Test Rows} & \textbf{Accuracy} & \textbf{ROC-AUC} \\
+\midrule
+T+1 & all\_events\_full & LightGBM & 421 & 64.1\% & 66.9\% \\
+T+3 & all\_events\_full & Random Forest & 713 & 62.7\% & 67.0\% \\
+T+7 & rights\_issue & XGBoost & 97 & 75.3\% & 68.3\% \\
+T+10 & mixed\_event\_bearish\_pretrend & XGBoost & 23 & 87.0\% & 85.7\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The time-split rows indicate that the pooled all-event task remains difficult, while certain event-regime subsets show substantially stronger performance. Because some subset-level time-split test sets are small, the results are interpreted as evidence of candidate high-signal regimes rather than definitive universal trading rules.
+
+\section{Best Stratified Random-Split Rows}
+
+The stratified random 80/20 split preserves label balance and is useful for identifying feature-space separability. It is not treated as the main out-of-time generalization estimate because years are mixed between train and test partitions. Table~\ref{tab:appendix_best_random_rows} records representative high-performing random-split rows.
+
+\begin{table}[H]
+\centering
+\caption{Representative Best Stratified Random-Split Results}
+\label{tab:appendix_best_random_rows}
+\small
+\begin{tabular}{lllrrr}
+\toprule
+\textbf{Horizon} & \textbf{Subset} & \textbf{Best Model} & \textbf{Test Rows} & \textbf{Accuracy} & \textbf{ROC-AUC} \\
+\midrule
+T+1 & rights\_issue & LightGBM & 24 & 95.8\% & 97.6\% \\
+T+1 & mixed\_event\_bearish\_pretrend & LightGBM & 36 & 97.2\% & 99.7\% \\
+T+3 & rights\_issue & XGBoost & 28 & 96.4\% & 98.2\% \\
+T+3 & bearish\_pretrend & XGBoost & 63 & 88.9\% & 94.7\% \\
+T+7 & rights\_issue & XGBoost & 33 & 93.9\% & 97.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The random-split rows show that some event regimes are highly separable under balanced sampling. These results motivate the selective prediction interpretation: the system should not force predictions on every event, but should identify regimes where event-specific features, market context, and pre-event trend jointly provide a stronger signal.
+
+\section{Interpretation of Supplementary Results}
+
+The supplementary results reinforce three conclusions. First, pooled all-event prediction is noisy because different corporate actions can produce different reactions depending on market context and issuer characteristics. Second, event-specific and regime-specific subsets can display stronger predictive structure, especially rights issues and bearish-pretrend regimes. Third, high random-split performance should be used as a diagnostic of separability rather than as a direct claim of deployment accuracy. The thesis therefore reports time-split results as the primary evidence and random-split results as exploratory support for high-signal-zone discovery.

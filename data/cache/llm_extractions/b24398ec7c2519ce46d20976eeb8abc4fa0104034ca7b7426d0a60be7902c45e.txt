@@ -1,0 +1,37 @@
+{
+  "events": [
+    {
+      "ticker": "TAL",
+      "exchange": "HoSE",
+      "company_name": "Taseco Land",
+      "event_type": "cash_dividend",
+      "event_description": "Chi trả cổ tức năm 2025 bằng tiền mặt",
+      "announcement_date": "28-05-2026",
+      "record_date": "28-05-2026",
+      "payment_date": "15-06-2026",
+      "cash_dividend_rate": "5%",
+      "cash_dividend_per_share": 500,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "TAL",
+      "exchange": "HoSE",
+      "company_name": "Taseco Land",
+      "event_type": "stock_dividend",
+      "event_description": "Phát hành cổ phiếu thưởng để trả cổ tức năm 2025",
+      "announcement_date": "28-05-2026",
+      "rights_ratio": "10:1",
+      "confidence": 1.0
+    },
+    {
+      "ticker": "TAL",
+      "exchange": "HoSE",
+      "company_name": "Taseco Land",
+      "event_type": "rights_issue",
+      "event_description": "Phát hành cổ phiếu để tăng vốn cổ phần",
+      "announcement_date": null,
+      "rights_ratio": "10:3",
+      "confidence": 1.0
+    }
+  ]
+}

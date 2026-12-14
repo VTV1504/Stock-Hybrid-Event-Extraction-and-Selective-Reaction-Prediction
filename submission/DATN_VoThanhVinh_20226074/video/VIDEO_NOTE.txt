@@ -1,0 +1,3 @@
+Demo video not included yet.
+
+Suggested demo: show the project structure, run an experiment from cached data without crawling or LLM calls, and open generated result tables and thesis assets.

@@ -1,0 +1,1 @@
+No baseline models were trained because metadata marks the dataset as using mock/synthetic price data.

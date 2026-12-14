@@ -1,0 +1,11 @@
+Missing or not detected items:
+- data\processed\ml_feature_metadata.json
+- environment.yml
+- reports\research_signal_analysis.md
+
+User TODO:
+- Paste public cloud link into LinkOnline.txt.
+- Presentation slides are available in ppt/ as Beamer source and PDF; convert to .pptx only if required.
+- Add demo video to video/ if available.
+- Add official assignment sheet to report/ if available.
+- Add Overleaf link to report/Overleaf_Link.txt if available.

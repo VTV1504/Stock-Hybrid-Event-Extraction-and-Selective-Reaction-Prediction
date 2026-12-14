@@ -1,0 +1,12 @@
+{
+  "repository_name": "Stock-Hybrid-Event-Extraction-and-Selective-Reaction-Prediction",
+  "title": "Stock Hybrid Event Extraction & Selective Reaction Prediction",
+  "visibility": "private",
+  "source_files_copied": 1867,
+  "bytes_copied": 494167995,
+  "exclusion_records": 376,
+  "python_sources_parsed": 96,
+  "original_files_deleted": 0,
+  "collection_extraction_training_performed": false,
+  "source_pdf_sha256": "89f96391554d34e35e9bfec86da597e61e5b7166196932438838b26b5faaf689"
+}

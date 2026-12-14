@@ -1,0 +1,5 @@
+model,candidate_id,fold,score
+xgboost,"n=180,depth=2",train_before_2022_validate_2022,0.5215355805243446
+xgboost,"n=180,depth=2",train_before_2023_validate_2023,0.4873547505126452
+xgboost,"n=300,depth=3",train_before_2022_validate_2022,0.5097575399172087
+xgboost,"n=300,depth=3",train_before_2023_validate_2023,0.5789473684210527

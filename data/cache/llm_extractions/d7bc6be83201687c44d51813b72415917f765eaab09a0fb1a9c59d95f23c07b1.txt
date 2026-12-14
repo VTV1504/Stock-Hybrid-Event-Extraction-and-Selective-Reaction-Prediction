@@ -1,0 +1,68 @@
+{
+  "events": [
+    {
+      "ticker": "BMP",
+      "exchange": "HOSE",
+      "company_name": "CTCP Nhựa Bình Minh",
+      "event_type": "cash_dividend",
+      "event_description": "Dự kiến chi trả cổ tức đợt 2/2025 bằng tiền mặt",
+      "announcement_date": "2025-05-20",
+      "record_date": "2025-05-20",
+      "payment_date": "2025-06-10",
+      "cash_dividend_rate": 83.6,
+      "cash_dividend_per_share": 8360,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "CCV",
+      "exchange": null,
+      "company_name": "CTCP Tư vấn Xây dựng Công nghiệp và Đô thị Việt Nam",
+      "event_type": "cash_dividend",
+      "event_description": "Chốt quyền chia cổ tức năm 2025 bằng tiền mặt",
+      "announcement_date": null,
+      "record_date": "2025-05-25",
+      "payment_date": "2025-06-09",
+      "cash_dividend_rate": 63.16,
+      "cash_dividend_per_share": 6316,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "MEF",
+      "exchange": null,
+      "company_name": "CTCP Meinfa",
+      "event_type": "cash_dividend",
+      "event_description": "Đăng ký cuối cùng trả cổ tức 2025 bằng tiền mặt",
+      "announcement_date": "2025-05-22",
+      "record_date": "2025-05-22",
+      "payment_date": "2026-01-01",
+      "cash_dividend_rate": 60.0,
+      "cash_dividend_per_share": 6000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "TCB",
+      "exchange": null,
+      "company_name": "Techcombank",
+      "event_type": "cash_dividend",
+      "event_description": "Ngày đăng ký cuối cùng nhận cổ tức năm 2025 bằng tiền mặt",
+      "announcement_date": null,
+      "record_date": "2026-05-20",
+      "payment_date": null,
+      "cash_dividend_rate": 7.0,
+      "cash_dividend_per_share": 700,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+Bạn là bộ trích xuất dữ liệu sự kiện tài chính từ tin tức tiếng Việt.
+Chỉ trả về JSON hợp lệ. Không markdown. Không giải thích. Không thêm text ngoài JSON.
+
+Sự kiện cần nhận diện: cổ tức tiền mặt, cổ tức cổ phiếu, cổ tức hỗn hợp, quyền mua, chào bán/phát hành thêm cho cổ đông hiện hữu.
+Nếu bài có nhiều mã cổ phiếu, trả nhiều phần tử trong mảng events.
+Nếu không có sự kiện phù hợp, trả đúng: {"events": []}
+Không dự đoán giá cổ phiếu. Không phân tích cảm xúc.
+Chỉ lấy thông tin tường minh; không chắc thì điền null và giảm confidence.
+Mỗi event phải có ticker nếu văn bản có mã cổ phiếu. Nếu không xác định được ticker cho event thì không trả event đó, hoặc chỉ trả với confidence rất thấp.
+
+event_type chỉ được là: cash_dividend, stock_dividend, mixed_dividend, rights_issue, public_offering, unknown.
+Ngày dùng YYYY-MM-DD hoặc null. 25% -> 0.25. 2.500 đồng/cp -> 2500.
+
+Schema bắt buộc:
+{
+  "events": [
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": null,
+      "event_type": "unknown",
+      "event_description": null,
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.0
+    }
+  ]
+}
+
+Tiêu đề: SHS chốt ngày chia cổ tức 2024 bằng tiền mặt tỷ lệ 10%
+URL nguồn: https://cafef.vn/shs-chot-ngay-chia-co-tuc-2024-bang-tien-mat-ty-le-10-188250416100127226.chn
+
+Văn bản:
+SHS chốt ngày chia cổ tức 2024 bằng tiền mặt tỷ lệ 10%
+SHS sắp chi gần 813,2 tỷ đồng để trả cổ tức năm 2024 cho cổ đông bằng tiền mặt tỷ lệ 10%, ngày đăng ký cuối cùng 25/4/2025, dự kiến thanh toán ngày 25/8/2025.
+Công ty Cổ phần Chứng khoán Sài Gòn - Hà Nội (MCK: SHS, sàn HNX) vừa công bố Quyết định của Hội đồng quản trị về việc thông qua ngày đăng ký cuối cùng chốt danh sách cổ đông thực hiện trả cổ tức cho cổ đông.
+Theo đó, SHS dự kiến chi trả cổ tức năm 2024 cho cổ đông bằng tiền mặt với tỷ lệ 10%, tức cổ đông sở hữu 1 cổ phiếu sẽ được nhận 1.000 đồng.
+Ngày đăng ký cuối cùng thực hiện quyền nhận cổ tức là ngày 25/4/2025, ngày thanh toán dự kiến 25/8/2025.
+Với gần 813,2 triệu cổ phiếu đang lưu hành trên thị trường, ước tính SHS sẽ phải chi gần 813,2 tỷ đồng cho đợt chi trả cổ tức cho cổ đông lần này.
+Trong đó, theo ghi nhận tại thời điểm ngày 31/12/2024, Công ty Cổ phần Tập đoàn T&T đang sở hữu hơn 45,5 triệu cổ phiếu SHS (tỷ lệ sở hữu 5,6%), dự kiến sẽ nhận về hơn 45,5 tỷ đồng cổ tức từ SHS.
+Cũng tại thời điểm cuối năm 2024, ông Đỗ Quang Vinh- Chủ tịch HĐQT của SHS đang sở hữu 12,5 triệu cổ phiếu SHS (tỷ lệ sở hữu 1,54%), dự kiến nhận về 12,5 tỷ đồng tiền cổ tức.
+Đồng thời, Hội đồng SHS cũng đã thông qua việc giữ nguyên ngày 25/4/2025 là ngày đăng ký cuối cùng chốt danh sách cổ đông thực hiện phát hành cổ phiếu để trả cổ tức năm 2023 bằng cổ phiếu.
+Cùng chiều diễn biến, ngày 25/4/2025 tới đây cũng là ngày đăng ký cuối cùng để phân bổ quyền nhận cổ tức năm 2023 bằng cổ phiếu của SHS.
+Theo kế hoạch, SHS dự kiến phát hành gần 40,7 triệu cổ phiếu để trả cổ tức năm 2023 cho cổ đông với tỷ lệ thực hiện quyền 100:5, tức cổ đông sở hữu 100 cổ phiếu sẽ được nhận 5 cổ phiếu mới.
+Nguồn vốn phát hành sẽ được lấy từ nguồn lợi nhuận sau thuế năm 2023, căn cứ trên báo cáo tài chính kiểm toán năm 2023, năm 2024 và đảm bảo tuân thủ các quy định của pháp luật.
+Liên quan đến cổ phiếu của SHS, mới đây doanh nghiệp vừa có văn bản thông báo việc dừng chào bán cổ phiếu ra công chúng theo Giấy chứng nhận đăng ký chào bán cổ phiếu ra công chúng số 63/GCN-UBCK do Ủy ban Chứng khoán Nhà nước (UBCKNN) cấp ngày 18/3/2025.
+Việc dừng chào bán đợt cổ phiếu này đã được Đại hội đồng cổ đông (ĐHĐCĐ) thường niên năm 2025 của SHS thông qua theo Nghị quyết số 01-2025/NQ-ĐHĐCĐ ngày 10/4/2025 vừa qua.
+Theo đó, SHS đã trình cổ đông về việc dừng thực hiện Phương án chào bán thêm cổ phiếu cho cổ đông hiện hữu lần này.
+Theo phương án phát hành trước đó, SHS dự kiến chào bán gần 813,2 triệu cổ phiếu cho cổ đông hiện hữu với tỷ lệ thực hiện quyền 1:1, tức cổ đông sở hữu 1 cổ phiếu sẽ được mua 1 cổ phiếu mới.
+Với giá chào bán 10.000 đồng/cổ phiếu, tổng giá trị vốn huy động dự kiến gần 8.131,6 tỷ đồng.
+Source publication date: 2025-04-16

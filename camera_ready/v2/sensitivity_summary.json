@@ -1,0 +1,16 @@
+{
+  "rows": 2470,
+  "publication_counts": {
+    "before_anchor": 2339,
+    "after_anchor": 70,
+    "on_anchor_clock_unverified": 61
+  },
+  "late_distinct_urls": 28,
+  "earlier_source_candidate_pairs": 44,
+  "late_rows_with_candidate": 14,
+  "rescued_rows": 0,
+  "strict_duplicate_members": 0,
+  "exact_duplicates_removed": 0,
+  "rows_after_exact_dedup": 2470,
+  "manual_review_rows": 1961
+}

@@ -1,0 +1,15 @@
+{
+  "events": [
+    {
+      "ticker": "QNS",
+      "exchange": null,
+      "company_name": "CTCP Đường Quảng Ngãi",
+      "event_type": "cash_dividend",
+      "event_description": "Dự kiến chi trả cổ tức bằng tiền cho cổ đông năm 2025",
+      "announcement_date": "2026-04-17",
+      "payment_date": "2026-04-28",
+      "cash_dividend_per_share": 2000,
+      "confidence": 1.0
+    }
+  ]
+}

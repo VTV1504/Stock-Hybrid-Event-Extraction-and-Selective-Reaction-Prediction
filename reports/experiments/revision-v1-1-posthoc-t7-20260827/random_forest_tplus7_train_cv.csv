@@ -1,0 +1,5 @@
+model,candidate_id,fold,score
+random_forest,depth=6,train_before_2022_validate_2022,0.5177413767506309
+random_forest,depth=6,train_before_2023_validate_2023,0.5535714285714286
+random_forest,depth=10,train_before_2022_validate_2022,0.4966595734151532
+random_forest,depth=10,train_before_2023_validate_2023,0.5278159340659341

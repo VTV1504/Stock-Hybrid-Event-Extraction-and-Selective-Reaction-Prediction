@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "PTG",
+      "exchange": null,
+      "company_name": "Công ty Cổ phần May Xuất khẩu Phan Thiết",
+      "event_type": "cash_dividend",
+      "event_description": "Công ty chốt danh sách cổ đông để chi trả cổ tức năm 2025 bằng tiền mặt với tỷ lệ 50%, tương ứng mỗi cổ phiếu nhận 5.000 đồng.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": "2026-06-11",
+      "cash_dividend_rate": 0.5,
+      "cash_dividend_per_share": 5000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "BAF",
+      "exchange": null,
+      "company_name": "Nông nghiệp BAF",
+      "event_type": "mixed_dividend",
+      "event_description": "Chia cổ tức và cổ phiếu thưởng tổng tỷ lệ 20%. Công ty dự kiến chi trả cổ tức bằng cổ phiếu với tỷ lệ 10% và phát hành cổ phiếu thưởng với tỷ lệ 10%. Dự kiến phát hành 30,4 triệu cổ phiếu trả cổ tức và 30,4 triệu đơn vị cổ phiếu thưởng. Giá phát hành là 10.000 đồng/cổ phiếu.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": 0.1,
+      "rights_ratio": 0.1,
+      "issue_price": 10000,
+      "confidence": 1.0
+    }
+  ]
+}

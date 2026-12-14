@@ -1,0 +1,55 @@
+{
+  "events": [
+    {
+      "ticker": "APF",
+      "exchange": null,
+      "company_name": "Doanh nghiệp sản xuất Ethanol",
+      "event_type": "mixed_dividend",
+      "event_description": "Cổ tức năm 2020: 50% bằng tiền mặt và 10% bằng cổ phiếu.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": 0.50,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": 0.10,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "APF",
+      "exchange": null,
+      "company_name": "Doanh nghiệp sản xuất Ethanol",
+      "event_type": "mixed_dividend",
+      "event_description": "Cổ tức năm 2021: 40% bằng tiền mặt và 10% bằng cổ phiếu.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": 0.40,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": 0.10,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "APF",
+      "exchange": null,
+      "company_name": "Doanh nghiệp sản xuất Ethanol",
+      "event_type": "planned_dividend",
+      "event_description": "Kế hoạch chi trả cổ tức năm 2025 (dự kiến trình ĐHĐCĐ 2026): Tổng tỷ lệ 35%. Dự kiến trả 25% bằng tiền mặt và 10% bằng cổ phiếu.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": 0.25,
+      "cash_dividend_per_share": 2500,
+      "stock_dividend_rate": 0.10,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.9
+    }
+  ]
+}

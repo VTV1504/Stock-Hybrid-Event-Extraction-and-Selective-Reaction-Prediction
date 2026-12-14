@@ -1,0 +1,5 @@
+Dependencies are installed with:
+
+pip install -r requirements.txt
+
+System-wide Python packages are not copied into this submission folder. If a package import fails, reinstall from `requirements.txt` in a clean virtual environment.

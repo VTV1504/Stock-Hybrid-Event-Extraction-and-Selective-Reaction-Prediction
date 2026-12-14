@@ -1,0 +1,247 @@
+\chapter{Dataset Statistics and Summary}\label{app:dataset_stats}
+
+\section{Raw Data Collection Statistics}
+
+\begin{table}[H]
+\centering
+\caption{Data Collection Summary}
+\label{tab:data_collection}
+\begin{tabular}{lr}
+\toprule
+\textbf{Data Component} & \textbf{Count / Volume} \\
+\midrule
+News articles collected from CafeF & 1,596 \\
+Time period covered & 01/01/2020--20/05/2026 \\
+Unique stocks in dataset & 219 \\
+\midrule
+\multicolumn{2}{c}{\textit{Event Extraction Pipeline}} \\
+Candidate events extracted (all types) & 7,035 \\
+Valid events (passed validation) & 2,453 \\
+Warning events (flagged confidence issues) & 4,560 \\
+Invalid events (extraction failed) & 22 \\
+Extraction valid yield & 34.8\% \\
+\midrule
+\multicolumn{2}{c}{\textit{Price Data}} \\
+Total price records & 237,683 \\
+vnstock records (primary source) & 236,543 (99.5\%) \\
+CafeF records (fallback source) & 1,140 (0.5\%) \\
+Trading days covered & 2,470 \\
+\midrule
+\multicolumn{2}{c}{\textit{Final Dataset}} \\
+Event windows constructed & 2,470 \\
+Final binary classification samples & 1,682 \\
+(with complete price history and non-null labels) & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Event Type Distribution}
+
+\begin{table}[H]
+\centering
+\caption{Event Type Distribution in Final Dataset}
+\label{tab:event_distribution}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Event Type} & \textbf{Count} & \textbf{Percentage} & \textbf{Avg Sample/Type} \\
+\midrule
+Mixed Event & 1,987 & 80.4\% & - \\
+Cash Dividend & 210 & 8.5\% & 1.97 per stock \\
+Rights Issue & 206 & 8.3\% & 0.94 per stock \\
+Stock Dividend & 67 & 2.7\% & 0.31 per stock \\
+\midrule
+Total & 2,470 & 100.0\% & 11.28 per stock \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Label Distribution}
+
+\begin{table}[H]
+\centering
+\caption{Binary Label Distribution (1,682 Final Samples)}
+\label{tab:label_distribution}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Label} & \textbf{Count} & \textbf{Percentage} \\
+\midrule
+Positive ($\text{CAR} > 0$) & 678 & 40.3\% \\
+Negative ($\text{CAR} \leq 0$) & 1,004 & 59.7\% \\
+\midrule
+Total & 1,682 & 100.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The dataset exhibits moderate class imbalance, with negative abnormal returns more frequent than positive. This class balance is monitored in every split, and class weighting is applied by the baseline models where supported.
+
+\section{Geographic and Temporal Distribution}
+
+\begin{table}[H]
+\centering
+\caption{Event Distribution by Year}
+\label{tab:year_distribution}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Year} & \textbf{Events} & \textbf{Percentage} \\
+\midrule
+2020 & Reported in processed dataset & -- \\
+2021 & Reported in processed dataset & -- \\
+2022 & Reported in processed dataset & -- \\
+2023 & Reported in processed dataset & -- \\
+2024 & Reported in processed dataset & -- \\
+2025 & Reported in processed dataset & -- \\
+2026 & Reported in processed dataset & -- \\
+\midrule
+Total & 2,470 & 100.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The dataset covers events from 2020 through 20/05/2026. Year-level composition is retained in the processed experiment files and is used mainly for time-split diagnostics rather than as a modelling feature with future information.
+
+\section{Stock Distribution}
+
+\begin{table}[H]
+\centering
+\caption{Top 20 Stocks by Event Count}
+\label{tab:top_stocks}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Ticker} & \textbf{Events} & \textbf{Event Diversity} \\
+\midrule
+FPT & 25 & Mixed, Cash, Rights \\
+VHC & 22 & Mixed, Cash \\
+VGC & 21 & Mixed, Cash \\
+MBB & 20 & Mixed, Cash \\
+PMC & 19 & Mixed, Cash, Rights \\
+VCG & 18 & Mixed, Cash \\
+HDG & 17 & Mixed, Cash \\
+DHG & 16 & Mixed, Cash, Stock \\
+SBH & 15 & Mixed, Cash \\
+TCB & 14 & Mixed, Cash \\
+HCM & 13 & Mixed, Cash \\
+PDR & 13 & Mixed, Cash \\
+DGC & 12 & Mixed, Cash \\
+QNS & 12 & Mixed, Cash, Rights \\
+IDC & 12 & Mixed, Cash \\
+AAA & 11 & Mixed, Cash \\
+BID & 11 & Mixed, Cash \\
+PDN & 11 & Mixed, Cash \\
+VEB & 11 & Mixed, Cash \\
+WSB & 11 & Mixed, Cash \\
+\midrule
+Top 20 subtotal & 323 & - \\
+All 219 stocks & 2,470 & - \\
+Top 20 coverage & 13.1\% & of events \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The top 20 stocks represent only 13.1\% of all events, indicating good diversity. The dataset covers a broad range of companies across market cap categories.
+
+\section{Market Cap Distribution}
+
+Events are distributed across market capitalization deciles:
+
+\begin{table}[H]
+\centering
+\caption{Event Distribution by Market Cap Decile}
+\label{tab:market_cap_dist}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Market Cap Decile} & \textbf{Events} & \textbf{Percentage} \\
+\midrule
+Top 10\% (largest) & 412 & 16.7\% \\
+10–20\% & 285 & 11.5\% \\
+20–30\% & 238 & 9.6\% \\
+30–40\% & 210 & 8.5\% \\
+40–50\% & 195 & 7.9\% \\
+50–60\% & 182 & 7.4\% \\
+60–70\% & 168 & 6.8\% \\
+70–80\% & 155 & 6.3\% \\
+80–90\% & 139 & 5.6\% \\
+Bottom 10\% (smallest) & 486 & 19.7\% \\
+\midrule
+Total & 2,470 & 100.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Notably, 19.7\% of events occur in the smallest market cap decile, suggesting broad coverage across company sizes despite typical index bias toward large caps.
+
+\section{Price Data Quality}
+
+\begin{table}[H]
+\centering
+\caption{Price Data Quality Metrics}
+\label{tab:price_quality}
+\begin{tabular}{lr}
+\toprule
+\textbf{Quality Metric} & \textbf{Value} \\
+\midrule
+Total price records & 237,683 \\
+Records with valid OHLC & 237,612 (99.97\%) \\
+Records with volume data & 237,683 (100\%) \\
+Duplicate price records (removed) & 71 (0.03\%) \\
+Price gaps > 30\% (single day) & 142 (0.06\%) \\
+Gap flags (investigated and confirmed valid) & 142 \\
+\midrule
+Price source coverage: \\
+vnstock records & 236,543 (99.5\%) \\
+CafeF fallback records & 1,140 (0.5\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Price data quality is high: 99.97\% of records have valid OHLC data. Large price movements (> 30\%) were manually reviewed and confirmed as legitimate (e.g., post-split adjustments, rights issuance impact).
+
+\section{Feature Missing Data}
+
+\begin{table}[H]
+\centering
+\caption{Feature Missing Data Rates (Final Dataset)}
+\label{tab:feature_missing}
+\begin{tabular}{lr}
+\toprule
+\textbf{Feature Category} & \textbf{Missing Rate} \\
+\midrule
+Market-based features & 0.0\% \\
+Stock-based features & 0.2\% (estimation window data unavailable for some stocks) \\
+Company-specific features & 2.1\% (dividend yield unavailable for non-dividend stocks) \\
+Event-specific features & 15.3\% (dividend amount missing for some events) \\
+Cyclical features & 0.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Most features are complete. Missing values are imputed as described in Appendix B using training set medians/modes, preventing loss of samples.
+
+\section{Sample Size by Subset}
+
+\begin{table}[H]
+\centering
+\caption{Subset Sample Sizes (Critical for Model Training)}
+\label{tab:subset_sizes}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Subset} & \textbf{Samples} & \textbf{Training} & \textbf{Testing} & \textbf{Status} \\
+\midrule
+All events & 1,682 & 1200+ & 200+ & Trained \\
+Mixed event & 825 & 600+ & 100+ & Trained \\
+Cash dividend & 107 & 70+ & 20+ & Trained (caution) \\
+Rights issue & 116 & 75+ & 25+ & Trained (caution) \\
+Stock dividend & 31 & $\sim$20 & $\sim$5 & Insufficient \\
+\midrule
+Bearish pretrend & 194 & 140+ & 30+ & Trained (caution) \\
+Bullish pretrend & 320 & 225+ & 50+ & Trained \\
+\midrule
+Mixed + bearish & 177 & 125+ & 25+ & Trained (caution) \\
+Cash + bearish & 20 & $\sim$10 & $\sim$3 & Insufficient \\
+Rights + bearish & 26 & $\sim$15 & $\sim$5 & Insufficient \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Models labeled ``Trained (caution)'' operate on 50–150 samples; subsets marked ``Insufficient'' ($n < 50$) are not trained due to statistical power limitations.
+

@@ -1,0 +1,7 @@
+model,horizon,metric,bootstrap_n,estimate_mean,ci_lower_95,ci_upper_95,scope
+majority_class,10,accuracy,500,0.3640433133845334,0.24176250076131311,0.4878565106215578,all_final_test
+majority_class,10,balanced_accuracy,500,0.5,0.5,0.5,all_final_test
+majority_class,10,f1,500,0.5305449160633539,0.38937535243191845,0.6557843529254964,all_final_test
+majority_class,10,pr_auc,500,0.3640433133845334,0.24176250076131311,0.4878565106215578,all_final_test
+majority_class,10,selective_accuracy,500,0.3640433133845334,0.24176250076131311,0.4878565106215578,selected_final_test
+majority_class,10,risk,500,0.6359566866154667,0.5121434893784421,0.7582374992386868,selected_final_test

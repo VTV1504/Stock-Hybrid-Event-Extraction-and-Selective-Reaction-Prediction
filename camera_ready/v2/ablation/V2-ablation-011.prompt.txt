@@ -1,0 +1,48 @@
+Bạn là bộ trích xuất dữ liệu sự kiện tài chính từ tin tức tiếng Việt.
+Chỉ trả về JSON hợp lệ. Không markdown. Không giải thích. Không thêm text ngoài JSON.
+
+Sự kiện cần nhận diện: cổ tức tiền mặt, cổ tức cổ phiếu, cổ tức hỗn hợp, quyền mua, chào bán/phát hành thêm cho cổ đông hiện hữu.
+Nếu bài có nhiều mã cổ phiếu, trả nhiều phần tử trong mảng events.
+Nếu không có sự kiện phù hợp, trả đúng: {"events": []}
+Không dự đoán giá cổ phiếu. Không phân tích cảm xúc.
+Chỉ lấy thông tin tường minh; không chắc thì điền null và giảm confidence.
+Mỗi event phải có ticker nếu văn bản có mã cổ phiếu. Nếu không xác định được ticker cho event thì không trả event đó, hoặc chỉ trả với confidence rất thấp.
+
+event_type chỉ được là: cash_dividend, stock_dividend, mixed_dividend, rights_issue, public_offering, unknown.
+Ngày dùng YYYY-MM-DD hoặc null. 25% -> 0.25. 2.500 đồng/cp -> 2500.
+
+Schema bắt buộc:
+{
+  "events": [
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": null,
+      "event_type": "unknown",
+      "event_description": null,
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.0
+    }
+  ]
+}
+
+Tiêu đề: Một công ty chốt danh sách trả cổ tức tiền mặt "khủng" tỷ lệ 51% vào ngày mai
+URL nguồn: https://cafef.vn/mot-cong-ty-chot-danh-sach-tra-co-tuc-tien-mat-khung-ty-le-51-vao-ngay-mai-188251217083817774.chn
+
+Văn bản:
+Một công ty chốt danh sách trả cổ tức tiền mặt "khủng" tỷ lệ 51% vào ngày mai
+Đây là mức cổ tức cao nhất của doanh nghiệp kể từ khi lên sàn, vượt cả mức đỉnh 45% của năm 2021.
+CTCP Phụ tùng máy số 1 (mã FT1) vừa công bố ngày 19/12/2025 là ngày đăng ký cuối cùng để thực hiện chi trả cổ tức năm 2024 bằng tiền mặt, với tỷ lệ lên tới 51,42%, tương đương mỗi cổ phiếu nhận 5.142 đồng. Thời gian thanh toán dự kiến bắt đầu từ 20/1/2026. Đây là mức cổ tức cao nhất của doanh nghiệp kể từ khi lên sàn, vượt cả mức đỉnh 45% của năm 2021. Với hơn 7 triệu cổ phiếu đang lưu hành, FT1 dự kiến chi hơn 36 tỷ đồng cho đợt trả cổ tức lần này.
+Trong đó, công ty mẹ là Tổng Công ty Máy động lực và Máy nông nghiệp Việt Nam - CTCP (VEAM, UPCoM: VEA) hưởng lợi lớn nhất nhờ nắm giữ trực tiếp 55% vốn FT1, tương ứng thu về khoảng 20 tỷ đồng. 
+CTCP Phụ tùng Máy số 1 (FUTU 1) tiền thân là Nhà máy Phụ tùng Ô tô số 1 thành lập vào năm 1968, chuyển đổi thành Nhà máy Phụ tùng Máy động lực và Máy nông nghiệp số 1 vào năm 1991. Đơn vị này tiếp tục đổi tên trong các năm sau đó, lần lượt thành Công ty Phụ tùng Máy số 1 (1995), Công ty TNHH MTV Phụ tùng Máy số 1 (2004) và CTCP Phụ tùng Máy số 1 (2008). Công ty cho biết sở hữu dây chuyền sản xuất được trang bị nhiều máy móc, thiết bị với các công nghệ sản xuất khác nhau như đúc, rèn dập, nhiệt luyện, gia công cơ khí. Khách hàng bao gồm Honda, Yamaha, Atsumitec, Sumitomo Heavy Industries Vietnam, Schaeffler Vietnam, Piaggio Vietnam…
+Về tình hình kinh doanh, năm 2024, công ty đạt doanh thu 920,5 tỷ đồng và LNST 69,4 tỷ đồng; tăng lần lượt 1% và 17% so với cùng kỳ năm trước.
+Cổ phiếu FT1 giao dịch lần đầu tiên trên sàn UPCoM vào ngày 27/09/2017. Kết phiên giao dịch 16/12, cổ phiếu FT1 có giá là 52.600 đồng/cp.
+Source publication date: 2025-12-17

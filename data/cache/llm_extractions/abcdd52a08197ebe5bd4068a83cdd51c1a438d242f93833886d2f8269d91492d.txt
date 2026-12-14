@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "RAL",
+      "exchange": "HOSE",
+      "company_name": "Công ty CP Bóng đèn Phích nước Rạng Đông",
+      "event_type": "cash_dividend",
+      "event_description": "Thanh toán cổ tức đợt 2/2025 bằng tiền",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": "05-14",
+      "cash_dividend_rate": 25,
+      "cash_dividend_per_share": 2500,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

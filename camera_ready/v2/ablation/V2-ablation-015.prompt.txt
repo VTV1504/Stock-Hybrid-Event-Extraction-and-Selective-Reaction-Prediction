@@ -1,0 +1,55 @@
+Bạn là bộ trích xuất dữ liệu sự kiện tài chính từ tin tức tiếng Việt.
+Chỉ trả về JSON hợp lệ. Không markdown. Không giải thích. Không thêm text ngoài JSON.
+
+Sự kiện cần nhận diện: cổ tức tiền mặt, cổ tức cổ phiếu, cổ tức hỗn hợp, quyền mua, chào bán/phát hành thêm cho cổ đông hiện hữu.
+Nếu bài có nhiều mã cổ phiếu, trả nhiều phần tử trong mảng events.
+Nếu không có sự kiện phù hợp, trả đúng: {"events": []}
+Không dự đoán giá cổ phiếu. Không phân tích cảm xúc.
+Chỉ lấy thông tin tường minh; không chắc thì điền null và giảm confidence.
+Mỗi event phải có ticker nếu văn bản có mã cổ phiếu. Nếu không xác định được ticker cho event thì không trả event đó, hoặc chỉ trả với confidence rất thấp.
+
+event_type chỉ được là: cash_dividend, stock_dividend, mixed_dividend, rights_issue, public_offering, unknown.
+Ngày dùng YYYY-MM-DD hoặc null. 25% -> 0.25. 2.500 đồng/cp -> 2500.
+
+Schema bắt buộc:
+{
+  "events": [
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": null,
+      "event_type": "unknown",
+      "event_description": null,
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.0
+    }
+  ]
+}
+
+Tiêu đề: Nhựa Bình Minh sắp chia cổ tức tiền mặt với tỷ lệ 83,6%
+URL nguồn: https://cafef.vn/nhua-binh-minh-sap-chia-co-tuc-tien-mat-voi-ty-le-836-188260430140409487.chn
+
+Văn bản:
+Nhựa Bình Minh sắp chia cổ tức tiền mặt với tỷ lệ 83,6%
+Ngày 20/5/2026 tới đây, Nhựa Bình Minh sẽ chốt danh sách cổ đông để chi trả cổ tức còn lại năm 2025 bằng tiền mặt với tỷ lệ 83,6%, thời gian chi trả dự kiến 10/6/2026.
+Công ty Cổ phần Nhựa Bình Minh (MCK: BMP, sàn HoSE) vừa công bố Nghị quyết của Hội đồng quản trị về việc trả cổ tức còn lại của năm 2025 bằng tiền tiền mặt (lần thứ 2).
+Theo đó, doanh nghiệp sẽ thực hiện chi trả cổ tức cho cổ đông bằng tiền mặt với tỷ lệ 83,6%, tức cổ đông sở hữu 1 cổ phiếu sẽ được nhận 8.360 đồng.
+Với hơn 81,86 triệu cổ phiếu BMP đang lưu hành, ước tính Nhựa Bình Minh sẽ phải chi khoảng gần 684,4 tỷ đồng cho đợt chi trả cổ tức cho cổ đông lần này.
+Ngày đăng ký cuối cùng thực hiện quyền nhận cổ tức là 20/5/2026, thời gian chi trả dự kiến 10/6/2026.
+Ảnh minh họa
+Trong đó, tính đến ngày 31/12//2025, cổ đông đến từ Thái Lan là Nawaplastic Industries Co.,ltd đang sở hữu hơn 45 triệu cổ phiếu BMP, ước tính sẽ nhận về hơn 376,3 tỷ đồng tiền cổ tức từ Nhựa Bình Minh.
+Về tình hình kinh doanh, theo báo cáo tài chính hợp nhất quý I/2025, Nhựa Bình Minh mang về doanh thu thuần hơn 1.457,3 tỷ đồng, tăng 5,4% so với cùng kỳ năm ngoái. Trừ đi giá vốn, lợi nhuận gộp đạt gần 688,1 tỷ đồng, tăng 16,6%.
+Trong kỳ, doanh nghiệp còn thu về gần 24,9 tỷ đồng doanh thu từ hoạt động tài chính, tăng 18% so với cùng kỳ năm ngoái. Cùng chiều, chi phí tài chính tăng từ gần 39,8 tỷ đồng lên hơn 52,7 tỷ đồng; chi phí bán hàng tăng 34%, lên mức hơn 244,2 tỷ đồng; chi phí quản lý doanh nghiệp hơn 37,7 tỷ đồng, tăng 17,8%.
+Kết quả, sau khấu trừ đi các khoản thuế phí, Nhựa Bình Minh báo lãi ròng gần 304 tỷ đồng, tăng 6% so với quý I/2025.
+Năm 2026, Nhựa Bình Minh lên kế hoạch kinh doanh với lợi nhuận sau thuế thu nhập doanh nghiệp dự kiến đạt 1.278 tỷ đồng. Như vậy, kết thúc quý I/2026, doanh nghiệp đã hoàn thành được gần 23,8% kế hoạch lợi nhuận đã đề ra.
+Tính đến ngày 31/3/2026, tổng tài sản của Nhựa Bình Minh tăng 19,2% so với đầu năm, lên mức hơn 3.815,5 tỷ đồng. Trong đó, các khoản đầu tư tài chính ngắn hạn hơn 1.547,6 tỷ đồng, chiếm 40,6% tổng tài sản; hàng tồn kho hơn 475,8 tỷ đồng, chiếm 12,5% tổng tài sản.
+Bên kia bảng cân đối kế toán, tổng nợ phải trả đang ở mức hơn 634,1 tỷ đồng, tăng 26,5% so với đầu năm. Trong đó, chi phí phải trả ngắn hạn gần 144,6 tỷ đồng, chiếm 22,8% tổng nợ; khoản thuế và các khoản phải nộp Nhà nước ngắn hạn hơn 114 tỷ đồng, chiếm 18% tổng nợ.
+Source publication date: 2026-04-30

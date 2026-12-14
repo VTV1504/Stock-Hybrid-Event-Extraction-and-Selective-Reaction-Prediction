@@ -1,0 +1,38 @@
+{
+  "events": [
+    {
+      "ticker": "TCBS",
+      "exchange": null,
+      "company_name": "TCBS",
+      "event_type": "stock_dividend",
+      "event_description": "Trả cổ tức năm 2025 bằng cổ phiếu.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": 0.20,
+      "rights_ratio": 5.0,
+      "issue_price": 10000,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "TCBS",
+      "exchange": null,
+      "company_name": "TCBS",
+      "event_type": "rights_issue",
+      "event_description": "Phát hành cổ phiếu phổ thông với tỷ lệ trả cổ tức 20% bằng cổ phiếu, tương ứng tỷ lệ thực hiện quyền 5:1.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": 0.20,
+      "rights_ratio": 5.0,
+      "issue_price": 10000,
+      "confidence": 1.0
+    }
+  ]
+}

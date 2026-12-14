@@ -1,0 +1,6 @@
+| event_model | status | sample_count | coverage | accuracy | precision | recall | F1 | ROC-AUC | source_report | dataset_version | generated_from |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| cash_dividend_bearish_pretrend | skipped_insufficient_samples | 20 | 0.0185356811862835 | nan | nan | nan | nan | nan | reports/event_specific_model_results.csv | final_real_price_abnormal_label_dataset | scripts/build_thesis_assets.py |
+| stock_dividend | skipped_insufficient_samples | 31 | 0.0287303058387395 | nan | nan | nan | nan | nan | reports/event_specific_model_results.csv | final_real_price_abnormal_label_dataset | scripts/build_thesis_assets.py |
+| stock_dividend_bearish_pretrend | skipped_insufficient_samples | 5 | 0.0046339202965708 | nan | nan | nan | nan | nan | reports/event_specific_model_results.csv | final_real_price_abnormal_label_dataset | scripts/build_thesis_assets.py |
+| rights_issue_bearish_pretrend | skipped_insufficient_samples | 26 | 0.0240963855421686 | nan | nan | nan | nan | nan | reports/event_specific_model_results.csv | final_real_price_abnormal_label_dataset | scripts/build_thesis_assets.py |

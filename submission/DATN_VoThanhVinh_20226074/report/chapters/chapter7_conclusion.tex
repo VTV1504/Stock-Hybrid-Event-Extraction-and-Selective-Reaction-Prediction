@@ -1,0 +1,238 @@
+﻿\chapter{Conclusion}
+
+\section{Summary of Research}
+
+This thesis developed a comprehensive framework for event-based stock price reaction prediction in the Vietnamese market, addressing the challenge of extracting and modeling corporate action information from unstructured financial news. The core contribution is demonstrating that predictive signals are not uniformly distributed across corporate actions; rather, they are concentrated in specific event-type and market-regime subsets.
+
+\subsection{Key Achievements}
+
+
+
+\textbf{Event Extraction Pipeline:} Developed a hybrid rule-based and LLM-assisted extraction methodology that identified 2,453 valid corporate action events from 1,596 financial news articles, achieving 34.8\% valid extraction yield.
+    
+
+\textbf{Comprehensive Dataset:} Constructed a labeled event-based dataset with 1,682 samples across 219 stocks, integrating price data, abnormal returns (computed via market model), and 40+ engineered features. Extended datasets at T+7 (2,015 samples) and T+10 (2,107 samples) were additionally constructed for the multi-horizon experiments.
+    
+
+\textbf{Selective Prediction Framework:} Implemented a framework that partitions events by type and market regime, training specialized models only for subsets with detected signal and sufficient samples, and abstaining on low-signal or data-poor subsets.
+    
+
+\textbf{High-Signal Zone Identification:} Identified and validated high-signal zones under time-split evaluation:
+
+
+Rights issues (T+3): 91.7\% accuracy on 116 samples (random split); 60.5\% accuracy on 86 test samples (time split).
+
+Cash dividends (T+3): 86.4\% accuracy on 107 samples (random split).
+
+Mixed events in bearish regime (T+3): 86.1\% accuracy on 177 samples (random split).
+
+Bearish pretrend (T+3): 79.5\% accuracy and 87.2\% ROC-AUC (XGBoost, time split), the strongest time-split validated result.
+
+Rights issues (T+10): 77.9\% accuracy and 76.0\% ROC-AUC (logistic regression, time split).
+
+    
+
+\textbf{Multi-Horizon Comparison:} Conducted a systematic four-horizon (T+1, T+3, T+7, T+10) comparison across all four baseline models, establishing that pooled all-event prediction is consistently weak at every horizon, signal concentrates in specific event-regime subsets regardless of horizon, and the rights issue subset holds predictive signal at both short and medium-term horizons.
+    
+
+\textbf{Reaction Analysis:} Characterized economic phenomena driving predictions: cash dividends show negative abnormal returns on average ($-1.05\%$, 3-day CAR); rights issues show positive returns ($+0.39\%$); market regimes substantially modulate reaction magnitudes.
+
+
+\section{Research Contributions}
+
+\subsection{Methodological Contributions}
+
+
+
+A complete pipeline for Vietnamese corporate action extraction, dataset construction, and selective prediction, establishing methodological best practices for emerging market financial NLP.
+    
+
+Walk-forward validation protocol ensuring temporal separation and preventing look-ahead bias in model evaluation.
+    
+
+Transparent reporting of subset sample sizes, confidence intervals, and limitations, establishing standards for responsible financial prediction research.
+
+
+\subsection{Empirical Contributions}
+
+
+
+Quantitative evidence that corporate actions have heterogeneous predictability across event types and market regimes in the Vietnamese market.
+    
+
+Demonstration that selective prediction (focused on high-signal subsets) substantially outperforms universal prediction (attempting to predict all events uniformly).
+    
+
+Identification of bearish market context as the strongest validated high-signal zone, suggesting that market stress heightens information sensitivity.
+
+
+\subsection{Practical Contributions}
+
+
+
+A deployable prediction system suitable for financial institutions and retail investors seeking to analyze Vietnamese corporate action impacts.
+    
+
+Documentation of which event-regime combinations are suitable for prediction and which lack sufficient signal or data for reliable modeling.
+    
+
+Feature importance analysis identifying key predictors of corporate action reactions (market momentum, dividend yield, stock beta).
+
+
+\subsection{Theoretical Contributions}
+
+
+
+Evidence supporting a \emph{context-dependent efficient market hypothesis}: markets may be universally efficient regarding all corporate actions, but exhibit concentrated inefficiencies within specific event-regime subsets.
+    
+
+Demonstration that market regime (bullish vs. bearish pretrend) is as important as event type for characterizing reaction predictability.
+    
+
+Support for selective prediction theory in finance: abstention on low-signal subsets outperforms attempted universal prediction in accuracy and practical utility.
+
+
+\section{Limitations}
+
+The thesis explicitly acknowledges the following limitations:
+
+\subsection{Sample Size Constraints}
+
+
+
+\textbf{Overall Dataset Size:} With 1,682 final binary samples from the 01/01/2020--20/05/2026 study period, individual event-regime combinations have limited sample sizes. Time-split and subset-specific validation sometimes produce thin test sets, especially for pure event types and high-signal regimes.
+    
+
+\textbf{Event-Type Imbalance:} Mixed events dominate the dataset (80.4\%), while stock dividends comprise only 2.7\%. This imbalance limits the statistical power for pure stock dividend modeling.
+    
+
+\textbf{High-Signal Subset Sample Sizes:} Rights issue, cash dividend, and mixed-event + bearish models operate on 107–177 samples, which, while acceptable for supervised learning, have wider confidence intervals than larger datasets.
+
+
+\subsection{Extraction Uncertainty}
+
+
+
+The hybrid extraction pipeline achieved 34.8\% valid yield from raw articles, with 59.9\% of extracted events missing clear ex-date information. This incompleteness introduces potential label errors and reduces effective sample sizes.
+    
+
+LLM-assisted extraction, while flexible, introduces uncertainty regarding consistent field extraction. Validation protocols reduce but do not eliminate this uncertainty.
+    
+
+Events classified as ``warning'' (4,560 cases) were excluded from modeling, potentially introducing selection bias toward high-quality, clearly reported events.
+
+
+\subsection{Price Data and Market Index Limitations}
+
+
+
+Price data was obtained from vnstock and CafeF, both subject to data availability gaps and potential transcription errors. While quality checks were applied, undetected anomalies may remain.
+    
+
+Market index (VNINDEX) is limited to HOSE stocks. For HNX stocks, the market index had to be constructed from available price universe, potentially introducing measurement error.
+    
+
+Historical price depth (120-day estimation window) was insufficient for some stocks with limited trading history, resulting in excluded samples.
+
+
+\subsection{Temporal and Geographic Scope}
+
+
+
+The dataset covers 01/01/2020--20/05/2026, capturing several market regimes but not the full range of historical variation. Results may not generalize to future regimes or to different time periods.
+    
+
+The analysis focuses exclusively on the Vietnamese market, limiting generalizability to other emerging markets with different structural characteristics (liquidity, information environments, regulatory frameworks).
+
+
+\subsection{Modeling Constraints}
+
+
+
+Feature engineering was performed ad hoc, without systematic feature selection. The 40+ feature set likely contains redundancy; feature selection could improve model interpretability without sacrificing accuracy.
+    
+
+XGBoost hyperparameters were selected via cross-validation but not exhaustively tuned. While all four baseline classifiers (logistic regression, random forest, LightGBM, and XGBoost) were evaluated on the pooled and subset tasks, hyperparameter search was not performed jointly across all models; independent tuning of each baseline may alter the relative ranking on some subsets.
+    
+
+The binary labeling scheme (positive vs.\ non-positive abnormal return) is simplistic; multi-class labeling (strong up, weak up, neutral, weak down, strong down) might capture nuance.
+    
+
+The T+1 and T+7 event-specific subset results (91--96\% accuracy) use stratified random splits, small test sets, and test-set threshold optimization. These figures demonstrate within-sample separability but should not be interpreted as confirmed out-of-time accuracy until validated on a dedicated held-out test set from a future time period.
+
+
+\section{Future Work}
+
+\subsection{Short-Term Extensions}
+
+
+
+\textbf{Sector-Aware Modeling:} Train sector-specific models (financials, industrials, energy) to account for sector-specific corporate action conventions and market reactions.
+    
+
+\textbf{Feature Selection and Dimensionality Reduction:} Apply permutation importance or SHAP-based feature selection to reduce the feature set, improving interpretability.
+    
+
+\textbf{Alternative Labeling Schemes:} Experiment with multi-class labels and continuous target variables (predicting abnormal return magnitude rather than binary sign).
+
+
+\subsection{Medium-Term Extensions}
+
+
+
+\textbf{Multi-Horizon Controlled Ablation:} The four-horizon comparison in Chapter~6 uses different feature sets, split strategies, and thresholds across horizons, preventing a clean horizon-only interpretation. A future study should fix all experimental parameters and vary only the prediction window, enabling a genuine causal analysis of how horizon affects signal strength for each event-regime subset.
+
+
+\textbf{Rights Issue Medium-Term Prediction:} The T+10 time-split result (logistic regression, 77.9\% accuracy) and the T+7 random-split results (LightGBM/XGBoost, 93.9\%) together suggest persistent medium-term signal for the rights issue subset. A dedicated investigation with a locked threshold, fixed features, and a 2023--2024 out-of-time test set could confirm whether this signal generalizes.
+
+
+\textbf{Intraday Reaction Analysis:} Extend analysis to intraday horizons, examining minute-level price movements to capture rapid information absorption around the ex-right date.
+    
+
+\textbf{Ensemble Methods and Meta-Learning:} Combine event-specific, regime-specific, and sector-specific models via stacking or meta-learning approaches to improve overall performance.
+    
+
+\textbf{Larger and More Recent Datasets:} Expand data collection through 2023--2024, increasing sample sizes and enabling more granular subset modeling.
+    
+
+\textbf{Out-of-Time Validation:} Reserve later-period observations for rigorous out-of-sample testing, validating that performance holds on completely held-out time periods---particularly for the random-split T+1 and T+7 subset results for which time-split confirmation remains limited.
+
+
+\subsection{Long-Term Extensions}
+
+
+
+\textbf{Multi-Market Analysis:} Extend the framework to other Southeast Asian markets (Thailand, Indonesia, Philippines), assessing generalizability and comparing market-specific patterns.
+    
+
+\textbf{Dynamic Regime Detection:} Implement real-time market regime detection and model switching, allowing the system to adapt to changing market conditions.
+    
+
+\textbf{Integration with Price Prediction:} Combine corporate action reaction models with broader price prediction systems, creating a unified financial forecasting framework.
+    
+
+\textbf{Causal Inference:} Move beyond prediction to causal inference, identifying which corporate action characteristics causally drive price reactions versus mere correlations.
+
+
+\subsection{Methodological Improvements}
+
+
+
+\textbf{Uncertainty Quantification:} Integrate Bayesian methods or conformal prediction to generate principled uncertainty estimates for predictions.
+    
+
+\textbf{Fair and Robust ML:} Apply fairness audits to ensure predictions do not systematically disadvantage specific stocks or sectors; implement robustness checks against adversarial examples.
+    
+
+\textbf{Explainability and Feature Importance:} Future work should apply SHAP values \cite{lundberg2017shap} to individual predictions to provide event-level explanations of why a particular abnormal return direction was predicted, moving beyond aggregate feature importance scores.
+
+
+\section{Final Remarks}
+
+This thesis addresses a practical gap in emerging market financial analytics: systematic prediction of corporate action reactions in Vietnamese stocks. By combining NLP-based information extraction with selective machine learning, we identify and exploit pockets of market inefficiency while maintaining transparency about limitations and uncertainties.
+
+The central finding---that predictive signals concentrate in specific event-regime subsets rather than distributing uniformly---challenges the notion of universal stock prediction. Instead, it advocates for honest, context-aware, selective prediction that acknowledges when confidence is low.
+
+In an era of increasingly sophisticated algorithmic trading and financial data analysis, this work demonstrates that careful, methodologically rigorous research on emerging markets can yield meaningful insights. The framework and findings contribute to the growing body of evidence that financial markets, while largely efficient, exhibit detectable patterns when viewed through the appropriate analytical lens.
+
+We hope this thesis serves both as a practical tool for Vietnamese market participants and as a methodological template for similar research in other emerging market contexts.

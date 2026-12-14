@@ -1,0 +1,55 @@
+{
+  "controlling_experiment": "revision-v1-clean-20260826-r2",
+  "input_hashes_match": true,
+  "prediction_checks_passed": 330,
+  "table_I_numeric_cells_verified": 105,
+  "features": 63,
+  "ticker_in_features": false,
+  "articles": 1596,
+  "events": 7035,
+  "modeling_rows": 2470,
+  "event_status_counts": {
+    "warning": 4560,
+    "valid": 2453,
+    "invalid": 22
+  },
+  "event_extraction_methods": {
+    "rule_based": 7035
+  },
+  "modeling_extraction_methods": {
+    "rule_based": 2470
+  },
+  "parseable_exright": 3154,
+  "cache_files": 119,
+  "plain_json_events_cache_files": 117,
+  "annotation_articles": 44,
+  "annotation_strata": {
+    "no_extracted_event": 12,
+    "single_warning": 12,
+    "multiple_extracted_events": 12,
+    "single_other": 8
+  },
+  "annotation_valid_article_coverage": 14,
+  "annotation_warning_article_coverage": 21,
+  "benchmark": {
+    "benchmark_source": "equal_weighted_price_universe_proxy",
+    "rows": 237683,
+    "tickers": 219,
+    "source_counts": {
+      "vnstock": 236543,
+      "cafef": 1140
+    },
+    "mock_rows": 0,
+    "duplicate_ticker_date_members": 0,
+    "missing_close": 0,
+    "contributors_min": 0,
+    "contributors_median": 149.0,
+    "contributors_max": 205,
+    "zero_contributor_dates": 1,
+    "gaps_over_7_calendar_days": 1174,
+    "date_min": "2020-01-02",
+    "date_max": "2026-05-20",
+    "official_index_rows": 0,
+    "adjustment_fields": []
+  }
+}

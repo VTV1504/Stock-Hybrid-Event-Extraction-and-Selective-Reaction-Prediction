@@ -1,0 +1,63 @@
+NHẬN XÉT CỦA PHẢN BIỆN — RIVF 2026
+Bài báo: Hybrid Financial Event Extraction and Out-of-Time Prediction of Corporate-Action Price Reactions in Vietnam
+Trạng thái: Đã được chấp nhận công bố.
+
+LƯU Ý: Đây là bản dịch tiếng Việt dựa trên nguyên văn hai review do tác giả cung cấp trong cuộc trò chuyện. Giữ nguyên số điểm và các số liệu định lượng. Không xem những đề xuất của phản biện là kết quả đã được thực hiện.
+
+==================== PHẢN BIỆN 1 ====================
+
+1. Tính mới và tính nguyên gốc: 2/5 — Những biến thể nhỏ của một chủ đề đã được nghiên cứu rộng rãi.
+2. Nội dung kỹ thuật và tính nghiêm ngặt khoa học: 3/5 — Công trình hợp lệ nhưng đóng góp còn hạn chế.
+3. Chất lượng trình bày: 4/5 — Bài viết tốt.
+4. Mức độ liên quan và tính thời sự: 3/5 — Chấp nhận được.
+
+ĐIỂM MẠNH
+- Bài báo trình bày một framework thực tiễn kết hợp trích xuất dựa trên quy tắc, sự hỗ trợ của LLM và học máy nhằm dự báo phản ứng giá cổ phiếu trước các sự kiện tài chính.
+- Giao thức đánh giá theo trình tự thời gian được thiết kế tốt, phản ánh tình huống dự báo thực tế tốt hơn cách chia dữ liệu ngẫu nhiên.
+- Thực nghiệm bao phủ nhiều chân trời dự báo và khảo sát các khía cạnh quan trọng như hiệu chỉnh xác suất (calibration), dự báo có chọn lọc (selective prediction) và dịch chuyển phân phối theo thời gian (temporal distribution shifts).
+- Bài báo được viết rõ ràng, tổ chức tốt; tác giả thảo luận cởi mở về những hạn chế của phương pháp.
+
+ĐIỂM YẾU / YÊU CẦU CẢI THIỆN
+R1-W1. Thiếu ablation study: Dù chưa thể đánh giá trực tiếp độ chính xác trích xuất khi không có ground truth được gán nhãn, tác giả vẫn có thể so sánh ba cách trích xuất — chỉ dùng quy tắc (rule-only), chỉ dùng LLM (LLM-only), và kết hợp (hybrid) — trong các thí nghiệm dự báo downstream. Nếu thiếu phép so sánh này, giá trị gia tăng của thành phần LLM chưa rõ ràng.
+R1-W2. Tính mới còn hạn chế: Framework chủ yếu kết hợp các kỹ thuật hiện có thay vì giới thiệu một phương pháp mới đáng kể.
+
+CHÍNH SÁCH NỘP BÀI
+- Tác giả trong PDF và đăng ký EDAS: Trùng khớp về hai tác giả, nhưng thứ tự/cách trình bày tên khác nhau.
+- Tiêu đề: Trùng khớp hoàn toàn.
+- Tóm tắt: Cùng nội dung, chỉ có khác biệt nhỏ về định dạng như ngắt từ và khoảng trắng.
+- Kết luận kiểm tra: Có (Yes).
+
+==================== PHẢN BIỆN 2 ====================
+
+1. Tính mới và tính nguyên gốc: 3/5 — Có một số ý tưởng và kết quả thú vị trong một chủ đề đã được nghiên cứu rộng rãi.
+2. Nội dung kỹ thuật và tính nghiêm ngặt khoa học: 3/5 — Công trình hợp lệ nhưng đóng góp còn hạn chế.
+3. Chất lượng trình bày: 3/5 — Có thể đọc hiểu nhưng một số phần cần chỉnh sửa.
+4. Mức độ liên quan và tính thời sự: 4/5 — Tốt.
+
+ĐIỂM MẠNH
+- Bản thảo trình bày pipeline rule-first, có LLM hỗ trợ, có khả năng kiểm toán để trích xuất các sự kiện doanh nghiệp tại Việt Nam.
+- Việc dùng kiểm tra hợp lệ theo quy tắc xác định (deterministic validation), kết hợp purging theo chân trời tối đa T+10 và embargo hai phiên giao dịch, cho thấy tác giả nhận thức được rủi ro rò rỉ thông tin theo thời gian.
+- Loại bỏ danh tính mã cổ phiếu (ticker identity) khỏi 63 đặc trưng đầu vào và căn chỉnh các quan sát theo phiên giao dịch riêng của từng mã là các lựa chọn thiết kế phù hợp.
+- Phân tích rolling-origin cung cấp bằng chứng có giá trị về dịch chuyển phân phối theo thời gian. Tỷ lệ lớp dương (positive-class prevalence) tăng từ 8,0% năm 2024 lên 55,1% năm 2026, đồng thời calibration suy giảm và hiệu quả xếp hạng (ranking performance) thiếu ổn định.
+- Phát hiện rằng cơ chế từ chối dự báo dựa trên độ tin cậy (confidence-based abstention) không cải thiện độ tin cậy một cách nhất quán dưới distribution shift là kết quả có giá trị thông tin, dù hiệu quả dự báo còn khiêm tốn.
+
+ĐIỂM YẾU / YÊU CẦU CẢI THIỆN
+R2-W1. Thiếu bộ chuẩn gán nhãn thủ công (manually annotated gold standard): Các số lượng bản ghi valid, warning, invalid đo kết quả kiểm tra cấu trúc, không đo độ chính xác trích xuất. Khi không có gán nhãn thủ công, precision, recall và F1-score của pipeline chưa được xác định. Tác giả nên đánh giá mẫu đại diện gồm bài viết và bản ghi sự kiện, bao gồm cả trường hợp valid và warning; báo cáo metric ở mức trường dữ liệu (field-level) và sự kiện (event-level).
+R2-W2. Chưa giải thích đủ thuyết phục về market benchmark: Abnormal returns được tính bằng lợi suất bình quân trọng số đều trên tập mã có dữ liệu giá, thay vì chuỗi VN-Index total-return được xác minh hoặc market-model benchmark. Lựa chọn này có thể ảnh hưởng đáng kể tới nhãn abnormal-return, tỷ lệ lớp và kết quả mô hình. Cần biện minh benchmark và nếu có thể thực hiện sensitivity analysis với benchmark thay thế phù hợp, nêu rõ quy ước điều chỉnh lợi suất.
+R2-W3. Hạn chế của giao thức đánh giá T+1: Đánh giá learned-model tại T+1 bị chặn vì các phân vùng được phép sử dụng trong năm 2024 chỉ có một lớp. Cần báo cáo kích thước mẫu và phân phối lớp tương ứng, giải thích giới hạn của calibration hoặc threshold selection, và thảo luận liệu có thể đánh giá giao thức thay thế mà vẫn giữ phân tách thời gian hay không.
+R2-W4. Hiệu quả dự báo khiêm tốn và suy giảm theo thời gian: Tại T+3, XGBoost đạt ROC-AUC 0,6437 và Random Forest đạt balanced accuracy 0,6067. Tại T+5, ROC-AUC gần mức ngẫu nhiên; tại T+10, ROC-AUC của cả hai mô hình thấp hơn 0,5. Kết luận nên nhấn mạnh khả năng phân biệt ngắn hạn còn hạn chế, không hàm ý dự báo hướng giá mạnh hoặc có thể khái quát rộng.
+R2-W5. Thiếu đánh giá kinh tế: Nghiên cứu chưa tính phí giao dịch, thuế, trượt giá, giới hạn thanh khoản hoặc thực thi danh mục. Các metric dự báo không đủ chứng minh khả năng sinh lời. Nếu đưa ra tuyên bố về giá trị đầu tư thực tiễn, cần sensitivity analysis về chi phí giao dịch hoặc backtest cấp danh mục; nếu không, phải giới hạn tuyên bố trong phạm vi predictive modeling.
+R2-W6. Deduplication sự kiện còn hạn chế: Xóa URL trùng và nhóm theo ticker, ngày, loại sự kiện có thể chưa nhận diện đầy đủ các bài đưa tin lặp về cùng một sự kiện, hoặc chưa phân biệt các thành phần sự kiện riêng biệt. Cần làm rõ quy trình deduplication và nếu khả thi đánh giá tác động của nó đến kết quả.
+
+CHÍNH SÁCH NỘP BÀI
+- Tác giả trong PDF và đăng ký EDAS: Trùng khớp về hai tác giả, nhưng thứ tự/cách trình bày tên khác nhau.
+- Tiêu đề: Trùng khớp hoàn toàn.
+- Tóm tắt: Cùng nội dung, chỉ có khác biệt nhỏ về định dạng như ngắt từ và khoảng trắng.
+- Kết luận kiểm tra: Có (Yes).
+
+==================== HƯỚNG DẪN SỬ DỤNG CHO CODEX ====================
+- Đọc cả ĐIỂM MẠNH lẫn ĐIỂM YẾU; giữ nguyên những thiết kế đã được phản biện công nhận.
+- Mã hóa từng vấn đề bằng R1-W1, R1-W2 và R2-W1 đến R2-W6 trong reviewer_response_matrix.md.
+- Đây là nhận xét phản biện, không phải xác nhận rằng các phân tích bổ sung đã tồn tại.
+- Không được tạo kết quả thực nghiệm, annotation thủ công hay benchmark giả.
+- Chỉ cập nhật camera-ready bằng số liệu đã kiểm chứng; phân tích hậu nghiệm cần được ghi rõ là exploratory.

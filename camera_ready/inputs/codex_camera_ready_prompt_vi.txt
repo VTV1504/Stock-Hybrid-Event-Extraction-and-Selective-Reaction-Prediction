@@ -1,0 +1,83 @@
+PROMPT CODEX — HOÀN THIỆN CAMERA-READY RIVF 2026
+
+Bạn là kỹ sư nghiên cứu, kiểm toán viên thực nghiệm ML và biên tập viên bài báo IEEE. Bài báo “Hybrid Financial Event Extraction and Out-of-Time Prediction of Corporate-Action Price Reactions in Vietnam” đã được RIVF 2026 chấp nhận. Hãy TRỰC TIẾP làm việc trong repository đang mở, không chỉ viết kế hoạch.
+
+ĐẦU VÀO BẮT BUỘC
+1. Đọc toàn bộ file reviewer_comments.txt ở thư mục gốc. Đây là bản dịch tiếng Việt của hai review chính thức; giữ mã R1-W1, R1-W2 và R2-W1…R2-W6 để đối chiếu.
+2. Tìm bản accepted manuscript, nguồn LaTeX/Word tương ứng, figures, bibliography, cấu hình, mã nguồn và controlling experimental artifacts. Không giả định file tồn tại nếu chưa kiểm tra.
+3. Xác minh quy định camera-ready RIVF 2026, giới hạn tối đa 6 trang và yêu cầu PDF eXpress/IEEE nếu có. Nếu không truy cập được hướng dẫn chính thức, báo rõ cần xác nhận, không tự khẳng định tuân thủ.
+
+NGUYÊN TẮC KHÔNG THỂ VI PHẠM
+- Bảo toàn accepted manuscript, tạo branch rivf2026-camera-ready và bản sao trong camera_ready/; không ghi đè kết quả gốc.
+- Controlling experiment: revision-v1-clean-20260826-r2. Xác minh nguồn trước khi trích số liệu.
+- Không bịa nhãn thủ công, metric, số mẫu, benchmark, reference, CI, kết quả thí nghiệm hoặc email.
+- Không dùng final test 2025-01-01 đến 2026-05-20 đã xem để chọn lại mô hình, threshold, benchmark, deduplication hay phương án extraction. Phân tích mới trên dữ liệu cũ phải ghi rõ exploratory/retrospective, không gọi là confirmatory độc lập.
+- Giữ nguyên thông điệp: tín hiệu T+3 khiêm tốn, T+5/T+10 suy giảm, T+1 learned-model bị block theo protocol, abstention không cải thiện ổn định dưới shift; T+7 là post-hoc supplementary.
+- Giữ các điểm mạnh reviewer đã ghi nhận: rule-first + LLM fallback, deterministic validation, chronological evaluation, T+10 purge + embargo 2 phiên, 63 leakage-safe features không chứa ticker identity, ticker-specific sessions, rolling-origin shift, diễn giải thận trọng.
+- Không làm một backtest sơ sài, không suy diễn profitability từ classification metrics.
+
+GIAI ĐOẠN 0 — KIỂM TOÁN
+- Lập danh mục file nguồn và mối liên hệ giữa manuscript, bảng, hình, script và controlling artifacts.
+- Đối chiếu mọi số liệu chính, đặc biệt T+3 ROC-AUC XGBoost 0.6437, balanced accuracy RF 0.6067; T+5/T+10; prevalence 2024 8.0% và 2026 55.1%; risk–coverage, calibration, clustered uncertainty.
+- Kiểm tra split 2020–2023 train, đầu 2024 calibration fit, cuối 2024 policy selection, final 2025–2026; purge T+10 và embargo 2 phiên.
+- Tạo camera_ready/experimental_audit.md và reviewer_response_matrix.md với cột: mã nhận xét, nguyên văn/tóm lược, điểm mạnh cần giữ, hành động, bằng chứng, vị trí sửa, trạng thái RESOLVED/PARTIAL/BLOCKED/FUTURE WORK.
+- Chỉ tiếp tục sửa paper sau khi đã lập ma trận này.
+
+GIAI ĐOẠN 1 — TÁC GIẢ / CORRESPONDING AUTHOR (BẮT BUỘC)
+- Giữ đúng tên, thứ tự, cơ quan và email đã được xác minh từ accepted manuscript/EDAS; không tự đổi thông tin.
+- Đánh dấu GIÁO VIÊN HƯỚNG DẪN Dung T. Cao là corresponding author bằng biểu tượng bì thư đặt ngay cạnh tên trong author block. Vinh T. Vo không được gắn biểu tượng này.
+- Sử dụng lệnh LaTeX tương thích template IEEE hoặc cơ chế phù hợp với nguồn thực tế; kiểm tra PDF không mất glyph, không lỗi font, không lệch căn chỉnh. Thêm ghi chú “Corresponding author: Dung T. Cao” nếu quy định cho phép. Không bịa email.
+- Reviewer xác nhận EDAS/PDF trùng tác giả nhưng cách trình bày/thứ tự khác nhau: kiểm tra metadata và báo điểm cần người dùng xác nhận, không tự đảo tác giả.
+
+GIAI ĐOẠN 2 — R2-W1 GOLD STANDARD
+- Tìm dữ liệu gán nhãn thủ công hiện có. Nếu chưa có, tạo annotation_protocol.md và annotation_template.csv để con người gán nhãn mẫu đại diện gồm valid, warning, no-event/missed-event, nhiều sự kiện trong một bài.
+- Trường nhãn: ticker, event type, ex-right/record/payment dates, cash/stock dividend, rights terms, event identity. Quy định cách match, missing, disagreement, annotator independence.
+- Chỉ tính field-level/event-level precision, recall, F1, exact/partial match khi thực sự có human ground truth; không dùng trạng thái valid/warning/invalid làm accuracy.
+- Nếu thiếu nhãn: đánh dấu BLOCKED, không đưa metric giả vào paper.
+
+GIAI ĐOẠN 3 — R1-W1 EXTRACTION ABLATION
+- Kiểm tra khả năng chạy rule-only, LLM-only, hybrid trên cùng article cohort; giữ quy tắc validation và event matching nhất quán.
+- So sánh yield, valid/warning/invalid, ex-right date parse rate, event-window yield, runtime, LLM calls, và extraction quality nếu có gold standard.
+- Nếu đủ điều kiện, so sánh downstream với cùng quy trình chronological, phân biệt thay đổi chất lượng với thay đổi composition/sample size. Không chọn winner bằng final test cũ; ghi exploratory khi cần.
+- Nếu LLM-only không khả thi, ghi rõ nguyên nhân; tuyệt đối không giả lập kết quả.
+- Tạo ablation_report.md; chỉ đưa bảng ngắn vào paper nếu đã xác minh và phù hợp 6 trang.
+
+GIAI ĐOẠN 4 — R2-W2 BENCHMARK
+- Audit công thức abnormal return, priced universe, weighting, missing dates, raw/adjusted OHLCV, corporate-action adjustment và thông tin sẵn có tại thời điểm dự báo.
+- Giải thích equal-weighted priced-universe proxy KHÔNG phải VN-Index chính thức.
+- Nếu có chuỗi benchmark thay thế được xác minh (ví dụ VN-Index với convention rõ ràng), làm sensitivity analysis riêng: label flips, prevalence, BAcc, ROC-AUC, PR-AUC; không chọn benchmark bằng final-test performance.
+- Nếu thiếu dữ liệu, giữ limitation và đánh dấu PARTIAL/BLOCKED. Tạo benchmark_sensitivity_report.md.
+
+GIAI ĐOẠN 5 — R2-W3 T+1
+- Báo N và class counts theo train, calibration-fit, policy-selection, final test; giải thích single-class 2024 partitions ảnh hưởng calibration và threshold selection.
+- Không gộp partition hoặc sửa frozen protocol bằng final test. Alternative protocol chỉ là exploratory/future work.
+- Tạo tplus1_diagnostics.md, đưa tối đa vài câu hoặc bảng supplementary nếu hữu ích.
+
+GIAI ĐOẠN 6 — R2-W6 DEDUPLICATION
+- Audit URL duplicate, repeated news coverage, ticker-date-event-type grouping và các component khác nhau của cùng corporate action.
+- Phân biệt literal duplicate / probable semantic duplicate / distinct event; không xóa máy móc khi cùng ticker/date.
+- Ghi rõ actual implementation; đánh giá tác động nếu có thể mà không dùng outcome để thiết kế quy tắc. Các chính sách hậu nghiệm phải gắn nhãn exploratory.
+- Tạo deduplication_audit.md.
+
+GIAI ĐOẠN 7 — R1-W2, R2-W4, R2-W5: ĐÓNG GÓP VÀ GIỚI HẠN
+- Viết lại vừa đủ các câu về novelty: đóng góp tích hợp có thể kiểm toán, dữ liệu sự kiện Việt Nam, alignment theo phiên, chronological leakage control, empirical temporal reliability; không nhận là thuật toán ML mới.
+- Diễn giải đúng T+3 XGB ROC-AUC 0.6437, RF BAcc 0.6067; T+5 gần ngẫu nhiên, T+10 dưới 0.5, shift mạnh, abstention không ổn định.
+- Không nói có lợi nhuận; nêu thiếu fees, taxes, slippage, liquidity và portfolio execution. Chỉ thêm backtest nếu có protocol và dữ liệu thực sự đáng tin, không bắt buộc cho camera-ready.
+- Giữ kết luận khiêm tốn, không nâng claim quá bằng chứng.
+
+GIAI ĐOẠN 8 — CAMERA-READY VÀ BỐ CỤC
+- Giữ tối đa 6 trang theo quy định thật; giữ các bảng/hình quan trọng gồm confirmatory results, risk–coverage curves, frozen operating points, rolling-origin shift và CI.
+- Chỉnh abstract, contribution, methods, discussion, limitations, captions và cross-references có chọn lọc; không mở rộng quá mức.
+- Kiểm tra IEEE author block, references, bibliography, figure/table legibility, grayscale, công thức, dấu câu, line breaks, AI-use declaration nếu cần.
+- Nếu không đủ chỗ, ưu tiên protocol và kết quả cốt lõi; đưa annotation protocol, ablation dài, sensitivity, T+1 diagnostics, dedup audit vào supplementary/repository thay vì nhồi vào paper.
+- Chỉ trích dẫn nguồn có thật, xác minh metadata tham khảo.
+
+GIAI ĐOẠN 9 — BUILD, QA VÀ BÀN GIAO
+- Clean build PDF; kiểm tra từng trang, missing glyph, overfull boxes, fonts embedded, PDF text extraction, hyperlinks, citations, page count và envelope icon bên cạnh Dung T. Cao.
+- Kiểm tra từng số trong abstract, tables, figures, text so với artifact gốc. Không để TODO, placeholder, số liệu chưa kiểm chứng.
+- Tạo camera_ready/camera_ready_changelog.md và final_submission_checklist.md.
+- Các đầu ra tối thiểu: bản nguồn camera-ready đầy đủ (LaTeX/Word tùy source), paper_camera_ready.pdf, reviewer_response_matrix.md, experimental_audit.md, annotation_protocol.md, annotation_template.csv, ablation_report.md, benchmark_sensitivity_report.md, tplus1_diagnostics.md, deduplication_audit.md, changelog và checklist.
+- Nếu thiếu compiler, công cụ, dữ liệu hoặc quyền truy cập, ghi BLOCKED và hướng dẫn rõ bước cần người dùng làm; không tuyên bố đã build/kiểm tra nếu chưa làm.
+- Báo cáo cuối bằng tiếng Việt: những gì đã sửa, những gì chưa làm được, những thí nghiệm thực sự chạy, thay đổi so với accepted version, trạng thái corresponding author, số trang, đường dẫn file, vấn đề cần xác nhận trước nộp.
+
+BẮT ĐẦU NGAY: Đọc reviewer_comments.txt và repository, lập audit + response matrix, rồi thực hiện từng giai đoạn khả thi. Không dừng ở đề xuất; không bịa bằng chứng khoa học.

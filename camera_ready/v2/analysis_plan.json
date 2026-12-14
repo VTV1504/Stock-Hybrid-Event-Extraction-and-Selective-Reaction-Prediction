@@ -1,0 +1,46 @@
+{
+  "status": "retrospective_not_independent_confirmation",
+  "seed": 42,
+  "controlling_experiment": "revision-v1-clean-20260826-r2",
+  "publication_masks": [
+    "frozen_all",
+    "on_or_before_date_proxy",
+    "strict_before_date_proxy"
+  ],
+  "publication_note": "No refit; evaluate saved predictions. Date compatibility is not verified first-publication eligibility.",
+  "deduplication": "Within source URL only; exact normalized description plus ticker, dates, type and financial terms. No outcome keys.",
+  "dedup_keys": [
+    "source_url",
+    "ticker",
+    "adjusted_event_date",
+    "event_type",
+    "ex_right_date",
+    "record_date",
+    "payment_date",
+    "cash_dividend_rate",
+    "cash_dividend_per_share",
+    "stock_dividend_rate",
+    "rights_ratio",
+    "issue_price",
+    "event_description"
+  ],
+  "ablation": {
+    "articles": 20,
+    "max_chars": 2800,
+    "temperature": 0,
+    "top_p": 0.2,
+    "num_predict": 1536,
+    "seed": 42,
+    "timeout_seconds": 90,
+    "stop_after_consecutive_failures": 3,
+    "arms": [
+      "rule_only",
+      "llm_only",
+      "hybrid"
+    ],
+    "same_excerpt_and_schema": true,
+    "separate_date_recovery": false,
+    "llm_failure": "No rule substitution in LLM-only. Hybrid retains rules on a failed call.",
+    "cache": "Reuse pilot LLM response for hybrid; report actual calls separately from route-equivalent calls."
+  }
+}

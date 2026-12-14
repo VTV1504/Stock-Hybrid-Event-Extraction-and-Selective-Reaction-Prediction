@@ -1,0 +1,157 @@
+RIVF 2026: PAGE-5 GUTTER REPAIR AND PDF EXPRESS HANDOFF
+Date: 23 November 2026
+
+FINAL FILE
+paper_ieee/event_stock_reaction_ieee.pdf
+Source: paper_ieee/event_stock_reaction_ieee.tex
+Status: locally rebuilt and checked; NOT IEEE PDF eXpress certified.
+
+1. ROOT CAUSE
+
+The reported 0.085-inch gap is reproducible directly from the submitted PDF.
+The right edge of the left panel's "2026" tick in Figure 4 is x=297.460671
+PDF points. The left edge of the right body column is x=303.615000.
+Their horizontal projection gap is 6.154329 PDF points / 72 = 0.08547679 inch.
+These objects are at different vertical positions; a page-wide projection
+combines the plot-panel content with the body columns. This is not an
+overfull paragraph or an oversized single-column table.
+
+Figure 4 is deliberately a double-column figure*. Its original graphic width
+is 0.96\textwidth, within the allowed full-width float. Its internal panel
+spacing was not aligned with the text gutter. The body alone has a gap of
+0.16604833 inch. Inspecting only Overfull warnings therefore missed this
+submission-checker failure.
+
+2. TABLE AND SOURCE INSPECTION
+
+A separate instrumented compilation measures natural tabular widths, without
+changing the published source. Units below are TeX points, not PDF points:
+
+Object       Natural width       Available width
+Table I      268.05544 pt         516.0 pt (double column)
+Table II     154.69347 pt         252.0 pt
+Table III    147.95175 pt         252.0 pt
+Table IV     161.99962 pt         252.0 pt
+
+All tables fit. No resizebox, reduced table font or changed tabcolsep is needed.
+The framework's resizebox and all result includegraphics occur in figure*
+floats and are bounded by textwidth, rather than incorrectly using textwidth
+inside a single-column float. No original negative horizontal offset causes
+the reported page-5 problem. Nearby paragraphs remain within their columns.
+
+The IEEEtran dimensions remain exactly:
+columnwidth=252.0 pt, columnsep=12.0 pt, textwidth=516.0 pt.
+No margin, page size, font size, columnsep, table or caption has been changed.
+
+3. MINIMAL FIX
+
+Only Figure 4's horizontal placement is changed. A textwidth makebox with
+positive left padding (0.02\textwidth - 5.5bp) positions the original PDF
+approximately 5.5 PDF points to the left of its former centered position.
+The graphic remains at width=0.96\textwidth; it is neither cropped nor redrawn.
+The image itself, its scale, font sizes, curves, labels, legend and values are
+unchanged. The whole graphic still lies inside the original text margins.
+
+An intermediate clipped-panel approach was rejected: text extractors may
+still see text outside PDF clipping paths. It is not present in the final
+source. The final fix uses one unchanged graphic with a placement adjustment.
+
+4. MEASURED RESULT
+
+Measurement                             Before          After
+Figure/body word-box projection         0.08547679 in   0.15664906 in
+Two-column body word-box projection     0.16604833 in   0.16604833 in
+Central blank ink strip at 300 dpi      0 pixels        47 pixels
+Final blank ink strip in inches                         0.15666667 in
+Required minimum                                        0.12000000 in
+Final word-box margin above minimum                     0.03664906 in
+
+After repair, the limiting word bounds are x=291.964671 (left "2026" tick)
+and x=303.243403 (right panel's "0.6" tick). Their gap is 11.278732 PDF points.
+
+The independent raster check includes dark text, axes and table rules, using
+300 dpi and grayscale threshold 180. The original graphic's axis reaches
+the page center, so that stricter center-strip test has no continuous empty
+strip before repair; this does not contradict the text-only 0.08548 result.
+After repair it finds 47 fully blank pixel columns, exceeding 36 pixels
+corresponding to 0.12 inch. The intentional full-width Figure 4 caption
+(y=210--245 PDF points) is excluded from both column/panel checks: it is not
+two-column content. No body table or paragraph is excluded.
+
+The local measurement reproduces the reported failure and verifies a margin
+above the requirement. It is not an execution of EDAS's private checker;
+the uploaded PDF must still be checked by that system.
+
+5. BUILD, CONTENT AND PDF QA
+
+Fresh isolated pdflatex, BibTeX and two further pdflatex passes succeeded.
+The result remains six A4 pages (595.276 x 841.890 PDF points), IEEE conference
+two-column layout, PDF 1.6. Figures and tables were inspected on rendered
+page 5 after the change. The corresponding-author envelope remains unchanged.
+
+An exact source comparison permits only the Figure 4 placement replacement.
+The multiset of extracted words on EACH of the six pages matches the saved
+pre-fix PDF. No scientific text, numbers, citations or figure assets change.
+All PDF fonts are embedded; no Type 3 font, missing glyph, unresolved
+citation/reference or Overfull box is found. The same three nonfatal
+Underfull notices remain (one hbox, two vboxes); there is no clipping or
+overlap. Title and author metadata are intact, with no fake certification.
+MiKTeX prints environment/log-directory warnings, but all build commands
+finish successfully; complete tool logs are retained.
+
+Before PDF SHA-256:
+c379f844649a19a4d50cc32e7ee1ff979844cec93e7b3c395978c3a2043a453a
+After PDF SHA-256 (this build):
+89f96391554d34e35e9bfec86da597e61e5b7166196932438838b26b5faaf689
+Unchanged Figure 4 SHA-256:
+021d5658e0c486d3b9ce9276287f8aa4110fd27f5cb99aa280ab14dadcd690d5
+
+6. REPRODUCTION AND EVIDENCE
+
+Run from repository root:
+python -B paper_ieee/check_gutter.py
+
+Evidence in paper_ieee/layout_audit/:
+- before/: preserved source and submitted PDF before this repair.
+- gutter_measurements.json: numerical results and witness bounding boxes.
+- before_bbox.html / after_bbox.html: all six pages of Poppler word boxes.
+- before_page5.png / after_page5.png: 300-dpi renders.
+- pdfinfo.txt / pdffonts.txt: metadata and embedding inspection.
+- build-*/: clean build, source copies, width_probe and full compiler logs.
+
+The exact output PDF hash may change when rebuilt because timestamps change.
+The checker revalidates geometry and unchanged scientific content each run.
+Older camera_ready/v2 PDFs and bundles remain historical snapshots. Use the
+canonical paper_ieee PDF or the new pdfexpress_source.zip, not an older PDF.
+
+7. PDF NOTCERTIFIED: REQUIRED EXTERNAL STEP
+
+This error cannot legitimately be fixed by a LaTeX command or by adding a
+"Certified" metadata string. No certification was performed or fabricated.
+
+1. Use the RIVF 2026 Conference ID supplied in the acceptance email/author
+   instructions. Do not substitute another conference's ID or the EDAS ID.
+   A verified RIVF PDF eXpress ID was not available in the inspected public
+   CFP; obtain it from the organizers if it is absent from your instructions.
+2. Sign in at https://ieee-pdf-express.org/ and select the existing paper.
+   For a revision, use Try Again rather than creating a duplicate title.
+3. Submit the repaired event_stock_reaction_ieee.pdf for Checking. If source
+   conversion is needed, upload event_stock_reaction_ieee_pdfexpress_source.zip.
+4. Wait for the official result and resolve any reported errors. Retrieve
+   the approved/certified PDF supplied by the service and inspect page 5,
+   equations, references and the author symbol again. If checking alone does
+   not supply the required certified output, use the source-conversion route
+   or IEEE support; do not manufacture metadata.
+5. Submit that approved output to the RIVF/EDAS final-paper entry according
+   to the conference instructions. Do not recompile or edit it afterwards;
+   another change requires another PDF eXpress check. Confirm that both
+   gutter and notcertified errors disappear in the submission system.
+
+Official sources checked on 23 November 2026:
+RIVF format (IEEE conference, A4, maximum six pages):
+https://rivf2026.org/call-for-papers.html
+IEEE PDF eXpress account, checking, revision and conversion instructions:
+https://ieee-pdf-express.org/External/UsingIEEEPDFeXpress
+
+No third-party upload, EDAS submission or PDF eXpress certification has been
+performed by this local repair.

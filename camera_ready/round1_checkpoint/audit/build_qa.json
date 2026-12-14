@@ -1,0 +1,43 @@
+{
+  "clean_build_directory": "build\\clean-_7zl5ezc",
+  "documents": {
+    "paper_camera_ready": {
+      "pages": 6,
+      "a4": true,
+      "pdf_version": "1.6",
+      "fonts_embedded": true,
+      "type3_fonts": false,
+      "unresolved_references": false,
+      "overfull_boxes": false,
+      "searchable": true,
+      "encrypted": false,
+      "metadata": {
+        "Title": "Hybrid Financial Event Extraction and Out-of-Time Prediction of Corporate-Action Price Reactions in Vietnam",
+        "Author": "Dung T. Cao and Vinh T. Vo",
+        "Creator": "TeX",
+        "Producer": "MiKTeX pdfTeX-1.40.25"
+      },
+      "url_annotations": "Page  Type          URL"
+    },
+    "supplementary_material": {
+      "pages": 2,
+      "a4": true,
+      "pdf_version": "1.6",
+      "fonts_embedded": true,
+      "type3_fonts": false,
+      "unresolved_references": false,
+      "overfull_boxes": false,
+      "searchable": true,
+      "encrypted": false,
+      "metadata": {
+        "Title": "Supplementary Material: Hybrid Financial Event Extraction and Out-of-Time Prediction of Corporate-Action Price Reactions in Vietnam",
+        "Author": "Dung T. Cao and Vinh T. Vo",
+        "Creator": "TeX",
+        "Producer": "MiKTeX pdfTeX-1.40.25"
+      },
+      "url_annotations": "Page  Type          URL"
+    }
+  },
+  "visual_review": "Required separately; see audit/final_previews",
+  "pdf_express_certified": false
+}

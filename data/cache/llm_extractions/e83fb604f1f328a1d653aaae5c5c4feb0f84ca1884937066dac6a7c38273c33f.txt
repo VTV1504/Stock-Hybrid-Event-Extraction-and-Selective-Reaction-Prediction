@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "F88",
+      "exchange": "UpCom",
+      "company_name": "Công ty CP Đầu tư F88",
+      "event_type": "cash_dividend",
+      "event_description": "Công ty Cổ phần Kinh doanh F88 dự kiến chi trả cổ tức bằng tiền mặt cho cổ đông.",
+      "announcement_date": null,
+      "ex_right_date": "2026-05-11",
+      "record_date": "2026-05-11",
+      "payment_date": "2026-05-14",
+      "cash_dividend_rate": "28.5%",
+      "cash_dividend_per_share": 2850,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

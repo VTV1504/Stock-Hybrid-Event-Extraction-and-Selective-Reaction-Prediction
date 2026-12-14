@@ -1,0 +1,16 @@
+{
+  "events": [
+    {
+      "ticker": "GMD",
+      "exchange": "HoSE",
+      "company_name": "Công ty Cổ phần Gemadept",
+      "event_type": "cash_dividend",
+      "event_description": "Chi trả cổ tức năm 2025 bằng tiền mặt",
+      "announcement_date": "2026-05-22",
+      "payment_date": "2026-05-29",
+      "cash_dividend_rate": 0.22,
+      "cash_dividend_per_share": 2200,
+      "confidence": 1.0
+    }
+  ]
+}

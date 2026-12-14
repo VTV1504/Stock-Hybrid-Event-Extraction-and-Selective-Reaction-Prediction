@@ -1,0 +1,147 @@
+\chapter{Feature List and Engineering Details}\label{app:feature_list}
+
+\section{Complete Feature Set}
+
+The following table documents all 40+ features engineered for the models:
+
+\begin{table}[H]
+\centering
+\caption{Feature Engineering Specification}
+\label{tab:feature_spec}
+\begin{tabular}{llrr}
+\toprule
+\textbf{Feature Name} & \textbf{Type} & \textbf{Range} & \textbf{Importance Rank} \\
+\midrule
+\multicolumn{4}{c}{\textit{Market-Based Features}} \\
+market\_return\_20d & Numerical & [-1, 1] & 2 \\
+market\_volatility & Numerical & [0, 1] & 5 \\
+market\_trend & Categorical & \{bullish, bearish, neutral\} & 3 \\
+bearish\_pretrend\_flag & Binary & \{0, 1\} & 1 \\
+\midrule
+\multicolumn{4}{c}{\textit{Stock-Based Features}} \\
+stock\_volatility & Numerical & [0, 1] & 7 \\
+stock\_beta & Numerical & [0, 2] & 4 \\
+stock\_alpha & Numerical & [-0.1, 0.1] & 12 \\
+stock\_return\_20d & Numerical & [-1, 1] & 6 \\
+stock\_return\_252d & Numerical & [-1, 1] & 8 \\
+return\_autocorr\_lag1 & Numerical & [-1, 1] & 15 \\
+stock\_liquidity & Numerical & [0, $\infty$] & 20 \\
+trading\_volume\_zscore & Numerical & [-5, 5] & 18 \\
+\midrule
+\multicolumn{4}{c}{\textit{Company-Specific Features}} \\
+log\_market\_cap & Numerical & [10, 18] & 9 \\
+dividend\_yield & Numerical & [0, 0.1] & 10 \\
+payout\_frequency & Numerical & [0, 4] & 19 \\
+abnormal\_return\_12m & Numerical & [-1, 1] & 25 \\
+\midrule
+\multicolumn{4}{c}{\textit{Event-Specific Features}} \\
+event\_type\_cash\_div & Binary & \{0, 1\} & 11 \\
+event\_type\_stock\_div & Binary & \{0, 1\} & 28 \\
+event\_type\_rights & Binary & \{0, 1\} & 13 \\
+event\_type\_mixed & Binary & \{0, 1\} & 14 \\
+dividend\_amount & Numerical & [0, 100000] & 16 \\
+days\_to\_ex\_date & Numerical & [1, 100] & 22 \\
+event\_timing\_flag & Binary & \{0, 1\} & 30 \\
+\midrule
+\multicolumn{4}{c}{\textit{Cyclical Features}} \\
+day\_of\_week\_mon & Binary & \{0, 1\} & 32 \\
+day\_of\_week\_tue & Binary & \{0, 1\} & 33 \\
+day\_of\_week\_wed & Binary & \{0, 1\} & 34 \\
+day\_of\_week\_thu & Binary & \{0, 1\} & 35 \\
+day\_of\_week\_fri & Binary & \{0, 1\} & 36 \\
+month & Categorical & [1, 12] & 23 \\
+quarter & Categorical & [1, 4] & 24 \\
+year & Categorical & [2020, 2026] & 27 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Feature Computation Methods}
+
+\subsection{Market-Based Features}
+\textbf{market\_return\_20d:} Cumulative return of VNINDEX (or market portfolio) over 20 trading days preceding event.
+    \begin{equation}
+    \text{market\_return\_20d} = \frac{P_{market,t_0-1} - P_{market,t_0-21}}{P_{market,t_0-21}}
+    \end{equation}
+\textbf{market\_volatility:} Annualized standard deviation of daily market returns from estimation window.
+    \begin{equation}
+    \text{market\_volatility} = \sqrt{252} \cdot \text{std}(R_{market,t} : t \in [t_0-120, t_0-21])
+    \end{equation}
+\textbf{market\_trend:} Categorical classification based on 20-day return.
+Bullish if market\_return\_20d $> 0.01$
+Bearish if market\_return\_20d $< -0.01$
+Neutral otherwise
+    
+
+
+\subsection{Stock-Based Features}
+\textbf{stock\_volatility:} Annualized volatility from estimation window.
+    \begin{equation}
+    \text{stock\_volatility} = \sqrt{252} \cdot \text{std}(R_{i,t} : t \in [t_0-120, t_0-21])
+    \end{equation}
+\textbf{stock\_beta:} Market sensitivity from fitted market model.
+    \begin{equation}
+    \text{stock\_beta} = \frac{\text{cov}(R_i, R_{market})}{\text{var}(R_{market})}
+    \end{equation}
+\textbf{stock\_return\_20d, stock\_return\_252d:} Cumulative returns over respective periods.
+\textbf{return\_autocorr\_lag1:} First-order autocorrelation of daily returns, capturing mean reversion.
+
+
+\subsection{Company-Specific Features}
+\textbf{log\_market\_cap:} Natural logarithm of market capitalization (price × shares outstanding).
+    \begin{equation}
+    \text{log\_market\_cap} = \ln(P_{i,t_0} \times \text{shares\_outstanding})
+    \end{equation}
+\textbf{dividend\_yield:} Current dividend or dividend payment as fraction of stock price.
+    \begin{equation}
+    \text{dividend\_yield} = \frac{\text{annual\_dividend}}{P_{i,t_0}}
+    \end{equation}
+\textbf{payout\_frequency:} Number of dividend payments in the preceding 12 months.
+
+
+\subsection{Event-Specific Features}
+\textbf{event\_type\_cash\_div, etc.:} One-hot encoded indicators for each event type.
+\textbf{dividend\_amount:} Cash dividend amount per share (in VND), if available; otherwise null-imputed with dataset median.
+\textbf{days\_to\_ex\_date:} Number of trading days between announcement and ex-date.
+
+
+\subsection{Cyclical Features}
+\textbf{day\_of\_week\_*:} One-hot encoding of day of week (Monday–Friday), capturing day-of-week effects.
+\textbf{month, quarter, year:} Categorical indicators for temporal seasonality and regime changes.
+
+
+\section{Feature Preprocessing}
+
+\subsection{Scaling and Normalization}
+
+All numerical features are standardized using training set statistics:
+
+\begin{equation}
+x_{\text{scaled}} = \frac{x - \bar{x}_{\text{train}}}{\sigma_{\text{train}}}
+\end{equation}
+
+This prevents large-scale features (e.g., log market cap in billions) from dominating small-scale features (e.g., returns in fractions).
+
+\subsection{Missing Value Imputation}
+\textbf{Numerical features:} Impute with training set median.
+\textbf{Categorical features:} Impute with training set mode.
+\textbf{Event-specific features:} If dividend amount is unavailable, use dataset median ($\approx 8,000$ VND).
+
+
+Missing value masks are not generated to preserve sample count; instead, imputation is performed silently with transparent documentation of imputation rates.
+
+\subsection{Feature Correlations}
+
+Many features are expected to be correlated (e.g., volatility and return autocorrelation). XGBoost is robust to multicollinearity; we do not drop correlated features but note that feature importance reflects this correlation in variable ranking.
+
+\section{Feature Selection Justification}
+
+The 40+ feature set balances the following objectives:
+\textbf{Interpretability:} Features have clear financial meanings (market momentum, dividend yield, volatility).
+\textbf{Capture Event Heterogeneity:} Event-type indicators ensure the model can learn distinct patterns per event.
+\textbf{Temporal Context:} Market trend and cyclical features capture market regime and seasonality.
+\textbf{Company-Level Variation:} Market cap, beta, and historical abnormal returns enable differentiation across firms.
+
+
+Features are not culled via automated feature selection to maintain a stable feature set across all experiments, enabling direct comparison of event-specific vs. regime-specific models.
+

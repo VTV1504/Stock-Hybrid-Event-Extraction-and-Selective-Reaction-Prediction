@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "LPB",
+      "exchange": null,
+      "company_name": "Ngân hàng TMCP Lộc Phát Việt Nam",
+      "event_type": "cash_dividend",
+      "event_description": "Chốt quyền nhận cổ tức tiền mặt năm 2025",
+      "announcement_date": null,
+      "ex_right_date": "2026-05-15",
+      "record_date": null,
+      "payment_date": "2026-05-25",
+      "cash_dividend_rate": 30.0,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

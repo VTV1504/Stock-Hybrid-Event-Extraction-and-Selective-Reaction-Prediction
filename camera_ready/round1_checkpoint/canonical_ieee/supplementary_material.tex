@@ -1,0 +1,106 @@
+\documentclass[a4paper,conference]{IEEEtran}
+\pdfminorversion=6
+\pdfinfo{/Title (Supplementary Material: Hybrid Financial Event Extraction and Out-of-Time Prediction of Corporate-Action Price Reactions in Vietnam) /Author (Dung T. Cao and Vinh T. Vo)}
+
+\usepackage{booktabs}
+\usepackage{balance}
+\usepackage{tikz}
+\usepackage{url}
+\newcommand{\correspondingauthoricon}{\tikz[baseline=-0.1ex,x=1ex,y=1ex]{%
+  \draw[line width=0.35pt] (0,0) rectangle (1.4,0.95);
+  \draw[line width=0.35pt] (0,0.95) -- (0.7,0.4) -- (1.4,0.95);}}
+
+\begin{document}
+
+\title{Supplementary Material for ``Hybrid Financial Event Extraction and Out-of-Time Prediction of Corporate-Action Price Reactions in Vietnam''}
+\author{\IEEEauthorblockN{Dung T. Cao\,\correspondingauthoricon{} and Vinh T. Vo}
+\IEEEauthorblockA{School of Information and Communication Technology\\
+Hanoi University of Science and Technology\\
+Hanoi, Vietnam\\
+\footnotesize Corresponding author: Dung T. Cao}}
+\maketitle
+
+\section{Post-Hoc T+7 Horizon Amendment}
+T+7 was evaluated after the original confirmatory final-test analysis because an earlier manuscript used a seven-session horizon and an intermediate point between T+5 and T+10 was useful for continuity. The amendment reused the frozen feature policy, chronological split boundaries, T+10-based purge, two-session embargo, calibration procedure, and policy-selection mechanics. It did not replace the prespecified T+3, T+5, or T+10 results. Because the existing final period had already been accessed, every T+7 result is classified as supplementary post-hoc evidence.
+
+After chronological controls, 1,960 T+7 non-neutral observations remain: 989 training, 71 calibration-fit, 43 calibration-policy, and 857 final-test observations. Final-test positive prevalence is 0.3466. Table~\ref{tab:t7-pooled} reports pooled metrics. Random Forest and XGBoost provide only weak pooled ranking, with ROC-AUC of 0.5434 and 0.5400, respectively.
+
+\begin{table}[t]
+\caption{Post-hoc T+7 pooled final-test results.}
+\label{tab:t7-pooled}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{l r r r r r r}
+\toprule
+Model & $N$ & Acc. & BAcc & F1 & ROC & PR \\
+\midrule
+Majority & 857 & .6534 & .5000 & .0000 & .5000 & .3466 \\
+Event prior & 857 & .6313 & .5139 & .1980 & .5121 & .3544 \\
+Logistic Regression & 857 & .3501 & .4932 & .5058 & .5490 & .3724 \\
+Random Forest & 857 & .4107 & .5388 & .5294 & .5434 & .3665 \\
+XGBoost & 857 & .4177 & .5473 & .5358 & .5400 & .3499 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:t7-selective} gives the calibration-policy operating points. Random Forest retains 129 observations (15.05\% coverage), obtaining selected accuracy 0.6822 and selected ROC-AUC 0.7102. XGBoost retains 154 observations (17.97\% coverage), obtaining selected accuracy 0.6623 and selected ROC-AUC 0.7386. These selected values are materially higher than their pooled metrics, but they cover fewer than one fifth of the final cases and were evaluated on an already accessed period. They therefore motivate a future locked-horizon hypothesis rather than a confirmatory claim.
+
+\begin{table}[t]
+\caption{Post-hoc T+7 selective operating points.}
+\label{tab:t7-selective}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{l r r r r r r}
+\toprule
+Model & Cov. & $N_s$ & Acc.$_s$ & F1$_s$ & ROC$_s$ & AURC \\
+\midrule
+Logistic Regression & .1645 & 141 & .2766 & .3200 & .5341 & .6280 \\
+Random Forest & .1505 & 129 & .6822 & .4938 & .7102 & .4689 \\
+XGBoost & .1797 & 154 & .6623 & .5517 & .7386 & .4523 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Interpretation Boundary}
+The post-hoc T+7 results do not alter the main-paper conclusion. Confirmatory T+3 confidence thresholds retain full coverage, while T+5 and T+10 do not establish a stable selective advantage. T+7 suggests that an intermediate horizon may contain a low-coverage region with stronger ranking, but this possibility requires a newly collected, untouched out-of-time sample. No T+7 value should be presented without its post-hoc status, selected sample count, and coverage.
+
+\section{T+1 Class Accounting}
+Table~\ref{tab:t1-counts} reconstructs the frozen split from the original dataset and configuration. Only calibration-fit is single-class. The policy partition has three positives but cannot repair the required preceding sigmoid fit. The runner requires both classes in each authorized partition; no boundaries or thresholds were changed to enable T+1 learned-model evaluation. The training-majority rule predicts zero and obtains accuracy 0.5651 on 384 final cases; this is not a learned-model result.
+
+\begin{table}[t]
+\caption{T+1 counts after the unchanged purge and embargo.}
+\label{tab:t1-counts}
+\centering
+\small
+\begin{tabular}{l r r r}
+\toprule
+Partition & $N$ & Negative & Positive \\
+\midrule
+Train 2020--2023 & 601 & 338 & 263 \\
+Calibration fit, Jan.--Jun. 2024 & 22 & 22 & 0 \\
+Policy, Jul.--Dec. 2024 & 22 & 19 & 3 \\
+Final test, 2025--May 2026 & 384 & 217 & 167 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Five calibration-fit and eight policy candidates are purged; 37 final candidates lack a maximum-horizon endpoint. Zero T+1 embargo removals mean no candidate falls in those intervals, not that embargo is disabled. Endpoint guards use the market-session union. A supplementary audit also checked retained ticker-specific T+10 endpoints and found no outer-boundary crossings. A different earlier calibration period or fixed uncalibrated policy is a future protocol choice requiring a new locked test; it is not a repair to the present confirmatory result.
+
+\balance
+\section{Extraction Evidence and Annotation}
+All 7,035 exported events and 2,470 controlling modeling rows are tagged rule-based. The architecture supports Gemma fallback, but these artifacts cannot establish its incremental extraction or predictive value. The 119 cached response files and archived fallback output covering 99 source URLs do not provide a complete matched three-arm experiment. They also do not establish human extraction accuracy.
+
+A retrospective offline rule-only replay processed all 1,596 cached articles against the current 219-ticker real-price universe. It produced 6,548 events (2,289 valid, 4,232 warning, 27 invalid), 2,648 parseable ex-right dates and 2,543 diagnostic windows. Extraction/validation took 10.79 seconds and window checks 1.63 seconds on the local machine, with no LLM calls. This replay omits the separate conservative-recovery stage and does not reproduce every historical universe choice, so its yield difference is not an LLM ablation effect. No downstream models were retrained.
+
+The repository supplies a blinded 44-article pilot packet spanning single-event, warning, multi-event and no-extracted-event articles. The annotation template is unfilled. Two independent annotators must identify all actions, including omissions, before adjudication. One-to-one event matching and field-level scoring distinguish supported values, missing fields and unsupported predictions. Validity counts remain structural diagnostics until human labels exist.
+
+\section{Benchmark and Event-Identity Audit}
+The stored real-price file contains 236,543 vnstock and 1,140 CafeF rows, with no explicit mock rows, missing closes or duplicate ticker/date pairs. Its equal-weighted daily proxy has median 149 and maximum 205 contributing ticker returns per date; the initial zero-contributor date receives zero return. Ticker returns span successive observed dates, including coverage gaps. There is no verified official-index series or independently identified adjusted/raw pair. Recomputing stock, proxy and abnormal returns at all four confirmatory horizons matches the stored values within numerical tolerance. This verifies arithmetic, not benchmark representativeness or total-return conventions.
+
+No identical cached URLs or article texts were found. Among 2,470 modeling rows, 1,961 participate in 517 repeated ticker--adjusted-date--type groups; 171 groups span multiple source URLs. Some may be repeated coverage, others distinct entitlements or components. Grouping them is an audit, not deletion. No semantic-deduplication sensitivity is claimed without an adjudicated identity rule. Source, financial-term and group-member audit files are supplied separately.
+
+Seventy modeling rows have source publication dates after the anchor, including 11 T+3 final-test rows; 61 other modeling rows have same-day publication dates with no reliable intraday time. The cohort is preserved, but this limits an ex-ante interpretation. Future evaluation must lock publication-time eligibility, identity rules and benchmark conventions before testing on a new period. Neither the supplementary diagnostics nor the existing final-period sensitivity analyses constitute independent confirmation or a profitability backtest.
+
+\end{document}

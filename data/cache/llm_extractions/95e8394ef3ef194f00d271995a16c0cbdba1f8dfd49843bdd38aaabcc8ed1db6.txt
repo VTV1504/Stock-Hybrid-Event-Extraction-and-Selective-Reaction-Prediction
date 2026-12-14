@@ -1,0 +1,38 @@
+{
+  "events": [
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": "BSC",
+      "event_type": "stock_dividend",
+      "event_description": "Dự kiến chia cổ tức năm 2026 tỷ lệ 10% bằng cổ phiếu hoặc tiền mặt. Tỷ lệ chi trả là 10:1 (cổ đông sở hữu 10 cổ phiếu sẽ nhận thêm 1 cổ phiếu mới).",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": 10.0,
+      "rights_ratio": 10.0,
+      "issue_price": null,
+      "confidence": 0.9
+    },
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": "BSC",
+      "event_type": "rights_issue",
+      "event_description": "Dự kiến phát hành hơn 24,5 triệu cổ phiếu trả cổ tức cho cổ đông nhằm tăng vốn điều lệ.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.8
+    }
+  ]
+}

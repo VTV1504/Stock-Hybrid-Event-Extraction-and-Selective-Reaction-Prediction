@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "NFC",
+      "exchange": null,
+      "company_name": "Công ty Cổ phần Phân lân Ninh Bình",
+      "event_type": "cash_dividend",
+      "event_description": "Chi trả cổ tức tiền mặt 50%",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": "2026-05-18",
+      "cash_dividend_rate": 0.5,
+      "cash_dividend_per_share": 5000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

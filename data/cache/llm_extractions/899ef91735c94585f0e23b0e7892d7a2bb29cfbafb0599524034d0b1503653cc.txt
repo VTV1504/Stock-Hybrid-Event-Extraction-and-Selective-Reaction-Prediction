@@ -1,0 +1,32 @@
+{
+  "events": [
+    {
+      "ticker": "PAN",
+      "exchange": "HoSE",
+      "company_name": "CTCP Tập đoàn PAN",
+      "event_type": "stock_dividend",
+      "event_description": "Phát hành cổ phiếu thưởng theo tỷ lệ 20%",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "stock_dividend_rate": 0.20,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "PAN",
+      "exchange": "HoSE",
+      "company_name": "CTCP Tập đoàn PAN",
+      "event_type": "cash_dividend",
+      "event_description": "Chi trả cổ tức tiền mặt",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": 0.30,
+      "cash_dividend_per_share": 3000,
+      "confidence": 1.0
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "status": "PASS_local_checks_not_scientific_resolution",
+  "checkpoint_files_verified": 77,
+  "frozen_prediction_checks": 330,
+  "printed_numeric_checks": 280,
+  "publication_trace_rows": 2470,
+  "late_rows": 70,
+  "gold_articles": 55,
+  "gold_human_annotations": 0,
+  "llm_actual_calls": 4,
+  "llm_completed": 1,
+  "llm_timeouts": 3,
+  "llm_unattempted": 16,
+  "all_exact_dedup_metrics_unchanged": true,
+  "main_pages": 6,
+  "supplement_pages": 2,
+  "underfull_notices": {
+    "paper_camera_ready": [
+      "Underfull \\hbox (badness 3769) in paragraph at lines 132--133",
+      "Underfull \\vbox (badness 10000) has occurred while \\output is active []",
+      "Underfull \\vbox (badness 3514) has occurred while \\output is active []"
+    ],
+    "supplementary_material": []
+  },
+  "pdf_express_certified": false,
+  "main_and_supplement_visual_review": "All eight rendered pages reviewed; envelope, figures and tables visible; no clipping or overlap"
+}

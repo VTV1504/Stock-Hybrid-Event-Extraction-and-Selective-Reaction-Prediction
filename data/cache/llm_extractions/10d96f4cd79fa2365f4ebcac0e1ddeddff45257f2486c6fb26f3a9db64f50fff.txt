@@ -1,0 +1,38 @@
+{
+  "events": [
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": "MSB",
+      "event_type": "stock_dividend",
+      "event_description": "Kế hoạch chia cổ tức 20% bằng cổ phiếu",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": 0.20,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.8
+    },
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": "MSB",
+      "event_type": "rights_issue",
+      "event_description": "Kế hoạch tăng vốn thông qua phát hành cổ phiếu cho cổ đông hiện hữu với tỷ lệ tối đa 20%, tương đương phát hành thêm tối đa 624 triệu cổ phiếu",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": 0.20,
+      "issue_price": null,
+      "confidence": 0.9
+    }
+  ]
+}

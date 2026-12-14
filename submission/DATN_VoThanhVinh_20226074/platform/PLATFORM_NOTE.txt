@@ -1,0 +1,12 @@
+Platform Note
+
+Operating system: Windows-11-10.0.28120-SP0
+Python version: 3.12.10
+IDE: Visual Studio Code / local Python environment
+LLM runtime: Ollama-compatible local Gemma provider was used for fallback extraction experiments when configured.
+vnstock version: not detected
+scikit-learn version: 1.8.0
+XGBoost version: 3.2.0
+LightGBM version: 4.6.0
+
+If Overleaf is used for report editing, add the public/private project link in report/Overleaf_Link.txt.

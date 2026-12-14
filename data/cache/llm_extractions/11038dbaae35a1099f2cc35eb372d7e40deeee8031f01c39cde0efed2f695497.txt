@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "HDS",
+      "exchange": null,
+      "company_name": "CTCP Chứng khoán HD",
+      "event_type": "mixed_dividend",
+      "event_description": "Phát hành cổ phiếu trả cổ tức và chào bán cho cổ đông hiện hữu.",
+      "announcement_date": null,
+      "ex_right_date": "2026-04-27",
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": 2.0,
+      "rights_ratio": 6.0,
+      "issue_price": 10000.0,
+      "confidence": 1.0
+    }
+  ]
+}

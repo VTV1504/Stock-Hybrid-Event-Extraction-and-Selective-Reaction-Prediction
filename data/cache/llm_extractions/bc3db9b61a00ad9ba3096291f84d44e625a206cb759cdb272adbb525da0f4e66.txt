@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "BSH",
+      "exchange": "UPCoM",
+      "company_name": "CTCP Bia Sài Gòn – Hà Nội",
+      "event_type": "cash_dividend",
+      "event_description": "Công bố kế hoạch chi trả cổ tức bằng tiền cho năm 2025.",
+      "announcement_date": null,
+      "ex_right_date": "04-08",
+      "record_date": null,
+      "payment_date": "04-24",
+      "cash_dividend_rate": "15%",
+      "cash_dividend_per_share": 1500,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

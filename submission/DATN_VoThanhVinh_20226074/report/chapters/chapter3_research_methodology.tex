@@ -1,0 +1,139 @@
+﻿\chapter{Research Methodology}
+
+\section{Research Design}
+
+This thesis employs an \emph{experimental research design} combining multiple methodological components: data collection, event extraction validation, quantitative feature engineering, and machine learning evaluation with rigorous validation protocols. Rather than treating the ten constituent procedures of the pipeline as an undifferentiated sequence, the methodology is organized into three major phases, each grouping together stages that share a common purpose and that produce a coherent output consumed by the subsequent phase. This organization enables systematic isolation of event effects while controlling for confounding factors, and it clarifies the logical dependencies between data preparation, predictive modeling, and interpretation.
+
+\subsection{Overview of the Three-Phase Pipeline}
+
+Phase I, \emph{Data Acquisition and Event Construction}, is concerned with collecting raw financial news and price data and transforming them into a validated set of corporate action events with corresponding market data. Phase II, \emph{Event-Based Learning and Prediction}, takes the validated events as input and constructs the modeling dataset, including event windows, engineered features, abnormal-return labels, and trained machine learning models. Phase III, \emph{Decision Support and Interpretation}, consumes the trained models and their predictions to implement the selective prediction framework and to interpret the economic meaning of the observed market reactions. Figure~\ref{fig:methodology_pipeline} illustrates the flow of information across these three phases.
+
+\input{figures/methodology_pipeline}
+
+\subsection{Phase I: Data Acquisition and Event Construction}
+
+Phase I establishes the empirical foundation of the thesis by converting unstructured financial news into a validated, machine-readable event dataset paired with reliable price data. This phase begins with \emph{news collection}, in which financial news articles relevant to corporate actions are gathered from a Vietnamese financial news portal. The collected articles then pass through \emph{hybrid event extraction}, which combines rule-based pattern matching with LLM-assisted structured extraction to identify candidate corporate action events and their associated parameters. Extracted candidates subsequently undergo \emph{event validation}, in which rule-based and LLM outputs are cross-checked, ticker symbols and dates are reconciled against authoritative sources, and low-confidence or inconsistent records are flagged or discarded. In parallel, \emph{price data collection and quality assurance} gathers historical OHLC price data and market index values for the relevant stocks, applying deduplication, range validation, gap handling, and outlier review to ensure data integrity. The input to this phase is therefore the raw corpus of news articles together with publicly available historical price data, and the output is a validated set of corporate action events, each linked to a clean, quality-assured price history suitable for subsequent event-window construction. The detailed procedures underlying each of these four components are described in the remainder of this section.
+
+\subsection{Phase II: Event-Based Learning and Prediction}
+
+Phase II transforms the validated events and price data produced by Phase I into a supervised learning dataset and uses it to train and evaluate predictive models. The phase begins with \emph{event window construction}, which defines, for each validated event, an estimation window used to calibrate a market model and an event window used to capture pre- and post-event price dynamics. \emph{Feature engineering} then derives market-based, stock-based, company-specific, event-specific, and cyclical features from the price history and event metadata within these windows. \emph{Abnormal return labeling} computes, for each event, the cumulative abnormal return over a forward prediction window using the market model fitted during the estimation window, and assigns a binary label according to the sign of this abnormal return. Finally, \emph{machine learning model training and evaluation} fits classification models---logistic regression, random forest, LightGBM, and the proposed XGBoost model---using walk-forward validation to prevent temporal leakage, and evaluates them using standard classification metrics. The input to this phase is the validated event and price dataset from Phase I, and the output is a set of trained classification models together with their predictions and performance metrics on held-out, temporally subsequent data. The detailed procedures underlying these four components are described in Sections~\ref{sec:dataset_construction} and~\ref{sec:experimental_design}.
+
+\subsection{Phase III: Decision Support and Interpretation}
+
+Phase III takes the trained models and predictions from Phase II and converts them into actionable, transparently validated insights. The \emph{selective prediction framework} partitions the event space by event type and market regime, trains specialized models only for subsets with sufficient sample sizes or detected signal concentration, and explicitly abstains from generating predictions for low-signal or data-poor subsets. The \emph{reaction analysis and interpretation} component then quantifies average and cumulative abnormal returns, win rates, and volume effects for each subset, and validates candidate high-signal zones through bootstrap confidence intervals and yearly stability checks. The objective of this phase is to move beyond raw predictive accuracy toward an honest characterization of where the proposed framework can be trusted to produce reliable predictions and where it should abstain; its output consists of the validated set of high-signal event-market subsets, their associated confidence intervals, and the economic interpretation of the reaction patterns observed within each subset. The detailed procedures underlying these two components are described in Section~\ref{sec:robustness_validation}, with full results reported in Chapter~6.
+
+\section{Data Collection Method}
+
+\subsection{News Source}
+
+News articles are collected from CafeF (cafef.vn), a major Vietnamese financial news portal covering stock market news, corporate actions, economic indicators, and company announcements. CafeF is selected because it provides broad coverage of Vietnamese corporate actions, uses relatively standardized article formats with consistent metadata, and maintains a large historical archive that can be accessed through public web pages or API-like endpoints. Its editorial focus on listed companies and market announcements makes it suitable for extracting ex-right schedules, dividend events, rights offerings, and additional share issuance information.
+
+\subsection{Collection Scope}
+
+Articles are collected for the period 01/01/2020 to 20/05/2026, covering stocks listed on HOSE and HNX. This period provides a balance between historical depth, data availability, and consistency of Vietnamese equity-market price data. Articles are filtered using event-related keywords covering ex-right dates, record dates, payment dates, cash dividends, stock dividends, rights offerings, and additional share issuances. Downloaded articles are parsed to extract text content, publication date, and article metadata, and stored with unique identifiers and timestamps.
+
+Total collected: 1,596 articles (as per final dataset statistics).
+
+\section{Event Extraction Method}
+
+\subsection{Extraction Pipeline Overview}
+
+Event extraction employs a hybrid rule-first and LLM-fallback strategy, structured as a five-stage pipeline. Stage 1 applies hand-crafted regular expressions and heuristics to identify candidate events, extracting ticker symbols, event types, and dates through pattern matching. The rule-based extractor processes article blocks and rows rather than isolated sentences, which is important because CafeF ex-right schedule articles often list several tickers in a table-like format; context propagation is used within a block so that subsequent event-related sentences can inherit a detected ticker until a new one appears. Stage 2 invokes a local Gemma-based LLM when rule-based extraction cannot produce a sufficiently complete event record; the LLM receives a compact event-relevant snippet with a structured JSON schema prompt requesting confirmation of event details and extraction of additional parameters such as dividend amount, ex-date, record date, and rights ratio. The LLM is used only for information extraction, not for price prediction or financial forecasting. Stage 3 compares the rule-based and LLM outputs, flags inconsistencies for manual review, and consolidates results into a single, unified event record. Stage 4 resolves ticker symbol ambiguities by matching extracted identifiers to the available ticker universe from the real price data. Stage 5 validates extracted dates against company announcements and other official sources, flagging and correcting any discrepancies.
+
+The extraction pipeline supports three LLM usage policies: \texttt{llm\_policy = never} (rule-based only), \texttt{llm\_policy = fallback} (rule-based first, LLM only for difficult articles), and \texttt{llm\_policy = always} (LLM for all articles, used only in small-scale tests due to computational cost). The final experiments rely on cached and validated extracted events; no model training step re-crawls or re-extracts news.
+
+\subsection{Extraction Quality}
+
+From 1,596 articles, the extraction pipeline identified 7,035 candidate events. Of these, 2,453 (34.8\%) passed validation and were retained as valid events, 4,560 (64.8\%) were extracted but carried confidence flags and are classified as warning events, and 22 (0.3\%) failed extraction entirely and were classified as invalid. Warning events are excluded from final modeling to maintain quality standards, yielding a final usable event set of 2,453 events.
+
+\section{Price Data Collection Method}
+
+\subsection{Data Sources}
+
+Stock price data is collected from two real sources. The vnstock Python library provides the primary historical OHLCV series for Vietnamese stocks because it is accessible and reliable for full-range ticker-level retrieval. When vnstock data are unavailable for specific tickers, CafeF historical price tables are used as a fallback source, contributing 1,140 additional price rows.
+
+Price data coversPrice data covers 237,683 rows across 219 stocks and the market index (VNINDEX for HOSE stocks).
+
+\subsection{Data Quality Checks}
+
+Quality assurance combines duplicate detection, range validation, trading-calendar handling, outlier review, and price realism checks. Duplicate records are removed before window construction, abnormal price ranges are flagged for review, weekend and holiday gaps are handled through trading-day indexing rather than calendar-day interpolation, and extreme movements are inspected for possible corporate-action or ticker-history explanations. A realism check verifies that the final price series do not exhibit synthetic patterns such as monotonic increases or implausibly one-sided daily returns.
+
+Final price dataset:Final price dataset: 237,683 rows, covering 219 stocks over 2,470 trading days.
+
+\section{Dataset Construction Method}
+\label{sec:dataset_construction}
+
+\subsection{Event Window Construction}
+
+For each extracted event on date $t_0$, the pipeline constructs an estimation window, a pre/post-event price window, and forward prediction windows. The estimation window spans $[t_0 - 120, t_0 - 21]$ business days and is used to estimate expected return behavior. The event window stores prices and volumes at trading-session offsets T$-$10, T$-$5, T$-$3, T$-$1, T, T$+$1, T$+$3, T$+$5, T$+$7, and T$+$10, using ticker-specific trading-day indices rather than calendar-day offsets. The forward prediction windows cover $[t_0 + 1, t_0 + h]$ for $h \in \{1, 3, 7, 10\}$ trading sessions and are used to construct labels at each horizon. A sample is usable at horizon T+$h$ only when the ticker exists in the real price data, the adjusted event date can be aligned to the ticker-specific price series, and close prices at both T and T+$h$ are available.
+
+\subsection{Feature Construction}
+
+The feature engineering module produces more than 40 features organized into five groups. Event features capture the economic characteristics of the corporate action, including event type, cash dividend rate and per-share amount, stock dividend rate, rights ratio, issue price, dividend yield, rights issue discount, event size score, and event-specific binary indicators. Pre-event price and trend features describe stock and market behavior before the event through short-horizon returns, rolling mean returns, rolling volatility, and market-regime indicators such as bullish, bearish, and sideways pretrend. Volume and liquidity features capture abnormal trading activity through volume ratios, abnormal volume, volume spike ratios, and rolling volume z-scores. Event-reaction learning features encode interactions such as event-specific strength scores, rights attractiveness, dilution pressure, event type by market regime, and dividend yield by pre-return. Historical context features provide ticker- and category-level priors, including historical event win rate and historical average abnormal reaction, computed only from prior events to avoid leakage.
+
+The feature design explicitly prevents target leakage. Future price columns (\texttt{close\_a\_plus\_1} through \texttt{close\_a\_plus\_10}), post-event stock returns, abnormal returns, and label variables at all horizons are excluded from model input and used only for label construction and reaction analysis. Detailed feature list provided in Appendix B.
+
+\subsection{Label Construction: Abnormal Return Method}
+
+The binary classification target is based on post-event abnormal return. For horizon $h$, the raw return and abnormal return are:
+
+\begin{equation}
+\text{stock\_return}_h = \frac{\text{close}[T+h]}{\text{close}[T]} - 1
+\end{equation}
+\begin{equation}
+\text{abnormal\_return}_h = \text{stock\_return}_h - \text{market\_return}_h
+\end{equation}
+
+where the market return is computed from the available benchmark index or from a market proxy constructed from the real-price universe. A \emph{neutral zone} of $\pm 1\%$ is applied to reduce noisy labels: samples with $|\text{abnormal\_return}_h| \leq 0.01$ are retained in the full analytical dataset but excluded from binary classification training, as very small price moves are likely dominated by market microstructure noise rather than genuine event signal. The binary label is then:
+
+\begin{equation}
+y = \begin{cases} 1 & \text{if } \text{abnormal\_return}_h > +0.01 \\ 0 & \text{if } \text{abnormal\_return}_h < -0.01 \end{cases}
+\end{equation}
+
+All horizons are anchored at the validated and trading-day-adjusted ex-right date (\texttt{adjusted\_event\_date}), not the news publication date. The T+1 horizon represents the first trading session after the adjusted ex-right date and yields 1,079 binary samples. The T+3 horizon, which is the primary short-term setup, represents the third trading session after the adjusted ex-right date and contains 1,682 binary samples, with 1,004 negative and 678 positive labels. The T+7 horizon extends the reaction window to the seventh trading session and contains 2,015 binary samples, while the T+10 horizon represents the tenth trading session after the adjusted ex-right date and contains 2,107 binary samples.
+
+The T+3 dataset constitutes the primary dataset for the main experiments. The T+1, T+7, and T+10 datasets are used in the multi-horizon comparison reported in Chapter~6.
+
+\subsection{Dataset Statistics}
+
+The final dataset contains 2,470 constructed event windows. After applying the neutral-zone filter, the primary T+3 binary dataset contains 1,682 samples, while the T+1, T+7, and T+10 binary datasets contain 1,079, 2,015, and 2,107 samples respectively. For the T+3 setup, 678 samples are positive and 1,004 are negative, corresponding to 40.3\% positive and 59.7\% negative labels. The modelling data cover 219 unique stocks, 237,683 real price rows, and more than 40 engineered features.
+
+\section{Experimental Design}
+\label{sec:experimental_design}
+
+\subsection{Temporal Validation Strategy}
+
+To prevent data leakage and validate real-world deployment performance, the experiments use two split strategies depending on subset size and temporal feasibility \cite{lopezdeprado2018advances}. Time split is the primary evaluation method: training samples are drawn from events before 2025, and test samples are drawn from 2025 onward. This setup approximates deployment because a model trained on past events is evaluated on future events, and it is used whenever the subset contains enough observations with both classes represented in train and test partitions. Stratified random 80/20 split is used only for smaller event-specific subsets where a chronological split would produce too few observations or a single-class partition. Random-split results are reported with explicit caution because they mix event years between train and test and therefore provide weaker evidence of temporal generalization than time-split results.
+
+Time-split results are therefore interpreted as stronger evidence of temporal generalization, while random-split results are treated as exploratory evidence of concentrated event-specific signal.
+
+\subsection{Event-Specific Experiments}
+
+Separate experiments are conducted for cash dividend, stock dividend, rights issue, and mixed-event observations. For each event type, all four classifiers (logistic regression, random forest, LightGBM, and XGBoost) are trained using only samples belonging to that event type. Models are trained if the subset contains sufficient samples ($n > 50$); otherwise, training is skipped due to insufficient statistical power. XGBoost serves as the primary model for the selective prediction layer, while the other three provide baseline comparison results reported in Chapter~6.
+
+\subsection{Market-Regime Experiments}
+
+Market regime is defined from the pre-event market trend. A bullish pretrend indicates that the market index return over the 20 trading days before the event is positive, a bearish pretrend indicates that the same return is negative, and a neutral pretrend corresponds to market movement inside the narrow interval $[-0.01, 0.01]$.
+
+Separate models are trained for each regime and each event type (e.g., cash dividend in bullish regime).
+
+\section{Evaluation Metrics}
+
+\subsection{Classification Metrics}
+
+For binary classification, the evaluation reports accuracy, precision, recall, F1 score, and ROC-AUC. Accuracy measures overall correctness, precision measures the reliability of positive predictions, recall measures the fraction of positive reactions recovered by the model, F1 summarizes the balance between precision and recall, and ROC-AUC measures discrimination across classification thresholds.
+
+\subsection{Selective Prediction Metrics}
+
+For selective prediction, the evaluation additionally reports coverage and covered accuracy. Coverage is defined as $c = \frac{\text{number of predictions made}}{\text{total test samples}}$, while covered accuracy is computed only on the instances for which the system does not abstain.
+
+\section{Robustness and Validation Checks}
+\label{sec:robustness_validation}
+
+\subsection{Leakage Prevention}
+
+Leakage prevention is checked at the temporal, feature, and market-data levels. Temporal leakage is avoided by ensuring that no information from the prediction window is used in feature construction. Feature validation requires every model input to be computable using data available at or before the event anchor. Market-data leakage is controlled by computing volatility, trend, and related price-history features from pre-event windows that do not overlap with the forward label window.
+
+\subsection{Subset Validation}
+
+High-signal subsets such as rights issues and bearish-pretrend events are validated using bootstrap confidence intervals, year-level stability checks where sample sizes permit, and explicit sample-size reporting. These checks are included to avoid overstating the reliability of small but high-performing subsets.

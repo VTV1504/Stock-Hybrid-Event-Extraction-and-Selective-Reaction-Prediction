@@ -1,0 +1,9 @@
+analysis,status,evidence_or_blocker
+neutral_zone_fixed_grid,completed,reports/results/sensitivity/neutral_zone_sensitivity.csv
+rolling_origin_tplus3,completed,reports/results/temporal/rolling_origin_tplus3.csv
+temporal_distribution_shift,completed,reports/results/temporal/temporal_distribution_shift.csv
+price_provenance_and_realism,completed,reports/adjusted_raw_price_audit_revision.md
+abnormal_return_formula_audit,completed,reports/abnormal_return_robustness_revision.md
+market_model_abnormal_return,blocked,No verified index series or preregistered estimation window
+raw_vs_adjusted_return,blocked,No independently identified raw and adjusted price fields
+extraction_gold_set_metrics,blocked,No manually annotated gold set

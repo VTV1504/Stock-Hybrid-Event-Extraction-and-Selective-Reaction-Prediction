@@ -1,0 +1,38 @@
+{
+  "events": [
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": "PAN Group",
+      "event_type": "cash_dividend",
+      "event_description": "Phương án chia cổ tức tiền mặt 30% cho cổ đông.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": 0.30,
+      "cash_dividend_per_share": 3000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": "PAN Group",
+      "event_type": "rights_issue",
+      "event_description": "Phương án phát hành cổ phiếu để tăng vốn cổ phần từ nguồn vốn chủ sở hữu với tỷ lệ 20%.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": 0.20,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+\chapter{Event Schema Specification}\label{app:event_schema}
+
+\section{Corporate Action Event Schema}
+
+The following JSON schema defines the structure of extracted corporate action events in the pipeline:
+
+\begin{lstlisting}
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Corporate Action Event",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "description": "Unique identifier for the event"
+    },
+    "ticker": {
+      "type": "string",
+      "description": "Stock ticker symbol (VNM, FPT, etc.)"
+    },
+    "company_name": {
+      "type": "string",
+      "description": "Full company name"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "cash_dividend",
+        "stock_dividend",
+        "rights_issue",
+        "additional_share_issuance",
+        "mixed_event"
+      ],
+      "description": "Category of corporate action"
+    },
+    "announcement_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date when event was announced (YYYY-MM-DD)"
+    },
+    "ex_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Ex-dividend or ex-right date (last day to receive benefits)"
+    },
+    "record_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Record date for shareholder registry"
+    },
+    "payment_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of dividend or rights payment"
+    },
+    "dividend_per_share": {
+      "type": "number",
+      "description": "Cash dividend amount per share (VND)"
+    },
+    "dividend_ratio": {
+      "type": "number",
+      "description": "Stock dividend ratio (e.g., 1 new share per 10 existing)"
+    },
+    "rights_ratio": {
+      "type": "number",
+      "description": "Rights issue ratio (e.g., 1 new share per 5 existing)"
+    },
+    "rights_price": {
+      "type": "number",
+      "description": "Subscription price for rights issue (VND per share)"
+    },
+    "source_article": {
+      "type": "string",
+      "description": "URL or identifier of source news article"
+    },
+    "extraction_method": {
+      "type": "string",
+      "enum": ["rule_based", "llm_assisted", "manual"],
+      "description": "Method used for event extraction"
+    },
+    "extraction_confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low"],
+      "description": "Confidence level of extraction"
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": ["valid", "warning", "invalid"],
+      "description": "Quality validation result"
+    },
+    "validation_notes": {
+      "type": "string",
+      "description": "Comments on validation issues (e.g., missing date fields)"
+    },
+    "is_duplicate": {
+      "type": "boolean",
+      "description": "Flag indicating if event is duplicate of another extracted event"
+    }
+  },
+  "required": [
+    "event_id",
+    "ticker",
+    "event_type",
+    "announcement_date",
+    "extraction_method",
+    "validation_status"
+  ]
+}
+\end{lstlisting}
+
+\section{Event Type Definitions}
+\textbf{cash\_dividend:} Periodic distribution of cash earnings to shareholders. Properties: dividend\_per\_share, record\_date, payment\_date.
+\textbf{stock\_dividend:} Distribution of new shares to existing shareholders. Properties: dividend\_ratio, ex\_date.
+\textbf{rights\_issue:} Offering to existing shareholders to purchase additional shares. Properties: rights\_ratio, rights\_price, subscription\_period.
+\textbf{additional\_share\_issuance:} Issuance of shares without explicit shareholder offering. Properties: issuance\_ratio, allocation\_method.
+\textbf{mixed\_event:} Announcement combining two or more of above categories. Properties: array of individual event objects.
+
+
+\section{Validation Rules}
+\textbf{Ticker Validation:} Must match official stock list (HOSE, HNX, UpCom).
+\textbf{Date Validation:} Announcement date must precede ex-date; ex-date must precede record date and payment date.
+\textbf{Field Completeness:} Cash dividends require dividend\_per\_share; rights issues require rights\_ratio and rights\_price.
+\textbf{Duplicate Detection:} Events with identical ticker, event\_type, and ex\_date within 5 days are flagged as potential duplicates.
+\textbf{Reasonableness Checks:} Dividend amounts must be positive; ratios must be between 0 and 1; dates must fall on trading days.
+
+

@@ -1,0 +1,55 @@
+{
+  "protocol_version": "revision-v1.1-posthoc-t7",
+  "protocol_amendment": "T+7 was added at the user's request because the paper uses this horizon. It reuses the frozen revision-v1 methodology but was specified after revision-v1 final-test outcomes had been accessed, so it is supplementary rather than untouched confirmatory evidence.",
+  "dataset_path": "data/processed/ml_dataset_T7_exright_full.csv",
+  "price_path": "data/raw/price_data_real.csv",
+  "train_start": "2020-01-01",
+  "train_end": "2023-12-31",
+  "calibration_start": "2024-01-01",
+  "calibration_fit_end": "2024-06-30",
+  "calibration_end": "2024-12-31",
+  "final_test_start": "2025-01-01",
+  "final_test_end": "2026-05-20",
+  "horizons": [7],
+  "max_horizon": 10,
+  "purge_window": 10,
+  "embargo_window": 2,
+  "random_seed": 42,
+  "neutral_zone": 0.01,
+  "classification_threshold": null,
+  "classification_threshold_objective": "balanced_accuracy",
+  "selection_method": "calibrated_probability_confidence",
+  "selection_threshold": null,
+  "selection_min_coverage": 0.2,
+  "selection_min_samples": 30,
+  "calibration_method": "sigmoid",
+  "bootstrap_method": "ticker_clustered",
+  "bootstrap_iterations": 500,
+  "include_ticker_feature": false,
+  "feature_policy_version": "revision-safe-v1.1-t7-metadata-excluded",
+  "target_version": "market-adjusted-abnormal-return-neutral-zone-t7-v1",
+  "prediction_timestamp_policy": "after_event_session_close",
+  "models": {
+    "logistic_regression": {
+      "C": [0.1, 1.0],
+      "class_weight": "balanced",
+      "max_iter": 2000
+    },
+    "random_forest": {
+      "n_estimators": 300,
+      "max_depth": [6, 10],
+      "min_samples_leaf": 5,
+      "class_weight": "balanced"
+    },
+    "xgboost": {
+      "n_estimators": [180, 300],
+      "max_depth": [2, 3],
+      "learning_rate": 0.05,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 3,
+      "reg_alpha": 0.1,
+      "reg_lambda": 2.0
+    }
+  }
+}

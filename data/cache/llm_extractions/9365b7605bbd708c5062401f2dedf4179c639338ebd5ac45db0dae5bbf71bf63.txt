@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "HSG",
+      "exchange": "HoSE",
+      "company_name": "Tập đoàn Hoa Sen (Hoa Sen Group)",
+      "event_type": "stock_dividend",
+      "event_description": "Phát hành cổ phiếu trả cổ tức niên độ tài chính 2024 - 2025 với tỷ lệ thực hiện quyền 100:30.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": "100:30",
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

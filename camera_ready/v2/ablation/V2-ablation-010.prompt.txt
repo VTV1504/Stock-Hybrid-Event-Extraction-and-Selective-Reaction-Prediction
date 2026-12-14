@@ -1,0 +1,54 @@
+Bạn là bộ trích xuất dữ liệu sự kiện tài chính từ tin tức tiếng Việt.
+Chỉ trả về JSON hợp lệ. Không markdown. Không giải thích. Không thêm text ngoài JSON.
+
+Sự kiện cần nhận diện: cổ tức tiền mặt, cổ tức cổ phiếu, cổ tức hỗn hợp, quyền mua, chào bán/phát hành thêm cho cổ đông hiện hữu.
+Nếu bài có nhiều mã cổ phiếu, trả nhiều phần tử trong mảng events.
+Nếu không có sự kiện phù hợp, trả đúng: {"events": []}
+Không dự đoán giá cổ phiếu. Không phân tích cảm xúc.
+Chỉ lấy thông tin tường minh; không chắc thì điền null và giảm confidence.
+Mỗi event phải có ticker nếu văn bản có mã cổ phiếu. Nếu không xác định được ticker cho event thì không trả event đó, hoặc chỉ trả với confidence rất thấp.
+
+event_type chỉ được là: cash_dividend, stock_dividend, mixed_dividend, rights_issue, public_offering, unknown.
+Ngày dùng YYYY-MM-DD hoặc null. 25% -> 0.25. 2.500 đồng/cp -> 2500.
+
+Schema bắt buộc:
+{
+  "events": [
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": null,
+      "event_type": "unknown",
+      "event_description": null,
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.0
+    }
+  ]
+}
+
+Tiêu đề: Lịch chốt quyền cổ tức tuần 17-21/3: Cổ tức tiền mặt cao nhất 50%
+URL nguồn: https://cafef.vn/lich-chot-quyen-co-tuc-tuan-17-21-3-co-tuc-tien-mat-cao-nhat-50-188250315221327266.chn
+
+Văn bản:
+Lịch chốt quyền cổ tức tuần 17-21/3: Cổ tức tiền mặt cao nhất 50%
+Trong tuần tới, có 19 doanh nghiệp trả cổ tức bằng tiền mặt trong tuần này, mức cao nhất là 50% và thấp nhất là 2,5%.
+Theo thống kê, có 20 doanh nghiệp thông báo chốt quyền cổ tức và quyền mua cổ phiếu trong tuần 17/3-21/3. Trong đó, 19 doanh nghiệp trả cổ tức bằng tiền mặt trong tuần này, mức cao nhất là 50% và thấp nhất là 2,5%. Ngoài ra có 1 doanh nghiệp chốt ngày thực hiện quyền mua cổ phiếu phát hành thêm.
+HĐQT PGBank (mã: PGB) thông qua ngày đăng ký cuối cùng thực hiện quyền mua cổ phiếu chào bán thêm cho cổ đông hiện hữu là ngày 19/3/2025. Thời gian đăng ký đặt mua và nộp tiền mua cổ phiếu là từ 24/3 – 14/4/2025.
+Ở đợt phát hành này, PGBank sẽ chào bán 80 triệu cổ phiếu cho cổ đông hiện hữu với tỷ lệ thực hiện là 21:4, tức cổ đông sở hữu 21 cổ phiếu được quyền mua thêm 4 cổ phiếu mới. Sau khi hoàn tất đợt chào bán, PGBank sẽ nâng vốn điều lệ từ 4.200 tỷ đồng như hiện tại lên 5.000 tỷ đồng.
+Dược phẩm Trung ương 3 (mã: DP3) thông báo ngày 21/3 sẽ là ngày giao dịch không hưởng quyền thực hiện chia cổ tức bằng tiền mặt với tỷ lệ 30%, tương ứng cổ đông sở hữu 1 cổ phiếu sẽ được nhận 3.000 đồng. Thời gian thanh toán cổ tức dự kiến ngày 8/7.
+Với xấp xỉ 21,5 triệu cổ phiếu đang niêm yết và lưu hành, công ty sẽ phải chi khoảng 64,5 tỷ đồng để trả cổ tức cho cổ đông hiện hữu. Như vậy, mức chia cổ tức thực tế đã vượt kế hoạch đề ra trước đó là dự kiến tỷ lệ 20% bằng tiền mặt.
+Ngày 21/3 tới đây, Công ty Cổ phần Thực phẩm Cholimex (Cholimex Food, mã CMF) sẽ chốt danh sách cổ đông thực hiện quyền tạm ứng cổ tức năm 2024 bằng tiền mặt, tỷ lệ 50%, tương ứng cổ đông sở hữu mỗi 1 cổ phiếu sẽ nhận về 5.000 đồng.
+Với 8,1 triệu cổ phiếu đang lưu hành, dự kiến Thực phẩm Cholimex sẽ cần chi ra khoảng 40,5 tỷ đồng để thanh toán cho cổ đông. Thời gian thanh toán dự kiến vào 8/5/2025.
+Bên cạnh việc chốt danh sách cổ tức, Cholimex Food cũng sẽ chốt danh sách cổ đông tham dự ĐHĐCĐ thường niên 2025 vào ngày 21/3 này. Thời gian tổ chức đại hội dự kiến vào ngày 22/4/2025.
+Mặt khác, 21/3 tới đây sẽ là ngày CTCP Công viên nước Đầm Sen (mã: DSN) chốt danh sách cổ đông nhận cổ tức còn lại đợt cuối năm 2024 bằng tiền, tỷ lệ 16% (mỗi cổ phiếu được nhận 1.600 đồng). Thời gian thanh toán dự kiến vào 10/4/2025.
+Với gần 12,1 triệu cổ phiếu đang lưu hành, ước tính Công viên nước Đầm Sen sẽ phải chi khoảng 19 tỷ đồng để trả cổ tức đợt này.
+Trước đó, hồi cuối tháng 1/2025, DSN đã tạm ứng cổ tức đợt 1/2024 với tỷ lệ 24% bằng tiền, nâng tổng tỷ lệ cổ tức 2024 của DSN lên 40%, hoàn thành kế hoạch ĐHĐCĐ thông qua.
+Source publication date: 2025-03-16

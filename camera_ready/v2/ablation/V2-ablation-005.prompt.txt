@@ -1,0 +1,48 @@
+Bạn là bộ trích xuất dữ liệu sự kiện tài chính từ tin tức tiếng Việt.
+Chỉ trả về JSON hợp lệ. Không markdown. Không giải thích. Không thêm text ngoài JSON.
+
+Sự kiện cần nhận diện: cổ tức tiền mặt, cổ tức cổ phiếu, cổ tức hỗn hợp, quyền mua, chào bán/phát hành thêm cho cổ đông hiện hữu.
+Nếu bài có nhiều mã cổ phiếu, trả nhiều phần tử trong mảng events.
+Nếu không có sự kiện phù hợp, trả đúng: {"events": []}
+Không dự đoán giá cổ phiếu. Không phân tích cảm xúc.
+Chỉ lấy thông tin tường minh; không chắc thì điền null và giảm confidence.
+Mỗi event phải có ticker nếu văn bản có mã cổ phiếu. Nếu không xác định được ticker cho event thì không trả event đó, hoặc chỉ trả với confidence rất thấp.
+
+event_type chỉ được là: cash_dividend, stock_dividend, mixed_dividend, rights_issue, public_offering, unknown.
+Ngày dùng YYYY-MM-DD hoặc null. 25% -> 0.25. 2.500 đồng/cp -> 2500.
+
+Schema bắt buộc:
+{
+  "events": [
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": null,
+      "event_type": "unknown",
+      "event_description": null,
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.0
+    }
+  ]
+}
+
+Tiêu đề: Cổ đông HDBank đã nhận cổ tức năm 2020 tỷ lệ 25% bằng cổ phiếu
+URL nguồn: https://cafef.vn/co-dong-hdbank-da-nhan-co-tuc-25-nam-2020-bang-co-phieu-20211009074837157.chn
+
+Văn bản:
+Cổ đông HDBank đã nhận cổ tức năm 2020 tỷ lệ 25% bằng cổ phiếu
+Ngân hàng TMCP Phát triển TP.Hồ Chí Minh (HDBank) vừa hoàn tất chi trả cổ tức năm 2020 bằng cổ phiếu với tỷ lệ 25%. Trước đó, ngày 27/08/2021, HDBank đã chốt danh sách cổ đông hưởng quyền nhận cổ tức bằng cổ phiếu năm 2020 tỷ lệ 25%.
+Theo phương án phân phối lợi nhuận được phê duyệt, HDBank phát hành 398,4 triệu cổ phiếu để chia cổ tức cho cổ đông. Nguồn vốn để phát hành từ lợi nhuận chưa phân phối tích lũy theo báo cáo tài chính năm 2020 đã được kiểm toán và trích lập đầy đủ các quỹ theo quy định. Sau khi hoàn tất việc phát hành trả cổ tức, vốn điều lệ của HDBank hiện đạt trên 20.073 tỷ đồng.
+Theo thông tin từ Sở giao dịch chứng khoán TP.HCM, ngày 04/10 HDBank đã hoàn thành đăng ký niêm yết bổ sung 398,4 triệu cổ phiếu này và từ ngày 15/10 cổ phiếu phát hành thêm sẽ chính thức được giao dịch.
+Với hoạt động kinh doanh tăng trưởng cao và bền vững, HDBank là ngân hàng duy trì chia cổ tức cao và đều đặn hàng năm. Mới đây, nhà băng này công bố ký kết các thỏa thuận hợp tác phát triển sản phẩm dịch vụ với một loạt đơn vị trong hệ sinh thái, mang lại cho khách hàng nhiều tiện ích vượt trội. Đây cũng là dư địa lớn để đa dạng hóa nguồn thu nhập, đặc biệt từ phí dịch vụ, bancassurance, thẻ tín dụng…góp phần nâng cao hơn nữa hiệu quả hoạt động.
+9 tháng đầu năm, vượt lên ảnh hưởng của đại dịch, hoạt động kinh doanh của HDBank vẫn diễn ra sôi nổi và tích cực, kiểm soát tốt mọi rủi ro và duy trì hoạt động liên tục. Tỷ lệ nợ xấu riêng lẻ thấp dưới 1%. Nợ cho vay các lĩnh vực tiềm ẩn rủi ro và nợ tái cơ cấu tiếp tục được kiểm soát tốt. Ngân hàng cũng chủ động tăng cường trích lập dự phòng rủi ro tín dụng, sẵn sàng ứng phó mọi rủi ro có thể phát sinh.
+An toàn vốn, thanh khoản được đảm bảo với CAR (Basel II) đạt 13%. Chi phí hoạt động được tối ưu hóa với nhiều giải pháp tự động hóa quy trình vận hành. Lãi ròng trên bình quân vốn chủ sở hữu (ROE) ước đạt gần 24%, tăng mạnh so với cùng kỳ năm trước.
+Source publication date: 2021-10-09

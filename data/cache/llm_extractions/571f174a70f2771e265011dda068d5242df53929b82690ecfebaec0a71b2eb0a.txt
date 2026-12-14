@@ -1,0 +1,46 @@
+{
+  "events": [
+    {
+      "ticker": "LPBank",
+      "exchange": null,
+      "company_name": "LPBank",
+      "event_type": "cash_dividend",
+      "event_description": "Thông qua phương án phân phối lợi nhuận năm 2025 với cổ tức bằng tiền mặt lên tới 30%.",
+      "announcement_date": null,
+      "cash_dividend_rate": 30.0,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "LPBank",
+      "exchange": null,
+      "company_name": "LPBank",
+      "event_type": "cash_dividend",
+      "event_description": "Chi trả cổ tức tiền mặt năm 2024.",
+      "announcement_date": null,
+      "cash_dividend_rate": 25.0,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "Eximbank",
+      "exchange": null,
+      "company_name": "Eximbank",
+      "event_type": "cash_dividend",
+      "event_description": "Không chia cổ tức năm 2025.",
+      "announcement_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

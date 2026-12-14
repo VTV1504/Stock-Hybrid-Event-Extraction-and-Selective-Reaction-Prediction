@@ -1,0 +1,20 @@
+{
+  "events": [
+    {
+      "ticker": "PMS",
+      "exchange": null,
+      "company_name": "CTCP Cơ khí Xăng dầu",
+      "event_type": "cash_dividend",
+      "event_description": "Chốt danh sách cổ đông nhận cổ tức năm 2025 bằng tiền mặt",
+      "announcement_date": "2024-04-24",
+      "ex_right_date": "2024-04-23",
+      "payment_date": "2024-05-15",
+      "cash_dividend_rate": 0.39,
+      "cash_dividend_per_share": 3900,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

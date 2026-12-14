@@ -1,0 +1,52 @@
+{
+  "events": [
+    {
+      "ticker": "DHG",
+      "exchange": "HOSE",
+      "company_name": "CTCP Dược Hậu Giang",
+      "event_type": "cash_dividend",
+      "event_description": "Chi trả cổ tức đợt 1 năm 2025 (50% tiền mặt)",
+      "announcement_date": "2025-05-12",
+      "record_date": null,
+      "payment_date": "2025-05-28",
+      "cash_dividend_rate": 0.50,
+      "cash_dividend_per_share": 5000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "DHG",
+      "exchange": "HOSE",
+      "company_name": "CTCP Dược Hậu Giang",
+      "event_type": "cash_dividend",
+      "event_description": "Dự kiến chi trả cổ tức tiền mặt đợt 2 năm 2025 (50% còn lại)",
+      "announcement_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": 0.50,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.9
+    },
+    {
+      "ticker": "DHG",
+      "exchange": "HOSE",
+      "company_name": "CTCP Dược Hậu Giang",
+      "event_type": "cash_dividend",
+      "event_description": "Dự kiến chính sách cổ tức tiền mặt năm 2026",
+      "announcement_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": 7000,
+      "cash_dividend_per_share": 7000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.8
+    }
+  ]
+}

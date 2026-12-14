@@ -1,0 +1,20 @@
+{
+  "events": [
+    {
+      "ticker": "VDB",
+      "exchange": null,
+      "company_name": "CTCP Vận tải và Chế biến than Đông Bắc",
+      "event_type": "cash_dividend",
+      "event_description": "Thông báo chi trả cổ tức bằng tiền cho năm 2025.",
+      "announcement_date": "2024-05-13",
+      "record_date": "2024-05-13",
+      "payment_date": "2026-05-28",
+      "cash_dividend_rate": 0.2877,
+      "cash_dividend_per_share": 2.877,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

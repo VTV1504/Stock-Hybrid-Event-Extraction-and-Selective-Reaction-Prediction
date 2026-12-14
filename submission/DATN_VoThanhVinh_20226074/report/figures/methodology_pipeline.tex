@@ -1,0 +1,36 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    phase/.style={
+        rectangle, rounded corners, draw=black, thick,
+        minimum width=10.5cm, minimum height=1.6cm,
+        align=center, font=\small
+    },
+    arrow/.style={-{Latex[length=3mm]}, thick}
+]
+
+\node[phase, fill=blue!10] (phase1) at (0,6) {%
+    \textbf{Phase I --- Data Acquisition and Event Construction} \\
+    News Collection $\rightarrow$ Hybrid Event Extraction $\rightarrow$ \\
+    Event Validation $\rightarrow$ Price Data Collection \& QA
+};
+
+\node[phase, fill=green!10] (phase2) at (0,3) {%
+    \textbf{Phase II --- Event-Based Learning and Prediction} \\
+    Event Window Construction $\rightarrow$ Feature Engineering $\rightarrow$ \\
+    Abnormal Return Labeling $\rightarrow$ Model Training \& Evaluation
+};
+
+\node[phase, fill=orange!10] (phase3) at (0,0) {%
+    \textbf{Phase III --- Decision Support and Interpretation} \\
+    Selective Prediction Framework $\rightarrow$ \\
+    Reaction Analysis and Interpretation
+};
+
+\draw[arrow] (phase1) -- (phase2);
+\draw[arrow] (phase2) -- (phase3);
+
+\end{tikzpicture}
+\caption{Three-phase research methodology pipeline.}
+\label{fig:methodology_pipeline}
+\end{figure}

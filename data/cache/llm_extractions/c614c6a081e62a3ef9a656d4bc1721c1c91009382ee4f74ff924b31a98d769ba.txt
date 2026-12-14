@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "BMP",
+      "exchange": "HoSE",
+      "company_name": "Công ty Cổ phần Nhựa Bình Minh",
+      "event_type": "cash_dividend",
+      "event_description": "Công ty công bố chi trả cổ tức tiền mặt cho cổ đông năm 2025.",
+      "announcement_date": null,
+      "ex_right_date": "2026-05-20",
+      "record_date": "2026-05-20",
+      "payment_date": "2026-06-10",
+      "cash_dividend_rate": 83.6,
+      "cash_dividend_per_share": 8360,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+Setup and Reproduction Note
+
+Recommended Python version: Python 3.10 or newer.
+
+Create virtual environment:
+python -m venv .venv
+.venv\Scripts\activate
+
+Install dependencies:
+pip install -r requirements.txt
+
+Full pipeline command if fresh crawling is required:
+python run_pipeline.py --mode full --start-date 2020-01-01 --end-date 2026-05-20 --source cafef --extractor-type llm --llm-policy fallback --price-source vnstock --max-pages 100 --overwrite
+
+Rebuild from cached data without crawling news, calling LLM, or crawling prices:
+python scripts/rebuild_windows_features_with_recovered_dates.py --include-recovered high_only --overwrite
+
+Run model experiments from prepared datasets:
+python scripts/train_baseline_models.py
+python scripts/train_xgboost_models.py
+python scripts/train_event_specific_xgboost.py
+
+Export fitted baseline model artifacts for submission:
+python scripts/export_baseline_model_artifacts.py
+
+Important input locations:
+- data/Input/extracted_events_validated.csv
+- data/Input/event_windows.csv
+- data/Input/price_data_real.csv
+- data/Input/ml_dataset_abnormal_full.csv
+- data/Input/ml_dataset_abnormal_binary.csv
+
+Important output locations:
+- data/Output/models/
+- data/Output/models/baseline/ contains fitted Logistic Regression, Random Forest, and LightGBM baseline pipelines for the final horizon/subset/split matrix.
+- data/Output/reports/
+- data/Output/outputs/
+- data/Output/thesis_assets/
+
+Do not use mock, demo, smoke, or synthetic price data for final results. The final price input is `price_data_real.csv`, where `is_mock_price` is false.
+
+Minimal reproduction order for thesis tables:
+1. Use cached files in data/Input.
+2. Rebuild event windows/features only if necessary.
+3. Train baseline and XGBoost models on the prepared abnormal-return datasets.
+4. Compare generated metrics with reports in data/Experiment and data/Output.

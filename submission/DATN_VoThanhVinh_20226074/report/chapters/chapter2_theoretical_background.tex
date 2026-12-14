@@ -1,0 +1,160 @@
+﻿\chapter{Theoretical Background}
+
+This chapter reviews the theoretical foundations underlying the thesis: event study theory, corporate action economics, financial information extraction, large language models, machine learning methods, and selective prediction frameworks.
+
+\section{Event Study Theory}
+
+\subsection{Efficient Market Hypothesis}
+
+The Efficient Market Hypothesis (EMH) \cite{fama1970efficient}, formalized by Fama, posits that security prices at any time reflect all available information. Under the semi-strong form of EMH, prices instantaneously adjust to incorporate all publicly available information, including corporate action announcements. This implies that abnormal returns---price movements beyond what models predict---should be random and unpredictable.
+
+However, empirical evidence consistently demonstrates non-zero abnormal returns around event dates, particularly in emerging markets with structural constraints on information distribution and investor participation \cite{brown1985daily,nguyen2021vietnam}. This motivated the event study methodology, which isolates event effects from background market movements.
+
+\subsection{Event Windows and Abnormal Returns}
+
+The standard event study methodology \cite{mackinlay1997event} begins by defining an event date $t_0$, which is the calendar or trading date on which a corporate action is announced or becomes effective. Around this anchor, an event window $[t_0 - h_1, t_0 + h_2]$ is constructed to capture pre-event and post-event trading behavior, typically over short intervals such as $[-3,+3]$ or $[-5,+5]$ business days. A separate estimation window, commonly a pre-event period such as $[-120,-21]$ business days, is used to calibrate the market model and establish a baseline expected return in the absence of the event.
+
+Let $R_{i,t}$ denoteLet $R_{i,t}$ denote the return of stock $i$ on day $t$, and let $R_{m,t}$ denote the market index return on day $t$. The market model specifies:
+
+\begin{equation}
+R_{i,t} = \alpha_i + \beta_i R_{m,t} + \varepsilon_{i,t}
+\label{eq:market_model}
+\end{equation}
+
+where $\alpha_i$ and $\beta_i$ are parameters estimated over the estimation window, and $\varepsilon_{i,t}$ is the residual term with $\mathbb{E}[\varepsilon_{i,t}] = 0$.
+
+The abnormal return on day $t$ within the event window is:
+
+\begin{equation}
+AR_{i,t} = R_{i,t} - (\hat{\alpha}_i + \hat{\beta}_i R_{m,t})
+\label{eq:abnormal_return}
+\end{equation}
+
+The cumulative abnormal return (CAR) over the event window $[t_0 - h_1, t_0 + h_2]$ is:
+
+\begin{equation}
+\text{CAR}_i[t_0 - h_1, t_0 + h_2] = \sum_{t=t_0-h_1}^{t_0+h_2} AR_{i,t}
+\label{eq:car}
+\end{equation}
+
+Statistically significant CARs indicate that the event conveyed information not already reflected in market prices.
+
+The choice of prediction horizon $h_2$ reflects a tradeoff between signal clarity and interpretability. Short-term horizons ($h_2 \leq 3$) capture the immediate price response to an announcement, where the signal is sharpest but may be confounded by intraday noise. Medium-term horizons ($h_2 \approx 10$) capture the market's re-evaluation once the initial reaction subsides, and are particularly relevant for corporate actions whose economic effects materialize gradually, such as rights issues requiring shareholder subscription decisions. This thesis employs a primary short-term forward window of $[t_0 + 1, t_0 + 3]$ for label construction and the main selective prediction experiments, and additionally reports a medium-term T+10 experiment anchored at the first validated ex-right trading date as a robustness extension (Chapter 6, Section~6.9).
+
+\section{Corporate Actions}
+
+\subsection{Types of Corporate Actions}
+
+This thesis examines four corporate action categories common in the Vietnamese market. Cash dividends are periodic distributions of cash earnings to shareholders; under the dividend-discount model, the theoretical stock price adjustment equals the present value of the dividend \cite{miller1961dividend}, although empirical reactions often differ because of signaling effects and tax considerations \cite{lintner1956distribution}. Stock dividends distribute additional shares without cash outlay and may be interpreted as stock-split-like events or as signals of management confidence, with deviations from the theoretical ex-date price adjustment reflecting investor sentiment. Rights issues offer existing shareholders the right to purchase additional shares at a discounted price, so their market reaction depends on the perceived quality of the financing decision, dilution pressure, and market conditions. Mixed events combine two or more corporate action types in a short time window, creating compound information effects that are more difficult to model with a single economic mechanism.
+
+\subsection{Economic Mechanisms}
+
+The stock price reaction to a corporate action depends on several interacting mechanisms. Intrinsic cash-flow effects capture changes in expected per-share earnings or dividend payments, while capital-structure effects arise when stock dividends or rights issues alter ownership, dilution, or financing expectations. Signaling effects also matter because managers may possess private information about firm prospects, causing corporate actions to be interpreted as positive or negative signals about future performance \cite{lintner1956distribution}. These firm-level mechanisms are filtered through the surrounding market regime: bullish contexts may amplify optimistic interpretations, whereas bearish contexts may trigger selling pressure even for otherwise similar announcements. Institutional constraints, tax treatment, and investor mandates further influence post-announcement trading behavior.
+
+\section{Financial Information Extraction and NLP}
+
+\subsection{Information Extraction Task}
+
+Information extraction (IE) aims to identify and structure specific facts and relationships from unstructured text. In the corporate action domain, this means recognizing company identifiers such as ticker symbols and company names, detecting date expressions, classifying the event type, filling event slots such as dividend amount, ex-right date, record date, and rights ratio, and linking these fields into coherent relations such as a company announcing a specific dividend or rights issue on a specific date.
+
+\subsection{Extraction Approaches}
+
+Three extraction approaches are relevant for this thesis. Rule-based extraction uses hand-crafted regular expressions and heuristics, offering interpretability and control but remaining brittle when article wording varies. Supervised learning methods such as sequence labeling can learn extraction patterns from annotated corpora, but they require large labeled datasets that are rarely available for specialized Vietnamese corporate-action text. LLM-assisted extraction uses pre-trained language models to perform structured extraction from natural-language prompts, which makes the method flexible and rapidly adaptable, but its outputs must be validated carefully before being used downstream \cite{brown2020language}.
+
+\section{Large Language Models}
+
+\subsection{Transformer Architecture Overview}
+
+Modern LLMs are built on the transformer architecture \cite{vaswani2017attention}, which uses self-attention mechanisms to model dependencies between tokens without recurrence. The architecture consists of stacked encoder and decoder layers, each containing multi-head self-attention and feed-forward sublayers. This design supports parallelizable training on long sequences, captures long-range dependencies within an article, enables transfer learning from large pre-trained models to domain-specific downstream tasks, and supports in-context learning, where the model can adapt to a new extraction schema from prompt examples without task-specific fine-tuning.
+
+\subsection{Structured Extraction with LLMs}
+
+Recent work demonstrates that LLMs can perform structured extraction by converting unstructured text into a predefined output schema through prompt engineering. The process begins by defining a target structure, such as JSON fields for ticker, event type, date, and dividend amount. The prompt then instructs the model to extract the required fields and return only schema-compliant output, optionally supported by a small number of input-output examples. Because LLM outputs can still be incomplete or inconsistent, validation remains essential: the returned JSON must match the schema and contain plausible values before it can be used downstream.
+
+This approach avoids expensive fine-tuningThis approach avoids expensive fine-tuning and accommodates complex, context-dependent extraction rules that hard-code poorly.
+
+\section{Machine Learning for Classification}
+
+\subsection{Logistic Regression}
+
+Logistic regression is a linear probabilistic classifier that models the probability of a binary outcome $y \in \{0, 1\}$ given a feature vector $\mathbf{x}$ through the sigmoid transformation of a linear combination of the inputs:
+
+\begin{equation}
+P(y=1 \mid \mathbf{x}) = \frac{1}{1 + \exp(-(\mathbf{w}^T \mathbf{x} + b))}
+\label{eq:logistic}
+\end{equation}
+
+where $\mathbf{w}$ is a vector of learned feature weights and $b$ is a bias term. The model parameters are typically estimated by maximizing the likelihood of the observed labels under this probability model, which corresponds to minimizing the binary cross-entropy loss. Because the decision boundary implied by Equation~\ref{eq:logistic} is a hyperplane in feature space, logistic regression belongs to the family of linear classifiers.
+
+The principal strength of logistic regression lies in its interpretability: each coefficient $w_j$ has a direct interpretation as the change in log-odds of the positive class associated with a unit change in the corresponding feature, holding other features constant. The model is also computationally inexpensive to train, requires comparatively little data relative to more flexible models, and produces calibrated probability estimates rather than only hard class labels, which is valuable when downstream decisions depend on confidence levels. These properties make logistic regression a natural baseline against which more complex models can be benchmarked.
+
+The main weakness of logistic regression is precisely its linearity: the model can only represent decision boundaries that are linear in the feature space (or in a manually engineered transformation of it), which limits its capacity to capture the nonlinear interactions and threshold effects that are common in financial data. Logistic regression is also sensitive to feature scaling and to multicollinearity among predictors, and its performance can degrade when classes are highly imbalanced unless explicit class weighting or resampling is applied. These limitations motivate the use of nonlinear, tree-based alternatives as both baselines and as the proposed predictive model in this thesis.
+
+\subsection{Random Forest}
+
+Random forests \cite{breiman2001random} are ensemble classifiers built from a large collection of decision trees, each trained on a bootstrap resample of the training data and, at each node split, restricted to consider only a random subset of the available features. This combination of bootstrap aggregating (\emph{bagging}) and feature subsampling decorrelates the individual trees, so that errors made by any single tree are less likely to be replicated across the ensemble. For classification, the final prediction is obtained by aggregating the predictions of all trees, typically through majority voting or by averaging predicted class probabilities.
+
+The bagging mechanism underlying random forests confers several strengths. Because each tree is grown on a different bootstrap sample and considers a different random subset of features at each split, the variance of the ensemble prediction is substantially reduced relative to a single deep decision tree, without a correspondingly large increase in bias. Random forests can model complex nonlinear relationships and interactions among features without requiring explicit specification of interaction terms, handle a mixture of numerical and categorical features naturally, and provide built-in estimates of feature importance based on the reduction in node impurity attributable to each feature across the forest.
+
+Random forests nonetheless have notable limitations. The aggregation of many trees sacrifices the direct interpretability of a single decision tree or of a linear model: while feature importance scores indicate which variables matter on average, they do not reveal the precise functional form of the relationship between a feature and the outcome. Prediction at inference time requires evaluating every tree in the forest, which is slower than evaluating a single linear model, and very deep, unconstrained trees within the forest can still overfit local noise in the training data, particularly when the training set is small relative to the number of features, as is the case for several of the event-type subsets considered in this thesis.
+
+\subsection{LightGBM}
+
+LightGBM \cite{ke2017lightgbm} is a gradient boosting framework designed to improve the training speed and scalability of tree-based ensembles while maintaining competitive predictive accuracy. Its central innovation is \emph{histogram-based gradient boosting}: instead of evaluating every possible split point on continuous feature values, LightGBM discretizes each feature into a fixed number of bins and constructs a histogram of gradient statistics over these bins. Candidate splits are then evaluated only at bin boundaries, which substantially reduces the computational cost of split finding relative to the exact greedy algorithm used by earlier gradient boosting implementations, with only a modest loss of split granularity.
+
+A second distinguishing characteristic of LightGBM is its \emph{leaf-wise} tree growth strategy. Rather than growing a tree level by level (splitting all nodes at a given depth before proceeding to the next depth, as in level-wise growth), LightGBM repeatedly splits the leaf that yields the largest reduction in loss, regardless of its depth. This leaf-wise strategy tends to achieve lower training loss for a given number of leaves than level-wise growth, although it can produce deeper, more unbalanced trees and therefore requires careful regularization (for example, limiting the maximum tree depth or the minimum number of samples per leaf) to control overfitting.
+
+These design choices give LightGBM several practical advantages: substantially faster training and lower memory consumption on datasets with many features or continuous predictors, due to histogram-based binning; competitive or superior accuracy on many tabular learning tasks, owing to the loss-reduction-driven leaf-wise growth strategy; and native support for categorical features without requiring explicit one-hot encoding. These properties make LightGBM an attractive additional reference baseline against which the proposed XGBoost model can be compared in this thesis.
+
+\subsection{Gradient Boosting and XGBoost}
+
+Gradient boosting sequentially trains weak learners, typically shallow decision trees, to minimize a loss function by fitting each new tree to the negative gradient of the current ensemble's errors. XGBoost \cite{chen2016xgboost} is an optimized implementation of this framework that combines regularized objectives, row and column sampling, efficient split finding through weighted quantile sketches, and support for parallel computation.
+
+
+The boosting procedure iteratively fits residuals:
+
+\begin{equation}
+\hat{y}^{(m)} = \hat{y}^{(m-1)} + \eta f_m(\mathbf{x})
+\label{eq:boosting}
+\end{equation}
+
+where $f_m$ is the $m$-th tree and $\eta$ is the learning rate.
+
+A defining characteristic of XGBoost relative to standard gradient boosting is its explicit regularization of tree complexity: the objective function penalizes both the number of leaves and the magnitude of leaf weights, which constrains the model toward simpler trees and reduces the risk of overfitting on datasets with limited sample sizes, such as the event-type and market-regime subsets considered in this thesis. XGBoost further incorporates row and column subsampling, analogous to the bagging and feature-subsampling mechanisms of random forests, which introduces additional robustness to noisy or correlated features.
+
+XGBoost is selected as the primary predictive model for the selective prediction framework in this thesis for several complementary reasons that do not reduce to accuracy on the pooled task. The baseline comparison in Chapter 6 demonstrates that no single model dominates the heterogeneous all-event pooled classification task: logistic regression achieves the highest pooled accuracy (65.8\%) owing to its high-recall strategy, while XGBoost's more conservative decision boundary yields lower pooled recall but a higher ROC-AUC on certain subsets. This outcome is expected: the pooled task mixes corporate action types and market regimes with conflicting signal structures, and a high-recall linear classifier can exploit the majority-class distribution without capturing genuine event-regime-specific patterns.
+
+The case for XGBoost as the framework's central model rests instead on the following four properties. First, its regularized objective and built-in row and column subsampling provide robustness on the small, homogeneous subsets that constitute the selective prediction targets; on the bearish pretrend subset, for instance, XGBoost achieves the highest accuracy and ROC-AUC among all four evaluated classifiers. Second, XGBoost's feature importance scores (gain, split, and cover) enable the reaction analysis in Chapter 6 to be grounded in identifiable, auditable signals \cite{lundberg2017shap}, supporting the claim that detected high-signal zones reflect genuine economic structure rather than distributional artefacts. Third, XGBoost has seen wide adoption in quantitative finance and in the tabular financial machine learning literature \cite{lopezdeprado2018advances}, which supports comparison with related work and lends credibility to the framework. Fourth, its flexibility in handling class imbalance through sample weighting is well suited to the unequal positive/negative label distribution observed across event-regime subsets of varying sizes.
+
+\section{Selective Prediction}
+
+\subsection{Coverage-Accuracy Tradeoff}
+
+Selective prediction (also called \emph{abstention} or \emph{rejection}) allows a model to decline making predictions on uncertain examples, trading off coverage (fraction of instances predicted) for improved accuracy on covered instances \cite{elyaniv2010selective,geifman2017selective}.
+
+Define coverage $c \in [0, 1]$ as the fraction of test samples for which the model makes a prediction. The \emph{coverage-accuracy curve} plots accuracy versus coverage as the rejection threshold varies.
+
+This is particularly relevant for corporate action prediction: rather than predicting all events (low accuracy), we may identify subsets with high predictive structure and abstain on others.
+
+\subsection{Coverage-Accuracy Decomposition}
+
+For a binary classification problem, suppose the model achieves overall accuracy $\text{Acc}_\text{all}$, accuracy on covered instances $\text{Acc}_\text{covered}$, and accuracy on rejected instances $\text{Acc}_\text{rejected}$. Then:
+
+\begin{equation}
+\text{Acc}_\text{all} = c \cdot \text{Acc}_\text{covered} + (1-c) \cdot \text{Acc}_\text{rejected}
+\label{eq:coverage_decomp}
+\end{equation}
+
+Selective prediction improves $\text{Acc}_\text{covered}$ by concentrating predictions on confident instances, even if overall coverage decreases.
+
+\subsection{Subset Selection Strategies}
+
+Selective prediction can operate at both the instance and subset levels. At the instance level, the model uses confidence scores, such as predicted probabilities, to make predictions only when the estimated confidence exceeds a selected threshold. At the subset level, the feature space is partitioned by event type, market regime, or other domain-defined conditions, and specialized models are trained only for subsets with sufficient samples and detectable signal; the system abstains on subsets that remain too noisy or too data-poor.
+
+This thesis primarily employs subset-level abstention:This thesis primarily employs subset-level abstention: all four classifiers (logistic regression, random forest, LightGBM, and XGBoost) are trained on defined event-type and market-regime subsets; the framework reports where any model detects reliable signal, abstains from prediction on insufficient or low-signal subsets, and uses XGBoost as the primary model for the selective prediction layer while reporting the full baseline comparison for transparency.
+
+\subsection{Justification for Selective Prediction}
+
+Selective prediction is particularly appropriate when the data contain heterogeneous subpopulations with different causal structures, when individual subsets have limited sample sizes, when prediction errors carry asymmetric financial costs, and when abstaining from low-confidence decisions is preferable to issuing unreliable predictions.
+
+All four conditions are satisfied in this thesis: corporate actions are heterogeneous, Vietnamese event samples are limited, prediction errors have financial consequences, and honest uncertainty reporting is critical.

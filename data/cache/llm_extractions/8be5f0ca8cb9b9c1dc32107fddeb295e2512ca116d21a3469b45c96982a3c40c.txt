@@ -1,0 +1,16 @@
+{
+  "events": [
+    {
+      "ticker": "HPA",
+      "exchange": "HOSE",
+      "company_name": "Công ty Cổ phần Phát triển Nông nghiệp Hòa Phát",
+      "event_type": "cash_dividend",
+      "event_description": "Công ty sắp trả cổ tức tiền mặt.",
+      "announcement_date": "2026-05-19",
+      "payment_date": "2026-06-03",
+      "cash_dividend_per_share": 2100,
+      "cash_dividend_rate": 21.0,
+      "confidence": 1.0
+    }
+  ]
+}

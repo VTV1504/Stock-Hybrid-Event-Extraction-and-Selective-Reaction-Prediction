@@ -1,0 +1,55 @@
+{
+  "events": [
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": "Vĩnh Hoàn",
+      "event_type": "cash_dividend",
+      "event_description": "Dự kiến chi trả cổ tức tiền mặt năm 2026 với tỷ lệ 30%, tương đương 3.000 đồng/cp.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": 0.30,
+      "cash_dividend_per_share": 3000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.9
+    },
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": "Vĩnh Hoàn",
+      "event_type": "cash_dividend",
+      "event_description": "Tạm ứng cổ tức tiền mặt năm 2025 với tỷ lệ 20%.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": 0.20,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.9
+    },
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": "Vĩnh Hoàn",
+      "event_type": "public_offering",
+      "event_description": "Dự kiến mua lại tối đa 15 triệu cổ phiếu nhằm giảm vốn điều lệ và/hoặc gia tăng lợi ích cho cổ đông, với giá mua không quá 63.000 đồng/cổ phiếu.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": 63000,
+      "confidence": 0.85
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "events": [
+    {
+      "ticker": "PTG",
+      "exchange": null,
+      "company_name": "Công ty Cổ Phần (CTCP) May Xuất khẩu Phan Thiết",
+      "event_type": "cash_dividend",
+      "event_description": "Công ty thông báo dự kiến chi trả cổ tức tiền mặt với tỷ lệ 50%.",
+      "announcement_date": null,
+      "ex_right_date": "2026-05-07",
+      "record_date": "2026-05-08",
+      "payment_date": "2026-06-11",
+      "cash_dividend_rate": 50.0,
+      "cash_dividend_per_share": 5000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "NFC",
+      "exchange": null,
+      "company_name": "CTCP Phân lân Ninh Bình",
+      "event_type": "cash_dividend",
+      "event_description": "Thông báo ngày đăng ký cuối cùng trả cổ tức bằng tiền mặt.",
+      "announcement_date": null,
+      "ex_right_date": "2024-05-08",
+      "record_date": "2024-05-08",
+      "payment_date": null,
+      "cash_dividend_rate": 50.0,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+\documentclass[a4paper,conference]{IEEEtran}
+
+\usepackage{booktabs}
+
+\begin{document}
+
+\title{Supplementary Material for ``Hybrid Financial Event Extraction and Out-of-Time Prediction of Corporate-Action Price Reactions in Vietnam''}
+\author{\IEEEauthorblockN{Vo Thanh Vinh}
+\IEEEauthorblockA{School of Information and Communication Technology\\
+Hanoi University of Science and Technology\\
+Hanoi, Vietnam}}
+\maketitle
+
+\section{Post-Hoc T+7 Horizon Amendment}
+T+7 was evaluated after the original confirmatory final-test analysis because an earlier manuscript used a seven-session horizon and an intermediate point between T+5 and T+10 was useful for continuity. The amendment reused the frozen feature policy, chronological split boundaries, T+10-based purge, two-session embargo, calibration procedure, and policy-selection mechanics. It did not replace the preregistered T+3, T+5, or T+10 results. Because the existing final period had already been accessed, every T+7 result is classified as supplementary post-hoc evidence.
+
+The T+7 binary dataset contains 1,960 non-neutral observations. After chronological controls, the partitions contain 989 training, 71 calibration-fit, 43 calibration-policy, and 857 final-test observations. Final-test positive prevalence is 0.3466. Table~\ref{tab:t7-pooled} reports pooled metrics. Random Forest and XGBoost provide only weak pooled ranking, with ROC-AUC of 0.5434 and 0.5400, respectively.
+
+\begin{table}[t]
+\caption{Post-hoc T+7 pooled final-test results.}
+\label{tab:t7-pooled}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{l r r r r r r}
+\toprule
+Model & $N$ & Acc. & BAcc & F1 & ROC & PR \\
+\midrule
+Majority & 857 & .6534 & .5000 & .0000 & .5000 & .3466 \\
+Event prior & 857 & .6313 & .5139 & .1980 & .5121 & .3544 \\
+Logistic Regression & 857 & .3501 & .4932 & .5058 & .5490 & .3724 \\
+Random Forest & 857 & .4107 & .5388 & .5294 & .5434 & .3665 \\
+XGBoost & 857 & .4177 & .5473 & .5358 & .5400 & .3499 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:t7-selective} gives the calibration-policy operating points. Random Forest retains 129 observations (15.05\% coverage), obtaining selected accuracy 0.6822 and selected ROC-AUC 0.7102. XGBoost retains 154 observations (17.97\% coverage), obtaining selected accuracy 0.6623 and selected ROC-AUC 0.7386. These selected values are materially higher than their pooled metrics, but they cover fewer than one fifth of the final cases and were evaluated on an already accessed period. They therefore motivate a future locked-horizon hypothesis rather than a confirmatory claim.
+
+\begin{table}[t]
+\caption{Post-hoc T+7 selective operating points.}
+\label{tab:t7-selective}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{l r r r r r r}
+\toprule
+Model & Cov. & $N_s$ & Acc.$_s$ & F1$_s$ & ROC$_s$ & AURC \\
+\midrule
+Logistic Regression & .1645 & 141 & .2766 & .3200 & .5341 & .6280 \\
+Random Forest & .1505 & 129 & .6822 & .4938 & .7102 & .4689 \\
+XGBoost & .1797 & 154 & .6623 & .5517 & .7386 & .4523 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Interpretation Boundary}
+The post-hoc T+7 results do not alter the main-paper conclusion. Confirmatory T+3 confidence thresholds retain full coverage, while T+5 and T+10 do not establish a stable selective advantage. T+7 suggests that an intermediate horizon may contain a low-coverage region with stronger ranking, but this possibility requires a newly collected, untouched out-of-time sample. No T+7 value should be presented without its post-hoc status, selected sample count, and coverage.
+
+\end{document}

@@ -1,0 +1,40 @@
+{
+  "events": [
+    {
+      "ticker": "VGR",
+      "exchange": "UPCoM",
+      "company_name": "CTCP Cảng Xanh VIP",
+      "event_type": "cash_dividend",
+      "event_description": "Chốt danh sách cổ đông tạm ứng cổ tức đợt 2 năm 2025",
+      "announcement_date": "2025-04-09",
+      "payment_date": "2025-04-17",
+      "cash_dividend_rate": 35.0,
+      "cash_dividend_per_share": 3500.0,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "BSH",
+      "exchange": null,
+      "company_name": "Công ty Cổ phần Bia Sài Gòn - Hà Nội",
+      "event_type": "cash_dividend",
+      "event_description": "Giao dịch không hưởng quyền nhận cổ tức năm 2025",
+      "announcement_date": "2025-04-08",
+      "record_date": "2025-04-08",
+      "cash_dividend_rate": 15.0,
+      "cash_dividend_per_share": 1500.0,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "TCX",
+      "exchange": "HOSE",
+      "company_name": "CTCP Chứng khoán Kỹ Thương",
+      "event_type": "cash_dividend",
+      "event_description": "Chốt danh sách cổ đông để chia cổ tức bằng tiền mặt",
+      "announcement_date": "2025-04-08",
+      "payment_date": "2025-04-08",
+      "cash_dividend_rate": 5.0,
+      "cash_dividend_per_share": 500.0,
+      "confidence": 1.0
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+Bạn là bộ trích xuất dữ liệu sự kiện tài chính từ tin tức tiếng Việt.
+Chỉ trả về JSON hợp lệ. Không markdown. Không giải thích. Không thêm text ngoài JSON.
+
+Sự kiện cần nhận diện: cổ tức tiền mặt, cổ tức cổ phiếu, cổ tức hỗn hợp, quyền mua, chào bán/phát hành thêm cho cổ đông hiện hữu.
+Nếu bài có nhiều mã cổ phiếu, trả nhiều phần tử trong mảng events.
+Nếu không có sự kiện phù hợp, trả đúng: {"events": []}
+Không dự đoán giá cổ phiếu. Không phân tích cảm xúc.
+Chỉ lấy thông tin tường minh; không chắc thì điền null và giảm confidence.
+Mỗi event phải có ticker nếu văn bản có mã cổ phiếu. Nếu không xác định được ticker cho event thì không trả event đó, hoặc chỉ trả với confidence rất thấp.
+
+event_type chỉ được là: cash_dividend, stock_dividend, mixed_dividend, rights_issue, public_offering, unknown.
+Ngày dùng YYYY-MM-DD hoặc null. 25% -> 0.25. 2.500 đồng/cp -> 2500.
+
+Schema bắt buộc:
+{
+  "events": [
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": null,
+      "event_type": "unknown",
+      "event_description": null,
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.0
+    }
+  ]
+}
+
+Tiêu đề: Vietcombank và SHB sẽ chốt quyền nhận cổ tức vào đầu tuần tới
+URL nguồn: https://cafef.vn/vietcombank-va-shb-se-chot-quyen-nhan-co-tuc-vao-dau-tuan-toi-18823072316080464.chn
+
+Văn bản:
+Vietcombank và SHB sẽ chốt quyền nhận cổ tức vào đầu tuần tới
+SHB và Vietcombank sẽ chốt danh sách cổ đông hưởng quyền nhận cổ tức bằng cổ phiếu vào ngày 25/7 và 26/7, tỷ lệ chi trả lần lượt là 18% và 18,1%.
+Theo công bố thông tin trước đó, Ngân hàng TMCP Ngoại Thương Việt Nam (Vietcombank – Mã: VCB) sẽ chốt danh sách cổ đông vào ngày 26/7 để trả cổ tức từ nguồn lợi nhuận còn lại năm 2019, 2020. Tương ứng, ngày giao dịch không hưởng quyền là 25/7.
+Cụ thể, Vietcombank sẽ phát hành phát hành gần 856,6 triệu cổ phiếu để trả cổ tức theo tỷ lệ 18,1% (cổ đông sở hữu 1.000 cổ phiếu tại ngày chốt quyền được nhận thêm 181 cổ phiếu mới).
+Dự kiến sau khi phát hành, vốn điều lệ của Vietcombank sẽ tăng thêm gần 8.566 tỷ đồng. Với mức vốn điều lệ sau khi phát hành cổ phiếu trả cổ tức dự kiến là 55.891 tỷ đồng, Vietcombank sẽ vượt VietinBank và BIDV trở thành ngân hàng có vốn điều lệ lớn thứ hai hệ thống, chỉ sau VPBank.
+Theo Vietcombank, việc tăng vốn điều lệ sẽ tạo điều kiện để ngân hàng mở rộng quy mô hoạt động kinh doanh, đáp ứng nhu cầu vốn cho nền kinh tế và đầu tư cho các dự án chuyển đổi để nâng cao năng lực quản trị và hoạt động của ngân hàng.
+Ngoài phát hành cổ phiếu trả cổ tức nói trên, Vietcombank cũng đang triển khai kế hoạch trả cổ tức bằng cổ phiếu từ lợi nhuận của năm 2021 và lợi nhuận lũy kế còn lại đến trước trước năm 2018, qua đó tăng vốn thêm khoảng 27.000 tỷ đồng.
+Chủ tịch Vietcombank cho biết, chủ trương tăng vốn này đã được NHNN và Bộ Tài chính thống nhất và đang chuẩn bị các thủ tục để trình các cơ quan có thẩm quyền thông qua, bởi theo quy định, quy mô tăng vốn như trên phải được Quốc Hội thông qua.
+Trong tuần tới, Ngân hàng Sài Gòn – Hà Nội (SHB – Mã: SHB) cũng sẽ chốt danh sách cổ đông vào ngày 25/7 để trả cổ tức năm 2022 bằng cổ phiếu với tỷ lệ 18%. Ngày giao dịch không hưởng quyền là 24/7.
+Theo đó, ngân hàng này dự kiến phát hành hơn 552 triệu cổ phiếu để trả cổ tức cổ đông hiện hữu với tỷ lệ phát hành là 18%, tức cổ đông sở hữu 100 cổ phiếu sẽ nhận thêm 18 cổ phiếu mới.
+Sau khi hoàn thành việc chi trả cổ tức, vốn điều lệ của SHB sẽ tăng thêm hơn 5.520 tỷ đồng, lên mức 36.194 tỷ đồng.
+Trước Vietcombank và SHB thì MB và HDBank cũng đã chốt danh sách cổ đông vào ngày 17/7 và 20/7 để trả cổ tức bằng cổ phiếu với cùng tỷ lệ 15%.
+Ngoài những ngân hàng kể trên, LPBank cũng cho biết sẽ chốt danh sách cổ đông vào ngày 23/8/2023 để phát hành hơn 328,5 triệu cổ phiếu trả cổ tức với tỷ lệ 19% (cổ đông sở hữu 100 cổ phiếu được nhận 19 cổ phiếu). Sau khi hoàn thành việc phát hành cổ phiếu, ngân hàng sẽ tăng vốn điều lệ thêm 3.285 tỷ đồng.
+Trong khi Eximbank cũng dự kiến hoàn thành việc trả cổ tức bằng cổ phiếu theo tỷ lệ 18% trước ngày 30/10.
+Source publication date: 2023-07-23

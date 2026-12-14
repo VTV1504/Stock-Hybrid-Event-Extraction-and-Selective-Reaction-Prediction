@@ -1,0 +1,36 @@
+{
+  "events": [
+    {
+      "ticker": "HPG",
+      "exchange": "HoSE",
+      "company_name": "Tập đoàn Hòa Phát",
+      "event_type": "cash_dividend",
+      "event_description": "Chi trả cổ tức năm 2025 bằng tiền mặt",
+      "announcement_date": "2026-05-12",
+      "record_date": "2026-05-12",
+      "payment_date": "2026-06-03",
+      "cash_dividend_rate": 0.05,
+      "cash_dividend_per_share": 500,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "HPG",
+      "exchange": "HoSE",
+      "company_name": "Tập đoàn Hòa Phát",
+      "event_type": "stock_dividend",
+      "event_description": "Phát hành cổ phiếu trả cổ tức",
+      "announcement_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": "100:10",
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

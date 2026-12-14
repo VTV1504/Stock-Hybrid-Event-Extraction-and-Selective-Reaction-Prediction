@@ -1,0 +1,97 @@
+\begin{thebibliography}{10}
+
+\bibitem{breiman2001random}
+Leo Breiman.
+\newblock Random forests.
+\newblock {\em Machine Learning}, 45(1):5--32, 2001.
+
+\bibitem{brown1985daily}
+Stephen~J. Brown and Jerold~B. Warner.
+\newblock Using daily stock returns: The case of event studies.
+\newblock {\em Journal of Financial Economics}, 14(1):3--31, 1985.
+
+\bibitem{brown2020language}
+Tom~B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan,
+  Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda
+  Askell, et~al.
+\newblock Language models are few-shot learners.
+\newblock In {\em Advances in Neural Information Processing Systems},
+  volume~33, pages 1877--1901, 2020.
+
+\bibitem{chen2016xgboost}
+Tianqi Chen and Carlos Guestrin.
+\newblock {XGBoost}: A scalable tree boosting system.
+\newblock In {\em Proceedings of the 22nd ACM SIGKDD International Conference
+  on Knowledge Discovery and Data Mining}, pages 785--794. ACM, 2016.
+
+\bibitem{dao2017exdividend}
+Bich~Le Dao and Cameron Truong.
+\newblock Dividend capture on the ex-dividend day: Evidence from the
+  {Vietnamese} stock market.
+\newblock {\em Asian Academy of Management Journal of Accounting and Finance},
+  13(2):69--94, 2017.
+
+\bibitem{elyaniv2010selective}
+Ran El-Yaniv and Yair Wiener.
+\newblock On the foundations of noise-free selective classification.
+\newblock {\em Journal of Machine Learning Research}, 11:1605--1641, 2010.
+
+\bibitem{fama1970efficient}
+Eugene~F. Fama.
+\newblock Efficient capital markets: A review of theory and empirical work.
+\newblock {\em Journal of Finance}, 25(2):383--417, 1970.
+
+\bibitem{geifman2017selective}
+Yonatan Geifman and Ran El-Yaniv.
+\newblock Selective classification for deep neural networks.
+\newblock In {\em Advances in Neural Information Processing Systems},
+  volume~30, pages 4878--4887, 2017.
+
+\bibitem{ke2017lightgbm}
+Guolin Ke, Qi~Meng, Thomas Finley, Taifeng Wang, Wei Chen, Weidong Ma, Qiwei
+  Ye, and Tie-Yan Liu.
+\newblock {LightGBM}: A highly efficient gradient boosting decision tree.
+\newblock In {\em Advances in Neural Information Processing Systems},
+  volume~30, pages 3146--3154, 2017.
+
+\bibitem{lintner1956distribution}
+John Lintner.
+\newblock Distribution of incomes of corporations among dividends, retained
+  earnings, and taxes.
+\newblock {\em American Economic Review}, 46(2):97--113, 1956.
+
+\bibitem{lopezdeprado2018advances}
+Marcos L{\'o}pez~de Prado.
+\newblock {\em Advances in Financial Machine Learning}.
+\newblock Wiley, New York, 2018.
+
+\bibitem{lundberg2017shap}
+Scott~M. Lundberg and Su-In Lee.
+\newblock A unified approach to interpreting model predictions.
+\newblock In {\em Advances in Neural Information Processing Systems},
+  volume~30, pages 4765--4774, 2017.
+
+\bibitem{mackinlay1997event}
+A.~Craig MacKinlay.
+\newblock Event studies in economics and finance.
+\newblock {\em Journal of Economic Literature}, 35(1):13--39, 1997.
+
+\bibitem{miller1961dividend}
+Merton~H. Miller and Franco Modigliani.
+\newblock Dividend policy, growth, and the valuation of shares.
+\newblock {\em Journal of Business}, 34(4):411--433, 1961.
+
+\bibitem{nguyen2021vietnam}
+Dung~T. Nguyen, Phu~T. Le, and Huong~T. Tran.
+\newblock {Covid-19} pandemic and abnormal stock returns of listed companies in
+  {Vietnam}.
+\newblock {\em Cogent Business \& Management}, 8(1):1941587, 2021.
+
+\bibitem{vaswani2017attention}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones,
+  Aidan~N. Gomez, {\L}ukasz Kaiser, and Illia Polosukhin.
+\newblock Attention is all you need.
+\newblock In {\em Advances in Neural Information Processing Systems},
+  volume~30, pages 5998--6008, 2017.
+
+\end{thebibliography}

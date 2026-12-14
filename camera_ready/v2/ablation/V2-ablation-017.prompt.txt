@@ -1,0 +1,53 @@
+Bạn là bộ trích xuất dữ liệu sự kiện tài chính từ tin tức tiếng Việt.
+Chỉ trả về JSON hợp lệ. Không markdown. Không giải thích. Không thêm text ngoài JSON.
+
+Sự kiện cần nhận diện: cổ tức tiền mặt, cổ tức cổ phiếu, cổ tức hỗn hợp, quyền mua, chào bán/phát hành thêm cho cổ đông hiện hữu.
+Nếu bài có nhiều mã cổ phiếu, trả nhiều phần tử trong mảng events.
+Nếu không có sự kiện phù hợp, trả đúng: {"events": []}
+Không dự đoán giá cổ phiếu. Không phân tích cảm xúc.
+Chỉ lấy thông tin tường minh; không chắc thì điền null và giảm confidence.
+Mỗi event phải có ticker nếu văn bản có mã cổ phiếu. Nếu không xác định được ticker cho event thì không trả event đó, hoặc chỉ trả với confidence rất thấp.
+
+event_type chỉ được là: cash_dividend, stock_dividend, mixed_dividend, rights_issue, public_offering, unknown.
+Ngày dùng YYYY-MM-DD hoặc null. 25% -> 0.25. 2.500 đồng/cp -> 2500.
+
+Schema bắt buộc:
+{
+  "events": [
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": null,
+      "event_type": "unknown",
+      "event_description": null,
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.0
+    }
+  ]
+}
+
+Tiêu đề: Tập đoàn Sao Mai sắp phát hành hơn 37 triệu cổ phiếu trả cổ tức năm 2024
+URL nguồn: https://cafef.vn/tap-doan-sao-mai-sap-phat-hanh-hon-37-trieu-co-phieu-tra-co-tuc-nam-2024-188250921093906479.chn
+
+Văn bản:
+Tập đoàn Sao Mai sắp phát hành hơn 37 triệu cổ phiếu trả cổ tức năm 2024
+Tập đoàn Sao Mai sắp phát hành hơn 37 triệu cổ phiếu trả cổ tức cho cổ đông với tỷ lệ thực hiện quyền 100:10. Ngày đăng ký cuối cùng chốt danh sách cổ đông là 8/10/2025.
+Công ty Cổ phần Tập đoàn Sao Mai (MCK: ASM , sàn HoSE) vừa có văn bản công bố thông tin về việc phát hành cổ phiếu để trả cổ tức năm 2024 cho cổ đông.
+Theo đó, Tập đoàn Sao Mai sẽ phát hành hơn 37 triệu cổ phiếu để chi trả cổ tức cho cổ đông với tỷ lệ thực hiện quyền 100:10, tức cổ đông sở hữu 100 cổ phiếu sẽ được nhận 10 cổ phiếu mới. Ngày đăng ký cuối cùng chốt danh sách cổ đông là 8/10/2025.
+Tổng giá trị phát hành tính theo mệnh giá là gần 370,2 tỷ đồng, nguồn vốn được lấy từ nguồn lợi nhuận sau thuế chưa phân phối của công ty trên báo cáo tài chính đã được kiểm toán tại thời điểm ngày 31/12/2024.
+Ảnh minh họa
+Nếu hoàn tất đợt phát hành cổ phiếu nêu trên, số lượng cổ phiếu đang lưu hành của Tập đoàn Sao Mai sẽ tăng từ gần 370,2 triệu cổ phiếu lên gần 407,2 triệu cổ phiếu, tương đương vốn điều lệ tăng từ gần 3.701,8 tỷ đồng lên gần 4.072 tỷ đồng.
+Tập đoàn Sao Mai tiền thân là Công ty Liên doanh Kiến trúc tỉnh An Giang được thành lập từ năm 1988, ngành nghề chính kinh doanh bất động sản, các sản phẩm/dịch vụ chính gồm đầu tư và kinh doanh nhà ở, đất nền, thủy sản, đầu tư kinh doanh du lịch, resort,...
+Về tình hình kinh doanh, theo báo cáo tài chính hợp nhất soát xét 6 tháng đầu năm 2025, Tập đoàn Sao Mai mang về doanh thu thuần đạt gần 6.069,4 tỷ đồng, tăng nhẹ 2,4% so với 6 tháng đầu năm 2024. Trừ đi giá vốn, lợi nhuận gộp đạt gần 5.371,8 tỷ đồng, tăng 3,1%.
+Sau khấu trừ đi các khoản thuế phí, Tập đoàn Sao Mai báo lãi ròng đạt hơn 79,4 tỷ đồng, giảm 56,3% so với cùng kỳ năm ngoái.
+Tính đến ngày 30/6/2025, tổng tài sản của doanh nghiệp giảm nhẹ 155 tỷ đồng so với đầu năm, xuống còn hơn 22.701 tỷ đồng. Trong đó, tài sản cố định hơn 6.676 tỷ đồng, chiếm 29,4% tổng tài sản; hàng tồn kho gần 4.436,5 tỷ đồng, chiếm 19,5% tổng tài sản.
+Bên kia bảng cân đối kế toán, tổng nợ phải trả đang ở mức gần 14.536,8 tỷ đồng, giảm 231 tỷ đồng so với đầu năm. Trong đó, vay và nợ thuê tài chính 13.141,7 tỷ đồng, chiếm 90,4% tổng nợ.
+Source publication date: 2025-09-21

@@ -1,0 +1,56 @@
+Bạn là bộ trích xuất dữ liệu sự kiện tài chính từ tin tức tiếng Việt.
+Chỉ trả về JSON hợp lệ. Không markdown. Không giải thích. Không thêm text ngoài JSON.
+
+Sự kiện cần nhận diện: cổ tức tiền mặt, cổ tức cổ phiếu, cổ tức hỗn hợp, quyền mua, chào bán/phát hành thêm cho cổ đông hiện hữu.
+Nếu bài có nhiều mã cổ phiếu, trả nhiều phần tử trong mảng events.
+Nếu không có sự kiện phù hợp, trả đúng: {"events": []}
+Không dự đoán giá cổ phiếu. Không phân tích cảm xúc.
+Chỉ lấy thông tin tường minh; không chắc thì điền null và giảm confidence.
+Mỗi event phải có ticker nếu văn bản có mã cổ phiếu. Nếu không xác định được ticker cho event thì không trả event đó, hoặc chỉ trả với confidence rất thấp.
+
+event_type chỉ được là: cash_dividend, stock_dividend, mixed_dividend, rights_issue, public_offering, unknown.
+Ngày dùng YYYY-MM-DD hoặc null. 25% -> 0.25. 2.500 đồng/cp -> 2500.
+
+Schema bắt buộc:
+{
+  "events": [
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": null,
+      "event_type": "unknown",
+      "event_description": null,
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.0
+    }
+  ]
+}
+
+Tiêu đề: Nhiều doanh nghiệp chốt quyền nhận cổ tức tiền mặt tuần này, cao nhất lên tới 20%
+URL nguồn: https://cafef.vn/nhieu-doanh-nghiep-chot-quyen-nhan-co-tuc-tien-mat-tuan-nay-cao-nhat-len-toi-20-188250303124842317.chn
+
+Văn bản:
+Nhiều doanh nghiệp chốt quyền nhận cổ tức tiền mặt tuần này, cao nhất lên tới 20%
+Trong tuần từ 3/3 đến 7/3, thị trường chứng khoán có nhiều doanh nghiệp chốt ngày giao dịch không hưởng quyền để nhận cổ tức bằng tiền mặt.
+Trong tuần từ ngày 3-7/3, không có doanh nghiệp nào công bố chốt quyền chia cổ tức bằng cổ phiếu.
+Có 7 doanh nghiệp chốt quyền trả cổ tức bằng tiền, trong đó CTCP Cảng Đồng Nai (MCK: PDN) trả cổ tức cao nhất là 20% (1 cổ phiếu được nhận 2.000 đồng).
+Doanh nghiệp thông báo ngày 10/3 là ngày đăng ký cuối cùng nhận tạm ứng cổ tức đợt 1 năm 2024 bằng tiền. Ngày giao dịch không hưởng quyền là 7/3.
+Với hơn 37 triệu cổ phiếu đang lưu hành, Cảng Đồng Nai dự chi hơn 74 tỷ đồng để trả cổ tức. Ngày thực hiện chi trả là 1/4.
+Trong đợt chia cổ tức này, Tổng Công ty Cổ phần Phát triển Khu công nghiệp có thể nhận gần 38 tỷ đồng do nắm 51% vốn. Tổng Công ty Cổ phần Đường Sông Miền Nam bỏ túi gần 15 tỷ đồng nhờ sở hữu 20,25% vốn.
+Công ty Cổ phần Sách Giáo dục tại Thành phố Đà Nẵng (MCK: DAE) thực hiện tạm ứng cổ tức năm 2024 với tỷ lệ 12% (tương ứng cổ đông sở hữu 1 cổ phiếu nhận về 1.200 đồng tiền cổ tức).
+Ngày giao dịch không hưởng quyền là 4/3/2025, ngày đăng ký cuối cùng là 5/3/2024 và ngày chi trả dự kiến là 20/3.
+CTCP Công trình Đô thị Sóc Trăng (Mã: USD) thông báo 5/3 là ngày đăng ký cuối cùng để tạm ứng cổ tức năm 2024 bằng tiền mặt với tỷ lệ 14,4% (1 cổ phiếu nhận 1.440 đồng). Ngày giao dịch không hưởng quyền là 4/3/2025.
+Ngày giao dịch không hưởng quyền là 4,3 và ngày chi trả là 14/3. Với 5,6 triệu cổ phiếu đang lưu hành, công ty sẽ chi hơn 6,1 tỷ đồng để tạm ứng cổ tức.
+Năm 2022, cổ tức tiền mặt của công ty là 17%, năm 2023 là 18%. Mức cổ tức năm 2024 dự kiến là 18%.
+CTCP Đông Hải Bến Tre (MCK: DHC) trả cổ tức thấp nhất với 10% (1 cổ phiếu được nhận 1.000 đồng). Ngày giao dịch không hưởng quyền là 7/3/2025 và ngày đăng ký cuối cùng là 10/3/2024.
+Với khoảng 80,5 triệu cổ phiếu đang lưu hành, công ty dự kiến chi xấp xỉ 80,5 tỷ đồng cho đợt tạm ứng này. Ngày thanh toán dự kiến diễn ra vào 9/4.
+Trước đó, ĐHĐCĐ thường niên năm 2024 của Đông Hải Bến Tre đã thông qua kế hoạch chia cổ tức với tỷ lệ từ 20% trở lên, bao gồm cả hình thức chi trả bằng cổ phiếu và tiền mặt. Như vậy, nhiều khả năng DHC còn ít nhất một đợt chia cổ tức nữa trong năm nay.
+Source publication date: 2025-03-03

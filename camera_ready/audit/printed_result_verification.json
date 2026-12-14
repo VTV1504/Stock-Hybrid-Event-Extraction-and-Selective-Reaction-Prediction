@@ -1,0 +1,15 @@
+{
+  "numeric_cells_and_CI_endpoints": 280,
+  "all_pass": true,
+  "per_table": {
+    "T3_CI": 4,
+    "main_I": 105,
+    "main_II": 30,
+    "main_III": 30,
+    "main_IV": 21,
+    "supp_I": 30,
+    "supp_II": 18,
+    "supp_III": 12,
+    "supp_IV": 30
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "events": [
+    {
+      "ticker": "TOW",
+      "exchange": null,
+      "company_name": "CTCP Cấp nước Trà Nóc-Ô Môn",
+      "event_type": "cash_dividend",
+      "event_description": "Chốt trả cổ tức bằng tiền mặt năm 2025",
+      "announcement_date": "2025-05-27",
+      "record_date": "2025-05-27",
+      "payment_date": "2025-08-24",
+      "cash_dividend_rate": 0.30,
+      "cash_dividend_per_share": 3000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "TOW",
+      "exchange": null,
+      "company_name": "CTCP Cấp nước Trà Nóc-Ô Môn",
+      "event_type": "rights_issue",
+      "event_description": "Chốt quyền tham dự ĐHĐCĐ bất thường năm 2026 và phát hành cổ phiếu để tăng vốn cổ phần",
+      "announcement_date": "2026-05-28",
+      "ex_right_date": "2026-05-28",
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.9
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "events": [
+    {
+      "ticker": "CPH",
+      "exchange": "UPCoM",
+      "company_name": "CTCP Phục vụ Mai táng Hải Phòng",
+      "event_type": "cash_dividend",
+      "event_description": "Chốt ngày giao dịch không hưởng quyền để chi trả cổ tức tiền mặt.",
+      "announcement_date": "2025-05-12",
+      "payment_date": "2025-05-25",
+      "cash_dividend_rate": 20.22,
+      "cash_dividend_per_share": 2022,
+      "confidence": 1.0
+    }
+  ]
+}

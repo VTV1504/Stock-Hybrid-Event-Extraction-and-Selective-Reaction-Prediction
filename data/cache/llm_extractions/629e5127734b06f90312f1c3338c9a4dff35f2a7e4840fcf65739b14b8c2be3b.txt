@@ -1,0 +1,36 @@
+{
+  "events": [
+    {
+      "ticker": "VIB",
+      "exchange": "HOSE",
+      "company_name": "Ngân hàng TMCP Quốc tế Việt Nam",
+      "event_type": "cash_dividend",
+      "event_description": "Chia trả cổ tức tiền mặt năm 2025",
+      "announcement_date": "2024-04-29",
+      "record_date": "2024-04-29",
+      "payment_date": "2024-06-03",
+      "cash_dividend_rate": 0.09,
+      "cash_dividend_per_share": 9000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "TJC",
+      "exchange": null,
+      "company_name": "CTCP Dịch vụ Vận tải và Thương mại",
+      "event_type": "cash_dividend",
+      "event_description": "Chi trả cổ tức tiền mặt năm 2025",
+      "announcement_date": "2024-05-04",
+      "record_date": null,
+      "payment_date": "2024-05-19",
+      "cash_dividend_rate": 0.90,
+      "cash_dividend_per_share": 9000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

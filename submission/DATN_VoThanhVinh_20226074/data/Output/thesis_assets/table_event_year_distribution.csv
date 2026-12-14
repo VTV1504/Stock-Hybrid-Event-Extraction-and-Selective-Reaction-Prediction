@@ -1,0 +1,8 @@
+year,count,source_report,dataset_version,generated_from
+2020,4,data/processed/ml_dataset_abnormal_full.csv,final_real_price_abnormal_label_dataset,scripts/build_thesis_assets.py
+2021,691,data/processed/ml_dataset_abnormal_full.csv,final_real_price_abnormal_label_dataset,scripts/build_thesis_assets.py
+2022,333,data/processed/ml_dataset_abnormal_full.csv,final_real_price_abnormal_label_dataset,scripts/build_thesis_assets.py
+2023,143,data/processed/ml_dataset_abnormal_full.csv,final_real_price_abnormal_label_dataset,scripts/build_thesis_assets.py
+2024,167,data/processed/ml_dataset_abnormal_full.csv,final_real_price_abnormal_label_dataset,scripts/build_thesis_assets.py
+2025,313,data/processed/ml_dataset_abnormal_full.csv,final_real_price_abnormal_label_dataset,scripts/build_thesis_assets.py
+2026,819,data/processed/ml_dataset_abnormal_full.csv,final_real_price_abnormal_label_dataset,scripts/build_thesis_assets.py

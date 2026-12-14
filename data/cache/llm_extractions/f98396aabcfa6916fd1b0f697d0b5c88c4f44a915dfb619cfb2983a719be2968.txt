@@ -1,0 +1,72 @@
+{
+  "events": [
+    {
+      "ticker": "KSV",
+      "exchange": "HNX",
+      "company_name": "Tổng Công ty Khoáng sản TKV - CTCP (Vimico)",
+      "event_type": "stock_dividend",
+      "event_description": "Phương án chi trả cổ tức năm 2025 với tỷ lệ 119%",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": 11900,
+      "stock_dividend_rate": 1.19,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.9
+    },
+    {
+      "ticker": "HLB",
+      "exchange": "UPCoM",
+      "company_name": "CTCP Bia và Nước giải khát Hạ Long (Bia Hạ Long)",
+      "event_type": "stock_dividend",
+      "event_description": "Phương án chia cổ tức năm 2025 với tỷ lệ 125%",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": 12500,
+      "stock_dividend_rate": 1.25,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.9
+    },
+    {
+      "ticker": "VNX",
+      "exchange": "UPCoM",
+      "company_name": "CTCP Quảng cáo và Hội chợ Thương mại Vinexad",
+      "event_type": "stock_dividend",
+      "event_description": "Phương án chia cổ tức năm 2025 với tỷ lệ 130%",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": "2026-04-14",
+      "payment_date": "2025-05-04",
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": 13000,
+      "stock_dividend_rate": 1.30,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.9
+    },
+    {
+      "ticker": "HLB",
+      "exchange": "UPCoM",
+      "company_name": "CTCP Bia và Nước giải khát Hạ Long (Bia Hạ Long)",
+      "event_type": "cash_dividend",
+      "event_description": "Dự kiến chi trả cổ tức năm 2026 với tỷ lệ tối thiểu 50% vốn điều lệ",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": 0.50,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.7
+    }
+  ]
+}

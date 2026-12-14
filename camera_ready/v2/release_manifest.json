@@ -1,0 +1,372 @@
+{
+  "controlling_experiment": "revision-v1-clean-20260826-r2",
+  "canonical_pdf": "paper_ieee/event_stock_reaction_ieee.pdf",
+  "independent_new_final_test": false,
+  "files": [
+    {
+      "path": "camera_ready/paper_camera_ready_v2.pdf",
+      "bytes": 230552,
+      "sha256": "c379f844649a19a4d50cc32e7ee1ff979844cec93e7b3c395978c3a2043a453a"
+    },
+    {
+      "path": "camera_ready/paper_camera_ready_v2.tex",
+      "bytes": 27011,
+      "sha256": "1ebe90e024d3d07a96f73228831c9e7a7178f69b932fc859d69bfd4f740d7a10"
+    },
+    {
+      "path": "camera_ready/paper_camera_ready_v2.bbl",
+      "bytes": 5023,
+      "sha256": "0e5c5ee623eff1e784ba90c95ac0d5c866fe400bcc7299584f0f2066ed9c5663"
+    },
+    {
+      "path": "camera_ready/supplementary_material.pdf",
+      "bytes": 57893,
+      "sha256": "4b363dbd42f0b0e6208dc5db48a81ab81e5d2a7565d6de1d88a68f29004caa3b"
+    },
+    {
+      "path": "camera_ready/supplementary_material.tex",
+      "bytes": 11586,
+      "sha256": "4bc3024c701cdce1616cb09ed3c0e63bb5753e69e2743bdcbf456ca962357562"
+    },
+    {
+      "path": "camera_ready/references.bib",
+      "bytes": 5023,
+      "sha256": "3f1b8ca85f5bd6314a4f71db5dd546450a3b8ba8326a57d06eef6e7b6a9051c2"
+    },
+    {
+      "path": "camera_ready/ieee_camera_ready_v2_source.zip",
+      "bytes": 60972,
+      "sha256": "d5d0daf941367c09048a88b9526d4aa34f7642da0e12f7b3d59cdbf4c4171737"
+    },
+    {
+      "path": "camera_ready/publication_time_audit.md",
+      "bytes": 5133,
+      "sha256": "7dbdd42b4fc0a0803d02f6d313bdeaac2016d501b56b3fd3743802bed89e0378"
+    },
+    {
+      "path": "camera_ready/ablation_report_v2.md",
+      "bytes": 5202,
+      "sha256": "22aec522de98faeb154aef2350b80e2a02283a6a961606d99282be5945613ce4"
+    },
+    {
+      "path": "camera_ready/gold_standard_status.md",
+      "bytes": 3407,
+      "sha256": "efb07b0f1dafaca80f105ac98205b5e230cfda05ad8358ae411a2ba33b0535ae"
+    },
+    {
+      "path": "camera_ready/benchmark_sensitivity_v2.md",
+      "bytes": 4273,
+      "sha256": "bf8ed70aefebaaf2431e5b9749b56271cccce6f34afba5b0afe1f87376f371ae"
+    },
+    {
+      "path": "camera_ready/deduplication_sensitivity.md",
+      "bytes": 3487,
+      "sha256": "a57eec0d49fa0b09261865528d4ebb5fdda910e995b71973daeadb66bb136258"
+    },
+    {
+      "path": "camera_ready/reviewer_response_matrix.md",
+      "bytes": 5922,
+      "sha256": "c8d3a24cd1935927d4c73fd166bc1227e45d91172618381f807b4f635c150a69"
+    },
+    {
+      "path": "camera_ready/camera_ready_v2_changelog.md",
+      "bytes": 4910,
+      "sha256": "44910f1c01692affd8db14ada4b22e1743852849ed8ae7e8a7e189069d469de3"
+    },
+    {
+      "path": "camera_ready/final_submission_checklist_v2.md",
+      "bytes": 4488,
+      "sha256": "a41a16f8b0efb89d6959176a2cd830fe5233a3e91c99be81005087fc8dceaee8"
+    },
+    {
+      "path": "camera_ready/v2/ablation/arm_summary.csv",
+      "bytes": 433,
+      "sha256": "c3804ea801b4f129492123537209e466ca57dd0e4c28fdaaad6d22078d515376"
+    },
+    {
+      "path": "camera_ready/v2/ablation/article_ledger.csv",
+      "bytes": 6858,
+      "sha256": "f277647111a5be9945244bfcc17cdcb09f7d8655d2020fb8aa1a2dbb991e06b7"
+    },
+    {
+      "path": "camera_ready/v2/ablation/hybrid_events.csv",
+      "bytes": 37217,
+      "sha256": "6f68926b74b95f485a64c94aca8e134703932172718eff6c9ad3f9161c9d16bd"
+    },
+    {
+      "path": "camera_ready/v2/ablation/hybrid_windows.csv",
+      "bytes": 22160,
+      "sha256": "489642e5b57f4267fdc22fd2b7261659bd16cdf90d07566e4aa5d6a386c38379"
+    },
+    {
+      "path": "camera_ready/v2/ablation/llm_only_events.csv",
+      "bytes": 818,
+      "sha256": "b9672451b797d67093cb35fa970bfd64fac582d06554b2c87b81a0a485b5852f"
+    },
+    {
+      "path": "camera_ready/v2/ablation/llm_only_windows.csv",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "camera_ready/v2/ablation/rule_only_events.csv",
+      "bytes": 37482,
+      "sha256": "2ba3852be3e4ef12cbb0f32dd425f0bb08db5416431da08eb03929ac2b7c4175"
+    },
+    {
+      "path": "camera_ready/v2/ablation/rule_only_windows.csv",
+      "bytes": 22232,
+      "sha256": "c51c17159151b55eaf29ae4eb5b3d78fa285923682458683b8db017c667d91e7"
+    },
+    {
+      "path": "camera_ready/v2/ablation/runtime_metadata.json",
+      "bytes": 742,
+      "sha256": "28138e24790faef42129217053e1557a528514669e769131a87a9e2c14a53a2e"
+    },
+    {
+      "path": "camera_ready/v2/ablation/V2-ablation-000.prompt.txt",
+      "bytes": 2245,
+      "sha256": "b17eaf3df108bde5b7f1a38c280bb7e271ab8a45e52aa319c4b84b43c3f5488f"
+    },
+    {
+      "path": "camera_ready/v2/ablation/V2-ablation-000.response.json",
+      "bytes": 20200,
+      "sha256": "be6a99d14d96d1e945b895f2a41cae189976ee3cd6808f289b003f5126e5321e"
+    },
+    {
+      "path": "camera_ready/v2/ablation/V2-ablation-001.prompt.txt",
+      "bytes": 4151,
+      "sha256": "781ccca7fc3ad76087a26676ce11b807816a9525ab01880d2b96a4645923dedc"
+    },
+    {
+      "path": "camera_ready/v2/ablation/V2-ablation-002.prompt.txt",
+      "bytes": 4674,
+      "sha256": "ef2c7547d5ef9103fe20d823a05584fed552c1597c8d83c0ac35f7f85548fd55"
+    },
+    {
+      "path": "camera_ready/v2/ablation/V2-ablation-003.prompt.txt",
+      "bytes": 4084,
+      "sha256": "a61c262f7690fe518e5d96ec25469dbdf5698b2d479e0efa444a349db5618e0b"
+    },
+    {
+      "path": "camera_ready/v2/ablation/V2-ablation-004.prompt.txt",
+      "bytes": 5540,
+      "sha256": "027fc63adfe5489157c9b8da69bd96a456e859f4e0b2ff8dbfda53acca4379d2"
+    },
+    {
+      "path": "camera_ready/v2/ablation/V2-ablation-005.prompt.txt",
+      "bytes": 4511,
+      "sha256": "7edc4778db14315438ab23fc06bfbf37a72f9d9c67b582d6d01013bf3b771f05"
+    },
+    {
+      "path": "camera_ready/v2/ablation/V2-ablation-006.prompt.txt",
+      "bytes": 3686,
+      "sha256": "b2d9698f83943337dbbc225a3f7591ebc2380f8a569aa0f796c92ab632ea18f8"
+    },
+    {
+      "path": "camera_ready/v2/ablation/V2-ablation-007.prompt.txt",
+      "bytes": 5490,
+      "sha256": "0e509df9a31e92409b70c1e4fa38fc96e40437f8ee62aadbf82775996bd4d76a"
+    },
+    {
+      "path": "camera_ready/v2/ablation/V2-ablation-008.prompt.txt",
+      "bytes": 5433,
+      "sha256": "77d73160ffc66d2e887da75cdc5bbe52b39cdba0c38ebc0089b29a7349a46256"
+    },
+    {
+      "path": "camera_ready/v2/ablation/V2-ablation-009.prompt.txt",
+      "bytes": 4955,
+      "sha256": "0ee9535336c5bf54aa362fd59a8b40e064d53bb6398668a94b43a6734c8ed5f0"
+    },
+    {
+      "path": "camera_ready/v2/ablation/V2-ablation-010.prompt.txt",
+      "bytes": 5310,
+      "sha256": "b49d3457eb27e55a29c7729daf751a5ec1c30615f09000127ec3ba9f13a0f3cd"
+    },
+    {
+      "path": "camera_ready/v2/ablation/V2-ablation-011.prompt.txt",
+      "bytes": 4159,
+      "sha256": "7d2d6a439adc3358851bb2fe445fff9143aa7421b6e57567e352448474f0d808"
+    },
+    {
+      "path": "camera_ready/v2/ablation/V2-ablation-012.prompt.txt",
+      "bytes": 4934,
+      "sha256": "093514414d0084707bd95ee4a94374d5da3a0613339eeb42c43218a5a41e04c7"
+    },
+    {
+      "path": "camera_ready/v2/ablation/V2-ablation-013.prompt.txt",
+      "bytes": 4948,
+      "sha256": "9211f8c7bec577a0c701c6c1060764e1e0b87593138b7e998dbeb3c749a62572"
+    },
+    {
+      "path": "camera_ready/v2/ablation/V2-ablation-014.prompt.txt",
+      "bytes": 3854,
+      "sha256": "99cf8c8f6308c52faecf9c6b6631171cf5afb6e3fa2edbc86e96be1b7e6aea0e"
+    },
+    {
+      "path": "camera_ready/v2/ablation/V2-ablation-015.prompt.txt",
+      "bytes": 5034,
+      "sha256": "c16574a0374ba23583d2fd86ebc485eeecbbe78910a1040a973dc5596627a3ce"
+    },
+    {
+      "path": "camera_ready/v2/ablation/V2-ablation-016.prompt.txt",
+      "bytes": 5482,
+      "sha256": "a3d6bc10b570e3ac468e380648b35fc0d228fb42b595c39fdb0b3ace6847c5af"
+    },
+    {
+      "path": "camera_ready/v2/ablation/V2-ablation-017.prompt.txt",
+      "bytes": 4797,
+      "sha256": "fdb6184815f1844b1dd04effa6297608cbe1bb7ecf44ad390934bca5e03c5825"
+    },
+    {
+      "path": "camera_ready/v2/ablation/V2-ablation-018.prompt.txt",
+      "bytes": 5506,
+      "sha256": "ad4d6e75a468c052ec1f98a3e61a23f110607737f60607530e43806c9da0ea74"
+    },
+    {
+      "path": "camera_ready/v2/ablation/V2-ablation-019.prompt.txt",
+      "bytes": 5444,
+      "sha256": "15829d291f660a2ba1ef4a565c6dd076c325dc714116246b4ff053080a745a80"
+    },
+    {
+      "path": "camera_ready/v2/ablation_articles.jsonl",
+      "bytes": 73200,
+      "sha256": "8272b58bf1db5dd93f4a5a01f9fe6d0ffb1d28ca24dcbebe141998831865b454"
+    },
+    {
+      "path": "camera_ready/v2/ablation_sampling_manifest.csv",
+      "bytes": 4420,
+      "sha256": "60e44af86d69d63f3a6f08f54670740ef9608df1ce496982b44462d34d4fe026"
+    },
+    {
+      "path": "camera_ready/v2/analysis_plan.json",
+      "bytes": 1432,
+      "sha256": "93b063b63edb6c9c69e19955120edaae048dac9415da31ff3fafa347f1a634a6"
+    },
+    {
+      "path": "camera_ready/v2/annotation_template.csv",
+      "bytes": 8800,
+      "sha256": "fe9f6a6eca884b15b674d86ee076f84021c6323b9eced4a7dfc34312044f10ee"
+    },
+    {
+      "path": "camera_ready/v2/deduplication_sensitivity.csv",
+      "bytes": 8252,
+      "sha256": "0e528450def7e850486c1a7651e3b58d5ede98a1e866cb634b9d1b39364a27bd"
+    },
+    {
+      "path": "camera_ready/v2/earlier_source_candidates.csv",
+      "bytes": 49223,
+      "sha256": "8a75048f2006ccd7ff4e0378e81b7ac31a760d321bdce3c878b7ad8b2fc82313"
+    },
+    {
+      "path": "camera_ready/v2/exact_record_duplicate_members.csv",
+      "bytes": 212,
+      "sha256": "02ab7506573c8a21d0376b2aefe9459a65750b1d04ea1096cacddbfb9c940771"
+    },
+    {
+      "path": "camera_ready/v2/frozen_prediction_sensitivities.csv",
+      "bytes": 16455,
+      "sha256": "d2f06fa1dfd1f6b8426e87acf0c84e0f648c4b3425767e39ef3e9c7ed1da5735"
+    },
+    {
+      "path": "camera_ready/v2/gold_articles.jsonl",
+      "bytes": 198817,
+      "sha256": "4338e6c55cca94375a41f7459be9c6d76ddb65953a7adaa91950b54030b39bda"
+    },
+    {
+      "path": "camera_ready/v2/gold_sampling_manifest.csv",
+      "bytes": 12508,
+      "sha256": "fa7cc44cab3237218042a8afb562f5b6483b83a1cb602e416656a2fc9b7303f5"
+    },
+    {
+      "path": "camera_ready/v2/late_row_feature_records.csv",
+      "bytes": 46471,
+      "sha256": "019114ca207b44df4c5fdc0869d962aea1811b5b6d01c11c18d95fe0ecdadeae"
+    },
+    {
+      "path": "camera_ready/v2/publication_all_rows.csv",
+      "bytes": 3768304,
+      "sha256": "f5ac5e800569d086a2549a41f9211d0e64f8b5e5c71fb22ba63dc2ee4d78d9c0"
+    },
+    {
+      "path": "camera_ready/v2/publication_late_rows.csv",
+      "bytes": 113855,
+      "sha256": "496a10dc8d4b83db86923cfe0de0b5687d548c8446f58c8df2b138fb2417ae34"
+    },
+    {
+      "path": "camera_ready/v2/publication_partition_counts.csv",
+      "bytes": 2877,
+      "sha256": "60511be41005ccb56808438a438e15f51745bfb43eee2a78b383295cc941c510"
+    },
+    {
+      "path": "camera_ready/v2/publication_time_sensitivity.csv",
+      "bytes": 12232,
+      "sha256": "42180fdf3c85c8752c7c58f59267492c00c626df317563f3b7896cf918528531"
+    },
+    {
+      "path": "camera_ready/v2/semantic_identity_review_template.csv",
+      "bytes": 1107447,
+      "sha256": "378408264d8a8851d57976f290cde390c440a17fc828276913e7b04c1959b11e"
+    },
+    {
+      "path": "camera_ready/v2/sensitivity_summary.json",
+      "bytes": 405,
+      "sha256": "afe058e2ed1e5620061eeb5603468afd029e9b9493a0fa11c5ef2383606e41c6"
+    },
+    {
+      "path": "camera_ready/v2/verification.json",
+      "bytes": 985,
+      "sha256": "81dc24877cb84be3a6f9f11b89590d2809857117bb7435d09f3c5ce7d4c3867c"
+    },
+    {
+      "path": "camera_ready/scripts/audit_camera_ready.py",
+      "bytes": 22593,
+      "sha256": "35b0ab32001a7c7978f6d25de2b69d844f39f064361f81f0be422a0de9e3a749"
+    },
+    {
+      "path": "camera_ready/scripts/audit_sensitivities_v2.py",
+      "bytes": 13969,
+      "sha256": "bdc1940ea3a40a37e7a271681587475ea3901046a934585905beaa2a09d1497f"
+    },
+    {
+      "path": "camera_ready/scripts/build_camera_ready.py",
+      "bytes": 4503,
+      "sha256": "13c74b373a4ceff101ba6ef96d357b3b79e650f55056bf5a361ca3216f0452e8"
+    },
+    {
+      "path": "camera_ready/scripts/finalize_round2.py",
+      "bytes": 7753,
+      "sha256": "ebae39aa7ae08b961af06011350a197fbb13e10173ed1e61b8bf17de47c15bc2"
+    },
+    {
+      "path": "camera_ready/scripts/inspect_llm_runtime.py",
+      "bytes": 1795,
+      "sha256": "414e606124b6d0f82ebfbc9b8994696019fb698766d0b575e91356494d040957"
+    },
+    {
+      "path": "camera_ready/scripts/prepare_round2.py",
+      "bytes": 5803,
+      "sha256": "8cbbe72623b1397d2cf9acc7c524b13bba9075215063e5b39b7b02815119f051"
+    },
+    {
+      "path": "camera_ready/scripts/replay_rule_only.py",
+      "bytes": 4089,
+      "sha256": "0f817925183df97839497f937bce25ce40963cde1b9b404d7353a75a8bbc92ca"
+    },
+    {
+      "path": "camera_ready/scripts/run_extraction_ablation_v2.py",
+      "bytes": 8570,
+      "sha256": "2edb4b947bd3ee99c0fc55ed598ede2bf1c6079316f07e22255690cd29fac80f"
+    },
+    {
+      "path": "camera_ready/scripts/sync_paper_ieee.py",
+      "bytes": 3124,
+      "sha256": "7b2be89a4de74d607f1358ad17d2b75df991b01ff55d0910f5f2d044a27daf2e"
+    },
+    {
+      "path": "camera_ready/scripts/verify_printed_results.py",
+      "bytes": 6788,
+      "sha256": "2298f355ab537cab9b45a8a16c8091ff52852bac6ab3ba9af79c38b792546c0d"
+    }
+  ]
+}

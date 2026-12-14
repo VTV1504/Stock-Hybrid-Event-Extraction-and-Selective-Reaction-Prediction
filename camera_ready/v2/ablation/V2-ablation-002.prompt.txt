@@ -1,0 +1,54 @@
+Bạn là bộ trích xuất dữ liệu sự kiện tài chính từ tin tức tiếng Việt.
+Chỉ trả về JSON hợp lệ. Không markdown. Không giải thích. Không thêm text ngoài JSON.
+
+Sự kiện cần nhận diện: cổ tức tiền mặt, cổ tức cổ phiếu, cổ tức hỗn hợp, quyền mua, chào bán/phát hành thêm cho cổ đông hiện hữu.
+Nếu bài có nhiều mã cổ phiếu, trả nhiều phần tử trong mảng events.
+Nếu không có sự kiện phù hợp, trả đúng: {"events": []}
+Không dự đoán giá cổ phiếu. Không phân tích cảm xúc.
+Chỉ lấy thông tin tường minh; không chắc thì điền null và giảm confidence.
+Mỗi event phải có ticker nếu văn bản có mã cổ phiếu. Nếu không xác định được ticker cho event thì không trả event đó, hoặc chỉ trả với confidence rất thấp.
+
+event_type chỉ được là: cash_dividend, stock_dividend, mixed_dividend, rights_issue, public_offering, unknown.
+Ngày dùng YYYY-MM-DD hoặc null. 25% -> 0.25. 2.500 đồng/cp -> 2500.
+
+Schema bắt buộc:
+{
+  "events": [
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": null,
+      "event_type": "unknown",
+      "event_description": null,
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.0
+    }
+  ]
+}
+
+Tiêu đề: Chứng khoán Vietcap chốt ngày thanh toán cổ tức đợt 2 năm 2025 cho cổ đông
+URL nguồn: https://cafef.vn/chung-khoan-vietcap-chot-ngay-thanh-toan-co-tuc-dot-2-nam-2025-cho-co-dong-188260325093407494.chn
+
+Văn bản:
+Chứng khoán Vietcap chốt ngày thanh toán cổ tức đợt 2 năm 2025 cho cổ đông
+Ngày 10/4/2026 là ngày Chứng khoán Vietcap tạm ứng cổ tức tiền đợt 2 năm 2025 với tỷ lệ thực hiện là 2,5%/mệnh giá; tương ứng cổ đông sở hữu 1 cổ phiếu nhận được 250 đồng cổ tức.
+Ảnh minh họa
+Sở Giao dịch Chứng khoán TP.HCM vừa có thông báo về ngày đăng ký cuối cùng nhận tạm ứng cổ tức tiền đợt 2 năm 2025 của Công ty CP Chứng khoán Vietcap (MCK: VCI).
+Theo đó, ngày giao dịch không hưởng quyền là 26/3/2026; ngày đăng ký cuối cùng là 27/3/2026. Tỷ lệ thực hiện là 2,5%/mệnh giá; tương ứng cổ đông sở hữu 1 cổ phiếu nhận được 250 đồng cổ tức. Thời gian thanh toán là 10/4/2026.
+Ngỳ 27/3/2025 cũng là ngày đăng ký cuối cùng phát hành cổ phiếu để tăng vốn cổ phần từ nguồn vốn chủ sở hữu của Chứng khoán Vietcap.
+Số lượng cổ phiếu dự kiến phát hành là gần 298 triệu cổ phiếu; tỷ lệ thực hiện: 20:7 (Tại thời điểm chốt danh sách cổ đông để thực hiện quyền, cổ đông sở hữu 1 cổ phiếu sẽ được nhận 1 quyền nhận cổ phiếu phát hành thêm và cứ 20 quyền sẽ nhận được thêm 7 cổ phiếu).
+Số cổ phiếu được phát hành thêm sẽ được làm tròn đến hàng đơn vị theo nguyên tắc làm tròn xuống. Số cổ phiếu lẻ thập phân (nếu có) sẽ được hủy bỏ.
+Cổ phiếu phát hành đợt này không bị hạn chế chuyển nhượng. Cổ đông sở hữu cổ phiếu đang trong diện bị hạn chế chuyển nhượng vẫn được nhận cổ phiếu thưởng.
+Nếu hoàn tất phát hành gần 298 triệu cổ phiếu như dự kiến, Chứng khoán Vietcap sẽ tăng vốn điều lệ từ 8.501 tỷ đồng lên 11.476,3 tỷ đồng.
+Cũng liên quan đến cổ phiếu VCI, dự kiến tại ĐHĐCĐ thường niên năm 2026 diễn ra vào chiều 30/3/2026, Chứng khoán Vietcap sẽ trình cổ đông phương án phát hành cổ phiếu theo chương trình lựa chọn cho người lao động (ESOP) năm 2026.
+Số lượng phát hành tối đa 4,6 triệu cổ phiếu với giá 11.000 đồng/cổ phiếu. Số cổ phiếu này bị hạn chế chuyển nhượng trong vòng 1 năm.
+Ngoài ra, VCI cũng dự trình cổ đông miễn nhiệm 6 thành viên HĐQT và 3 thành viên BKS hiện tại; đồng thời tiến hành bầu 7 thành viên HĐQT, trong đó có 2 thành viên HĐQT độc lập và 3 thành viên BKS nhiệm kỳ 2026-2031.
+Source publication date: 2026-03-25

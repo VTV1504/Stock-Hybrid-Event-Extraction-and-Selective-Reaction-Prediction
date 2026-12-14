@@ -1,0 +1,53 @@
+Bạn là bộ trích xuất dữ liệu sự kiện tài chính từ tin tức tiếng Việt.
+Chỉ trả về JSON hợp lệ. Không markdown. Không giải thích. Không thêm text ngoài JSON.
+
+Sự kiện cần nhận diện: cổ tức tiền mặt, cổ tức cổ phiếu, cổ tức hỗn hợp, quyền mua, chào bán/phát hành thêm cho cổ đông hiện hữu.
+Nếu bài có nhiều mã cổ phiếu, trả nhiều phần tử trong mảng events.
+Nếu không có sự kiện phù hợp, trả đúng: {"events": []}
+Không dự đoán giá cổ phiếu. Không phân tích cảm xúc.
+Chỉ lấy thông tin tường minh; không chắc thì điền null và giảm confidence.
+Mỗi event phải có ticker nếu văn bản có mã cổ phiếu. Nếu không xác định được ticker cho event thì không trả event đó, hoặc chỉ trả với confidence rất thấp.
+
+event_type chỉ được là: cash_dividend, stock_dividend, mixed_dividend, rights_issue, public_offering, unknown.
+Ngày dùng YYYY-MM-DD hoặc null. 25% -> 0.25. 2.500 đồng/cp -> 2500.
+
+Schema bắt buộc:
+{
+  "events": [
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": null,
+      "event_type": "unknown",
+      "event_description": null,
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.0
+    }
+  ]
+}
+
+Tiêu đề: Nhiều công ty bảo hiểm sắp chi hàng trăm tỷ trả cổ tức tiền mặt
+URL nguồn: https://cafef.vn/nhieu-cong-ty-bao-hiem-sap-chi-hang-tram-ty-tra-co-tuc-tien-mat-188240708183709541.chn
+
+Văn bản:
+Nhiều công ty bảo hiểm sắp chi hàng trăm tỷ trả cổ tức tiền mặt
+Nhiều công ty bảo hiểm trên sàn chứng khoán sẽ chi số tiền lớn từ lợi nhuận năm 2023 để trả cổ tức tiền mặt cho cổ đông trong năm 2024.
+CTCP Bảo hiểm Ngân hàng Đầu tư và Phát triển Việt Nam (BIC) vừa thông báo 16/9 là ngày đăng ký cuối cùng để nhận cổ tức tiền mặt năm 2023. Thời gian thanh toán là 4/10.
+Với tỷ lệ chi trả là 15%/cổ phiếu, tương ứng mỗi cổ phiếu sẽ nhận được 1.500 đồng, dự kiến số tiền BIC sẽ chi ra để trả cổ tức tiền mặt cho cổ đông là gần 176 tỷ đồng. Sau khi trả cổ tức, số lợi nhuận còn lại chưa phân phối đạt gần 69 tỷ đồng.
+BIC là công ty con của Ngân hàng TMCP Đầu tư và Phát triển Việt Nam (BIDV) với tỷ lệ sở hữu là 51%. Dự kiến, ngân hàng BIDV sẽ thu về gần 90 tỷ đồng từ đợt chi trả cổ tức lần này.
+Cùng với BIC, Tổng CTCP Tái bảo hiểm Hà Nội (Hanoi Re - Mã: PRE) cũng sắp chi trả cổ tức tiền mặt còn lại của năm 2023. Cụ thể, ngày đăng ký cuối cùng để nhận cổ tức tỷ lệ 4,5% (1 cổ phiếu được nhận 450 đồng) là 1/8. Cổ đông sẽ được thanh toán vào ngày 26/8. Dự kiến số tiền bỏ ra để chia cổ tức là gần 47 tỷ đồng.
+Bốn doanh nghiệp bảo hiểm khác là Tập đoàn Bảo Việt (Bảo Việt) và CTCP Bảo hiểm Ngân hàng Nông nghiệp (ABIC), Bảo hiểm Quân đội (MIC) và Công ty Cổ phần PVI (PVI) cũng đã thông qua kế hoạch chi trả cổ tức.
+Trong đó, Bảo Việt dự chi 745 tỷ đồng để chia cổ tức năm 2023, tương ứng với tỷ lệ 10,04%.
+Mới đây, ĐHĐCĐ thường niên 2024 của ABIC đã thông qua kế hoạch chia cổ tức bằng tiền mặt với tỷ lệ 10% (1 cổ phiếu nhận được 1.000 đồng), tổng số tiền dự kiến dành để chia cổ tức là 71 tỷ đồng.
+Bảo hiểm Quân đội (MIC) cũng đã thông qua phương án chia cổ tức 10% bằng tiền từ nguồn lợi nhuận giữ lại của năm 2023. Theo đó, MIC dự kiến chi khoảng hơn 172 tỷ đồng để chia cổ tức cho cổ đông.
+Tại Đại hội đồng cổ đông thường niên 2024 vừa qua, Bảo hiểm PVI (PVI) đã thông qua kế hoạch chi gần 750 tỷ đồng để trả cổ tức tiền mặt cho cổ đông, tương ứng với tỷ lệ 32%. Tỷ lệ trả cổ tức này cao hơn so với mức dự kiến 28,5% từng được thông qua vào năm ngoái.
+Đây là năm thứ 9 liên tiếp PVI trả cổ tức bằng tiền ở mức 20% trở lên và là mức chi trả cổ tức cao thứ hai trong lịch sử của công ty kể từ khi thành lập. Năm 2021, PVI từng trả cổ tức với tỷ lệ 33%.
+Source publication date: 2024-07-08

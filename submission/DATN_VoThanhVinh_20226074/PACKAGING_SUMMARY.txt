@@ -1,0 +1,60 @@
+DATN_VoThanhVinh_20226074/
+|-- LinkOnline.txt
+|-- README_SUBMISSION.md
+|-- MISSING_FILES_AND_TODO.txt
+|-- PACKAGING_SUMMARY.txt
+|-- report/
+|   |-- main.pdf
+|   |-- main.tex
+|   |-- references.bib
+|   |-- chapters/
+|   |-- appendices/
+|   |-- figures/
+|   |-- Overleaf_Link.txt
+|-- ppt/
+|   |-- DATN_VoThanhVinh_20226074_presentation.tex
+|   |-- DATN_VoThanhVinh_20226074_presentation.pdf
+|   |-- beamerthemehust.sty
+|   |-- beamercolorthemehust.sty
+|   |-- beamerfontthemehust.sty
+|   |-- beamerinnerthemehust.sty
+|   |-- beamerouterthemehust.sty
+|   |-- res/
+|   |-- logo-soict-hust-1.png
+|   |-- PPT_NOTE.txt
+|-- source code/
+|   |-- src/
+|   |-- scripts/
+|   |-- configs/
+|   |-- run_pipeline.py
+|   |-- requirements.txt
+|   |-- README.md
+|   |-- Note.txt
+|-- lib/
+|   |-- requirements.txt
+|   |-- LIB_NOTE.txt
+|-- data/
+|   |-- Input/
+|   |-- Output/
+|   |   |-- models/
+|   |   |   |-- baseline/
+|   |-- Experiment/
+|-- platform/
+|   |-- PLATFORM_NOTE.txt
+|-- video/
+|   |-- VIDEO_NOTE.txt
+
+Total files copied/generated: 558
+Total folder size: 130.70 MB
+
+Missing items:
+- data\processed\ml_feature_metadata.json
+- environment.yml
+- reports\research_signal_analysis.md
+
+TODO:
+- Paste cloud link into LinkOnline.txt.
+- Presentation slides have been generated in ppt/; convert to .pptx only if the department requires PowerPoint format.
+- Add demo video to video/ if available.
+- Add official assignment sheet to report/ if available.
+- Add Overleaf link if available.

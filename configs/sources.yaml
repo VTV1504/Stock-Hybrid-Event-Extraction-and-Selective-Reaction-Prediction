@@ -1,0 +1,6 @@
+# Initial sources for event-news ingestion
+cafef:
+  article_urls:
+    - "https://cafef.vn/lich-chot-quyen-co-tuc-9-3-13-3-mot-cong-ty-chung-khoan-lan-chot-co-tuc-tien-mat-cao-nhat-25-188260307225725314.chn"
+  category_urls:
+    - "https://cafef.vn/co-tuc.html"

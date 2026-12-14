@@ -1,0 +1,37 @@
+{
+  "events": [
+    {
+      "ticker": "VNX",
+      "exchange": "UPCoM",
+      "company_name": "CTCP Quảng cáo và Hội chợ Thương mại Vinexad",
+      "event_type": "cash_dividend",
+      "event_description": "Chốt danh sách cổ đông để chi trả cổ tức năm 2025 bằng tiền mặt với tỷ lệ 130%",
+      "announcement_date": "2024-04-14",
+      "payment_date": "2026-04-28",
+      "cash_dividend_per_share": 13000,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "QNS",
+      "exchange": "UPCoM",
+      "company_name": "CTCP Đường Quảng Ngãi",
+      "event_type": "cash_dividend",
+      "event_description": "Đăng ký cuối cùng để thực hiện quyền nhận cổ tức còn lại của năm 2025 với tỷ lệ 20%",
+      "announcement_date": "2024-04-17",
+      "payment_date": "2026-04-28",
+      "cash_dividend_per_share": 2000,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "TDM",
+      "exchange": null,
+      "company_name": "CTCP Nước Thủ Dầu Một",
+      "event_type": "cash_dividend",
+      "event_description": "Chốt danh sách cổ đông để trả cổ tức năm 2025 bằng tiền mặt với tỷ lệ 13%",
+      "announcement_date": "2024-04-15",
+      "payment_date": "2026-05-29",
+      "cash_dividend_per_share": 1300,
+      "confidence": 1.0
+    }
+  ]
+}

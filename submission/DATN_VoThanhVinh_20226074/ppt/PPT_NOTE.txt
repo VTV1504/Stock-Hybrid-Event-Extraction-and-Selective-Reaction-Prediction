@@ -1,0 +1,19 @@
+This folder contains the Beamer LaTeX presentation source:
+
+- DATN_VoThanhVinh_20226074_presentation.tex
+- DATN_VoThanhVinh_20226074_presentation.pdf
+- beamerthemehust.sty
+- beamercolorthemehust.sty
+- beamerfontthemehust.sty
+- beamerinnerthemehust.sty
+- beamerouterthemehust.sty
+- res/
+- logo-soict-hust-1.png
+
+Compile from this folder with:
+
+pdflatex DATN_VoThanhVinh_20226074_presentation.tex
+
+The generated PDF contains 30 slides and uses the local HUST Beamer style files included in this folder.
+
+If the department requires PowerPoint format, export the generated PDF or manually convert it to .pptx.

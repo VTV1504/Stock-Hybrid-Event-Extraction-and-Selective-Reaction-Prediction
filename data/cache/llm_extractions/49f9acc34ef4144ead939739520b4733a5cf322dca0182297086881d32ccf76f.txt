@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "NHT",
+      "exchange": "HOSE",
+      "company_name": "CTCP Sản xuất và Thương mại Nam Hoa",
+      "event_type": "cash_dividend",
+      "event_description": "Công bố chia cổ tức năm 2025 bằng tiền mặt",
+      "announcement_date": null,
+      "ex_right_date": "2026-05-22",
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": 0.30,
+      "cash_dividend_per_share": 3000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

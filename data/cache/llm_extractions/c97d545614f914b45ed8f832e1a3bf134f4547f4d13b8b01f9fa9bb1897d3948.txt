@@ -1,0 +1,69 @@
+{
+  "events": [
+    {
+      "ticker": "PMS",
+      "exchange": null,
+      "company_name": "CTCP Cơ khí Xăng dầu",
+      "event_type": "cash_dividend",
+      "event_description": "Thông báo chốt danh sách cổ đông nhận cổ tức tiền mặt năm 2025",
+      "announcement_date": "2025-04-24",
+      "record_date": "2025-04-23",
+      "payment_date": "2025-05-15",
+      "cash_dividend_rate": "39%",
+      "cash_dividend_per_share": 3900,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "SAF",
+      "exchange": "HNX",
+      "company_name": "CTCP Lương thực Thực phẩm Safoco",
+      "event_type": "cash_dividend",
+      "event_description": "Thông báo chốt danh sách cổ đông nhận cổ tức tiền mặt năm 2025",
+      "announcement_date": "2025-04-24",
+      "record_date": "2025-04-23",
+      "payment_date": "2025-05-08",
+      "cash_dividend_rate": "30%",
+      "cash_dividend_per_share": 3000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "WSB",
+      "exchange": null,
+      "company_name": "CTCP Bia Sài Gòn miền Tây",
+      "event_type": "cash_dividend",
+      "event_description": "Chốt danh sách cổ đông để chi trả cổ tức đợt cuối năm 2025 bằng tiền mặt",
+      "announcement_date": "2025-04-24",
+      "record_date": "2025-04-23",
+      "payment_date": "2026-05-22",
+      "cash_dividend_rate": "30%",
+      "cash_dividend_per_share": 3000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "PNJ",
+      "exchange": "HOSE",
+      "company_name": "CTCP Vàng bạc Đá quý Phú Nhuận",
+      "event_type": "stock_dividend",
+      "event_description": "Phát hành cổ phiếu thưởng cho cổ đông hiện hữu",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": "2:1",
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

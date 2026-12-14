@@ -1,0 +1,55 @@
+{
+  "events": [
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": null,
+      "event_type": "cash_dividend",
+      "event_description": "Công ty sẽ chi trả cổ tức năm 2025 bằng tiền với tỷ lệ 40%, tương ứng hơn 48 tỷ đồng.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": 0.40,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.7
+    },
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": null,
+      "event_type": "cash_dividend",
+      "event_description": "Tạm ứng cổ tức đợt 1 với tỷ lệ 24% vào tháng 2/2026.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": "2026-02-01",
+      "cash_dividend_rate": 0.24,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.8
+    },
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": null,
+      "event_type": "cash_dividend",
+      "event_description": "Một đợt trả cổ tức tiền mặt trong đợt tới với tỷ lệ 16%.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": 0.16,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.7
+    }
+  ]
+}

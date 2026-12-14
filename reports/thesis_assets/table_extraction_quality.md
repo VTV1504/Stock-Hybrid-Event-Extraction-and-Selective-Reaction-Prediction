@@ -1,0 +1,3 @@
+| total_extracted_events | events_with_ticker | events_with_ex_right_date | recovered_ex_right_date | valid | warning | invalid | missing_ticker_ratio | missing_date_ratio | source_report | dataset_version | generated_from |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 7035 | 7035 | 2818 | 0 | 2453 | 4560 | 22 | 0.0 | 0.5994314143567875 | data/processed/extracted_events_validated.csv | final_real_price_abnormal_label_dataset | scripts/build_thesis_assets.py |

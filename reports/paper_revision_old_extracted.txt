@@ -1,0 +1,315 @@
+ Selective Prediction of Stock Price Reactions to Corpo-
+rate Actions via Hybrid Financial Event Extraction: Evi-
+        dence from the Vietnamese Stock Market
+
+      Abstract. Corporate actions, including cash dividends, stock dividends, and
+    rights issues, constitute important information events that influence investor ex-
+    pectations and stock valuation. In the Vietnamese stock market, however, cor-
+    porate-action information is primarily disseminated through unstructured finan-
+    cial news, making large-scale event-driven analysis difficult. Existing studies
+    generally focus either on financial event extraction or on stock-price prediction,
+    while the integration of reliable event extraction, event-driven dataset construc-
+    tion, and predictive modeling into a unified framework remains largely unex-
+    plored,           particularly           for          emerging            markets.
+
+    This paper proposes a selective event-based prediction framework that inte-
+    grates hybrid financial event extraction with event-aware machine learning. Fi-
+    nancial news articles are first processed through a hybrid extraction architecture
+    combining deterministic rule-based parsing, local large language model (LLM)-
+    assisted information extraction, and rule-based validation to construct structured
+    corporate-action records. The validated events are subsequently aligned with
+    real historical OHLCV data to generate trading-day-adjusted event windows
+    centered on the ex-right date. More than forty leakage-controlled event, market,
+    technical, liquidity, and interaction features are engineered to predict abnormal
+    stock-price reactions across multiple investment horizons (T+1, T+3, T+7, and
+    T+10). Logistic Regression, Random Forest, LightGBM, and XGBoost are
+    evaluated under both chronological time-split and random-split protocols.
+
+    Experiments are conducted on 1,596 Vietnamese financial news articles, pro-
+    ducing 7,035 candidate corporate-action events, 2,453 validated events, 2,470
+    event windows, and 237,683 real price observations covering 219 listed compa-
+    nies between 2020 and 2026. Experimental results demonstrate that although
+    pooled prediction under chronological evaluation remains moderate because of
+    temporal distribution shift, substantially stronger predictive performance can be
+    achieved within specific event-type and market-regime subsets.
+
+    The principal contribution of this work is not a universal stock-price prediction
+    model, but an auditable end-to-end framework that integrates hybrid financial
+    event extraction, event-driven dataset construction, selective prediction, and fi-
+    nancial reaction analysis. The study further provides empirical evidence that se-
+    lective prediction constitutes a more practical paradigm than universal forecast-
+    ing for event-driven financial machine learning under non-stationary market
+    conditions.
+
+       Keywords: Corporate Actions; Financial Event Extraction; Large Language
+    Models; Event Study; Selective Prediction; Machine Learning; Abnormal Re-
+    turn; Vietnamese Stock Market
+2
+
+
+1      Introduction
+
+Corporate actions such as cash dividends, stock dividends, rights issues, and addition-
+al share issuances alter shareholder cash flows, ownership structure, or financing ex-
+pectations. Their market effects are theoretically observable around announcement
+and ex-right dates, yet the empirical direction and magnitude of reaction are condi-
+tional on firm characteristics, liquidity, and market regime. This heterogeneity is par-
+ticularly important in emerging markets, where information diffusion is uneven and
+event descriptions are frequently published in semi-structured local-language news
+rather than standardized machine-readable filings.
+    Vietnamese corporate-action analysis therefore combines two problems. The first
+is information extraction: tickers, dates, event types, dividend amounts, rights ratios,
+and issue prices must be recovered reliably from Vietnamese text. The second is pre-
+diction under non-stationarity: even correctly extracted events may have different
+price implications across bullish, bearish, and transitional market periods. A universal
+model that pools incompatible event mechanisms can average away useful signal.
+    This study asks whether structured event representations can support abnormal-
+return prediction and, more importantly, where that prediction is reliable. We formu-
+late the problem as selective classification: the framework may return a direction and
+probability for validated high-signal regimes, but it abstains when evidence is weak.
+Chronological time splits provide the primary assessment of future-period generaliza-
+tion; mixed-year random splits are used only to diagnose feature-space separability.
+
+
+2      Related Work
+
+Event-study methodology measures whether realized security returns differ from ex-
+pected market-adjusted returns around information events [2, 3]. Under the semi-
+strong efficient-market hypothesis [4], public information should be incorporated
+rapidly, but ex-dividend and corporate-action studies document deviations caused by
+signaling, taxes, liquidity, and market microstructure. Vietnamese evidence likewise
+suggests that realized ex-date adjustment need not equal the mechanical theoretical
+adjustment [5].
+   Financial information extraction traditionally relies on regular expressions or su-
+pervised sequence labeling. Rules are transparent but brittle, while supervised models
+require costly domain annotations. Transformer-based LLMs support schema-guided
+extraction with little task-specific training [1, 10], but their output must be validated
+before entering quantitative models. For prediction, Logistic Regression, Random
+Forest [6], LightGBM [7], and XGBoost [8] represent complementary tabular base-
+lines. Selective classification [11, 12] is appropriate when subpopulations have une-
+qual signal quality and abstention is preferable to unreliable financial decisions.
+                                                                                         3
+
+
+3      Methodology
+
+Figure 1 summarizes the three-phase framework. Phase I converts news and prices
+into validated event artifacts. Phase II aligns events to ticker-specific trading sessions,
+creates features and abnormal-return labels, and trains four classifiers. Phase III eval-
+uates temporal generalization, applies abstention, and generates reaction profiles.
+Every module stores intermediate outputs, allowing extraction and modeling errors to
+be traced to their source.
+
+
+
+
+              Fig. 1. Auditable three-phase event-based prediction framework.
+
+
+3.1    Event Extraction and Data Construction
+
+CafeF articles from 01/01/2020 to 20/05/2026 are processed with a rule-first, LLM-
+fallback policy. The rule parser operates on article blocks so ticker context can propa-
+gate through table-like schedules. When required fields remain incomplete, a local
+Gemma model receives a compact event-relevant snippet and returns a fixed JSON
+schema. Deterministic checks then validate ticker membership, event taxonomy, date
+ordering, numerical plausibility, and duplication. The LLM is never used to forecast
+prices.
+   Real OHLCV data are collected primarily through vnstock, with CafeF used only
+as a fallback. Events are anchored at the validated ex-right date and aligned to each
+ticker's trading calendar. Window offsets are trading sessions, not calendar days. This
+prevents weekend and holiday mismatches and ensures that T+3 denotes the third
+available session after the effective event anchor.
+
+                              Table 1. Final data composition.
+
+                          Component                                      Value
+4
+
+
+                             Component                                      Value
+      Study period                                                     01/2020–05/2026
+      CafeF articles                                                         1,596
+      Candidate / validated events                                       7,035 / 2,453
+      Usable event windows                                                   2,470
+      Real price rows / tickers                                          237,683 / 219
+      T+1 / T+3 samples                                                  1,079 / 1,682
+      T+7 / T+10 samples                                                 2,015 / 2,107
+
+
+3.2    Financial Labeling and Feature Design
+The event-study design is shown in Fig. 2. For horizon h, stock return is computed
+from the adjusted ex-right close to the close at T+h. The corresponding market return
+is subtracted to obtain abnormal return. A ±1% neutral zone removes small move-
+ments likely dominated by ordinary market drift or microstructure noise. Neutral ob-
+servations remain available for descriptive reaction analysis but are excluded from
+horizon-specific binary training.
+
+
+
+
+         Fig. 2. Financial-event timing, abnormal-return construction, and label rule.
+
+    More than forty features are grouped into event content, market context, stock dy-
+namics, liquidity, and interactions. Event variables include event type, dividend yield,
+rights ratio, issue discount, and dilution proxies. Context variables include pre-event
+returns, market momentum, volatility, beta, bullish or bearish pretrend, and volume
+anomalies. Interaction terms connect event economics with market regime, while
+historical priors use only earlier events. Future closes, post-event returns, abnormal
+returns, and labels are excluded from the input matrix. Imputation and encoding are
+fitted on training data only.
+                                                                                                    5
+
+
+4       Models and Evaluation
+
+Four models are trained on the same leakage-filtered feature matrix. Logistic Regres-
+sion is the linear reference, Random Forest is a bagged nonlinear ensemble,
+LightGBM is a histogram-based boosting comparator, and XGBoost is the central
+selective model because it combines regularized boosting, row and feature subsam-
+pling, nonlinear interaction learning, and auditable feature-importance diagnostics.
+
+                                   Table 2. Experimental design.
+
+              Dimension                                           Configuration
+    Horizons                                                  T+1, T+3, T+7, T+10
+    Event groups                             All; cash dividend; rights issue; mixed+bearish; bearish
+                                                Logistic Regression; Random Forest; LightGBM;
+    Models
+                                                                   XGBoost
+    Primary split                                          Train 2020–2024; test 2025+
+    Diagnostic split                                         Stratified random 80/20
+    Completed runs                                                      160
+
+
+5       Results
+
+The all-event chronological benchmark is intentionally conservative because it pools
+economically different events and regimes. LightGBM reaches 64.1% accuracy at
+T+1, Random Forest reaches 62.7% at T+3, and pooled medium-term accuracy falls
+to 47.7% and 52.1% at T+7 and T+10. The T+10 XGBoost ROC-AUC of 60.8% indi-
+cates some ranking information even when thresholded accuracy is weak.
+
+                             Table 3. Best pooled chronological results.
+
+      Hori-                                                 Accura-                        ROC-
+                         Best model           Test n                          F1
+     zon                                                     cy                           AUC
+     T+1                  LightGBM             421           64.1%          64.3%          66.9%
+     T+3                Random Forest          713           62.7%          64.2%          67.0%
+     T+7                  LightGBM             886           47.7%          48.2%          58.2%
+                       LightGBM / XGB
+     T+10                                      917           52.1%          51.4%          60.8%
+                           AUC
+6
+
+
+                            Table 4. Representative selective results.
+
+                                                   Tes        Accu-
+             Setup                 Model                                   F1     AUC
+                                                  tn         racy
+              T+1                  Logistic                               73.3    77.4
+                                                    36        77.8%
+        mixed+bearish              Reg.                                   %       %
+                                                                          60.0    71.0
+           T+1 bearish            XGBoost           49        75.5%
+                                                                          %       %
+                                                                          71.4    68.3
+         T+7 rights issue         XGBoost           97        75.3%
+                                                                          %       %
+                                                                          69.0    64.5
+        T+10 rights issue         XGBoost           95        72.6%
+                                                                          %       %
+
+
+6      Discussion
+
+Three findings follow. First, event heterogeneity matters: cash distributions, dilution-
+related rights issues, and compound events should not be assumed to follow one re-
+sponse mechanism. Second, market regime is not merely a control variable; bearish
+pretrend repeatedly isolates stronger signal, plausibly because negative momentum
+increases behavioral homogeneity and sensitivity to firm-level news. This is an inter-
+pretation, not a causal claim. Third, no model dominates all cells. Linear models can
+generalize well in some time-split settings, LightGBM is highly effective at within-
+sample separation, and XGBoost is strongest in several selected nonlinear regimes.
+   Selective prediction operationalizes this uncertainty. As Fig. 3 shows, a validated
+event receives a directional output only when it belongs to a regime with adequate
+samples and stable evidence; otherwise, the system abstains. The output is therefore a
+decision-support signal with explicit coverage, not a universal market forecast.
+
+
+
+
+                 Fig. 3. Event-level selective prediction and abstention logic.
+
+   The framework has not yet been validated as a trading strategy. Chronological
+evaluation is an out-of-sample predictive test, but a portfolio backtest would addition-
+ally require executable entry and exit prices, position sizing, overlapping-event rules,
+transaction costs, taxes, slippage, liquidity constraints, and risk metrics such as Sharpe
+ratio and maximum drawdown. Consequently, accuracy is not interpreted as profita-
+bility.
+                                                                                             7
+
+
+7      Conclusion
+
+This paper proposed an LLM-assisted framework for event-driven stock price
+prediction based on hybrid financial event extraction and rigorous chronological
+evaluation. The framework converts unstructured corporate-action announcements
+into validated structured events, combines them with market data to construct
+economically interpretable features, and evaluates multiple machine-learning models
+under realistic out-of-time conditions.
+   The empirical findings demonstrate that predictive performance varies
+substantially across corporate-action types and market regimes. Rather than
+supporting a universal forecasting model, the results indicate that predictive signals
+are concentrated in specific event subsets and remain temporally unstable. This
+observation motivates selective prediction, in which reliable forecasts are produced
+only when sufficient evidence is available, while uncertain cases are explicitly
+deferred.
+   These findings contribute to the development of practical AI-assisted financial
+decision-support systems by emphasizing the importance of chronological evaluation
+and event-aware modeling. Future work will extend the framework with richer
+financial information sources, regime-adaptive learning, portfolio-level backtesting,
+and business-oriented deployment for investment decision support.
+
+
+8      AI Declaration
+
+During the preparation of this manuscript, the authors used OpenAI ChatGPT to assist
+with language refinement, manuscript editing, and some programming support. The
+AI tool was not used to generate the research problem, methodology, experimental
+design, data collection, data analysis, result interpretation, or scientific conclusions.
+All scientific content, experimental results, and conclusions were independently de-
+veloped, verified, and approved by the authors, who assume full responsibility for the
+accuracy, originality, and integrity of this work.
+
+
+9      References
+ 1. Brown, T.B., Mann, B., Ryder, N., et al.: Language models are few-shot learners. Advanc-
+    es in Neural Information Processing Systems 33, 1877–1901 (2020).
+ 2. Brown, S.J., Warner, J.B.: Using daily stock returns: The case of event studies. Journal of
+    Financial Economics 14(1), 3–31 (1985).
+ 3. MacKinlay, A.C.: Event studies in economics and finance. Journal of Economic Literature
+    35(1), 13–39 (1997).
+ 4. Fama, E.F.: Efficient capital markets: A review of theory and empirical work. Journal of
+    Finance 25(2), 383–417 (1970).
+ 5. Dao, B.L., Truong, C.: Dividend capture on the ex-dividend day: Evidence from the Viet-
+    namese stock market. Asian Academy of Management Journal of Accounting and Finance
+    13(2), 69–94 (2017).
+ 6. Breiman, L.: Random forests. Machine Learning 45(1), 5–32 (2001).
+8
+
+
+ 7. Ke, G., Meng, Q., Finley, T., et al.: LightGBM: A highly efficient gradient boosting deci-
+    sion tree. Advances in Neural Information Processing Systems 30 (2017).
+ 8. Chen, T., Guestrin, C.: XGBoost: A scalable tree boosting system. In: Proceedings of
+    KDD, pp. 785–794. ACM (2016).
+ 9. Lopez de Prado, M.: Advances in Financial Machine Learning. Wiley, New York (2018).
+10. Vaswani, A., Shazeer, N., Parmar, N., et al.: Attention is all you need. Advances in Neural
+    Information Processing Systems 30 (2017).
+11. El-Yaniv, R., Wiener, Y.: On the foundations of noise-free selective classification. Journal
+    of Machine Learning Research 11, 1605–1641 (2010).
+12. Geifman, Y., El-Yaniv, R.: Selective classification for deep neural networks. Advances in
+    Neural Information Processing Systems 30, 4878–4887 (2017).
+

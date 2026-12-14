@@ -1,0 +1,90 @@
+{
+  "authorization": "User follow-up: all final edits must be in paper_ieee/event_stock_reaction_ieee",
+  "originals_preserved": 43,
+  "files": [
+    {
+      "source": "camera_ready/paper_camera_ready.tex",
+      "destination": "paper_ieee/event_stock_reaction_ieee.tex",
+      "previous_sha256": "4110f19d6bd4f3a9773ad8b412206a56374c4d1128d38c6573c65f6bff559c73",
+      "final_sha256": "1ebe90e024d3d07a96f73228831c9e7a7178f69b932fc859d69bfd4f740d7a10"
+    },
+    {
+      "source": "camera_ready/paper_camera_ready.pdf",
+      "destination": "paper_ieee/event_stock_reaction_ieee.pdf",
+      "previous_sha256": "be4912f1e0152b9f6adb86c529c95d57cc0cadeede568e46ed64832804a4c8da",
+      "final_sha256": "c379f844649a19a4d50cc32e7ee1ff979844cec93e7b3c395978c3a2043a453a"
+    },
+    {
+      "source": "camera_ready/references.bib",
+      "destination": "paper_ieee/references.bib",
+      "previous_sha256": "3f1b8ca85f5bd6314a4f71db5dd546450a3b8ba8326a57d06eef6e7b6a9051c2",
+      "final_sha256": "3f1b8ca85f5bd6314a4f71db5dd546450a3b8ba8326a57d06eef6e7b6a9051c2"
+    },
+    {
+      "source": "camera_ready/supplementary_material.tex",
+      "destination": "paper_ieee/supplementary_material.tex",
+      "previous_sha256": "bc4e8af1dfa3de1698af0056d8c134b987229740b3462f9d145f4b22a96293e4",
+      "final_sha256": "4bc3024c701cdce1616cb09ed3c0e63bb5753e69e2743bdcbf456ca962357562"
+    },
+    {
+      "source": "camera_ready/supplementary_material.pdf",
+      "destination": "paper_ieee/supplementary_material.pdf",
+      "previous_sha256": "14ed58008e52f65000c2b124e59f087fdf264e9677691d1146bed02f2d74ad9f",
+      "final_sha256": "4b363dbd42f0b0e6208dc5db48a81ab81e5d2a7565d6de1d88a68f29004caa3b"
+    },
+    {
+      "source": "camera_ready/generate_paper_figures.py",
+      "destination": "paper_ieee/generate_paper_figures.py",
+      "previous_sha256": "45dff2b866c831c246493aa7bc911094163575fea6d5cc63582d992ab9a385c4",
+      "final_sha256": "45dff2b866c831c246493aa7bc911094163575fea6d5cc63582d992ab9a385c4"
+    },
+    {
+      "source": "camera_ready/paper_camera_ready.bbl",
+      "destination": "paper_ieee/event_stock_reaction_ieee.bbl",
+      "previous_sha256": "0e5c5ee623eff1e784ba90c95ac0d5c866fe400bcc7299584f0f2066ed9c5663",
+      "final_sha256": "0e5c5ee623eff1e784ba90c95ac0d5c866fe400bcc7299584f0f2066ed9c5663"
+    },
+    {
+      "source": "camera_ready/figures/confirmatory_horizon_discrimination.pdf",
+      "destination": "paper_ieee/figures/confirmatory_horizon_discrimination.pdf",
+      "previous_sha256": "90318d1526ea7159e940cb627c2cea4bb83c1fdd98b314e8fa1fdbad2c1a76ae",
+      "final_sha256": "90318d1526ea7159e940cb627c2cea4bb83c1fdd98b314e8fa1fdbad2c1a76ae"
+    },
+    {
+      "source": "camera_ready/figures/confirmatory_horizon_discrimination.png",
+      "destination": "paper_ieee/figures/confirmatory_horizon_discrimination.png",
+      "previous_sha256": "c9cd46f528dd34a5e592a9717e75493c9b51bb1ec462cec20b9520eee5f55607",
+      "final_sha256": "c9cd46f528dd34a5e592a9717e75493c9b51bb1ec462cec20b9520eee5f55607"
+    },
+    {
+      "source": "camera_ready/figures/risk_coverage_confirmatory_horizons.pdf",
+      "destination": "paper_ieee/figures/risk_coverage_confirmatory_horizons.pdf",
+      "previous_sha256": "6ac7139f7e6eb95ee2e6048f552d1db8b03db68636ae5ace4255ef1541b44993",
+      "final_sha256": "6ac7139f7e6eb95ee2e6048f552d1db8b03db68636ae5ace4255ef1541b44993"
+    },
+    {
+      "source": "camera_ready/figures/risk_coverage_confirmatory_horizons.png",
+      "destination": "paper_ieee/figures/risk_coverage_confirmatory_horizons.png",
+      "previous_sha256": "a1d8f08e2ad3ec2c2cc4f21534dd28de4eba32336b02a574e764d6ce9e8c528f",
+      "final_sha256": "a1d8f08e2ad3ec2c2cc4f21534dd28de4eba32336b02a574e764d6ce9e8c528f"
+    },
+    {
+      "source": "camera_ready/figures/rolling_origin_tplus3.pdf",
+      "destination": "paper_ieee/figures/rolling_origin_tplus3.pdf",
+      "previous_sha256": "021d5658e0c486d3b9ce9276287f8aa4110fd27f5cb99aa280ab14dadcd690d5",
+      "final_sha256": "021d5658e0c486d3b9ce9276287f8aa4110fd27f5cb99aa280ab14dadcd690d5"
+    },
+    {
+      "source": "camera_ready/figures/rolling_origin_tplus3.png",
+      "destination": "paper_ieee/figures/rolling_origin_tplus3.png",
+      "previous_sha256": "a3bdae0213f44468565ef8a425e1fc7a020337291ad49792302946401be45bc5",
+      "final_sha256": "a3bdae0213f44468565ef8a425e1fc7a020337291ad49792302946401be45bc5"
+    },
+    {
+      "source": "camera_ready/figures/t3_risk_coverage.png",
+      "destination": "paper_ieee/figures/t3_risk_coverage.png",
+      "previous_sha256": "dc440408bb4f61cc49b7d83e03e1247ae42408ca3e042ee2adce5c87d197334f",
+      "final_sha256": "dc440408bb4f61cc49b7d83e03e1247ae42408ca3e042ee2adce5c87d197334f"
+    }
+  ]
+}

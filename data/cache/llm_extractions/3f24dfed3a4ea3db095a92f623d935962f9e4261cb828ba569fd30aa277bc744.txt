@@ -1,0 +1,32 @@
+{
+  "events": [
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": "Vietcombank, VietinBank, BIDV",
+      "event_type": "mixed_dividend",
+      "event_description": "Thống nhất kế hoạch phân phối lợi nhuận 2025 với tổng số tiền chia cổ tức gần 50.000 tỷ đồng.",
+      "announcement_date": "2025-01-01",
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.8
+    },
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": "VietinBank",
+      "event_type": "stock_dividend",
+      "event_description": "Thông qua phương án dùng toàn bộ lợi nhuận còn lại sau khi trích lập các quỹ (hơn 16.200 tỷ đồng) để chia cổ tức bằng cổ phiếu, qua đó tăng vốn điều lệ.",
+      "announcement_date": "2025-01-01",
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.9
+    }
+  ]
+}

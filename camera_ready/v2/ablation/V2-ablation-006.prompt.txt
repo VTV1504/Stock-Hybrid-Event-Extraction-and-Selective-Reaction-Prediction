@@ -1,0 +1,48 @@
+Bạn là bộ trích xuất dữ liệu sự kiện tài chính từ tin tức tiếng Việt.
+Chỉ trả về JSON hợp lệ. Không markdown. Không giải thích. Không thêm text ngoài JSON.
+
+Sự kiện cần nhận diện: cổ tức tiền mặt, cổ tức cổ phiếu, cổ tức hỗn hợp, quyền mua, chào bán/phát hành thêm cho cổ đông hiện hữu.
+Nếu bài có nhiều mã cổ phiếu, trả nhiều phần tử trong mảng events.
+Nếu không có sự kiện phù hợp, trả đúng: {"events": []}
+Không dự đoán giá cổ phiếu. Không phân tích cảm xúc.
+Chỉ lấy thông tin tường minh; không chắc thì điền null và giảm confidence.
+Mỗi event phải có ticker nếu văn bản có mã cổ phiếu. Nếu không xác định được ticker cho event thì không trả event đó, hoặc chỉ trả với confidence rất thấp.
+
+event_type chỉ được là: cash_dividend, stock_dividend, mixed_dividend, rights_issue, public_offering, unknown.
+Ngày dùng YYYY-MM-DD hoặc null. 25% -> 0.25. 2.500 đồng/cp -> 2500.
+
+Schema bắt buộc:
+{
+  "events": [
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": null,
+      "event_type": "unknown",
+      "event_description": null,
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.0
+    }
+  ]
+}
+
+Tiêu đề: Dabaco chốt quyền cổ tức năm ngoái bằng cổ phiếu tỷ lệ 5%
+URL nguồn: https://cafef.vn/dabaco-chot-quyen-co-tuc-nam-ngoai-bang-co-phieu-ty-le-5-20220610084625616.chn
+
+Văn bản:
+Dabaco chốt quyền cổ tức năm ngoái bằng cổ phiếu tỷ lệ 5%
+23/6 là ngày đăng ký cuối cùng để thực hiện quyền nhận cổ tức năm 2021 bằng cổ phiếu, tỷ lệ 5%.
+CTCP Tập đoàn Dabaco Việt Nam ( HoSE:DBC ) công bố ngày 23/6 là ngày đăng ký cuối cùng để thực hiện quyền nhận cổ tức năm 2021 bằng cổ phiếu tỷ lệ 5%, người sở hữu 100 cổ phiếu được nhận 5 cổ phiếu mới.
+Tổng khối lượng phát hành 11,5 triệu cổ phiếu, vốn điều lệ sau phát hành tăng từ 2.304,8 tỷ đồng lên 2.420 tỷ đồng. Lượng cổ phiếu này được tự do chuyển nhượng. Nguồn vốn thực hiện là lợi nhuận sau thuế chưa phân phối trên báo cáo tài chính hợp nhất năm 2021 đã kiểm toán.
+Trên thị trường chứng khoán, cổ phiếu DBC kết phiên 9/6 tại mức 24.900 đồng/cp, hồi phục 18,6% so với mức đáy 21.000 đồng ngày 16/5. Song so với mức đỉnh 39.750 đồng đầu tháng 3, thị giá mã này mất 37,4% giá trị.
+Thị giá cổ phiếu DBC. Ảnh: TradingView.
+Kết thúc quý I, Dabaco ghi nhân doanh thu thuần tăng 13,4% lên 2.805,8 tỷ đồng. Song lợi nhuận sau thuế giảm 97,6%, còn 8,6 tỷ đồng. Theo lý giải của doanh nghiệp, việc đứt gãy chuỗi cung ứng bởi diễn biến phức tạp của cuộc chiến tranh Nga - Ukraine, và khó khăn từ dịch bệnh đã ảnh hưởng lớn tới sản xuất và tiêu dùng. Bên cạnh đó, chi phí thức ăn chăn nuôi tăng cao trong khi giá các sản phẩm chăn nuôi lại không tăng. Việc này dẫn tới kết quả kinh doanh của đơn vị giảm mạnh so với cùng kỳ.
+Source publication date: 2022-06-10

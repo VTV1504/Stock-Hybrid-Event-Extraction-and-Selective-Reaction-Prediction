@@ -1,0 +1,3 @@
+| total_price_rows | total_tickers | daily_return_positive_ratio | daily_return_negative_ratio | monotonic_ticker_warning_count | mock_price_count | source_report | dataset_version | generated_from |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 237683 | 219 | 0.36401425427986017 | 0.3643298006167879 | 3 | 0 | data/raw/price_data.csv | final_real_price_abnormal_label_dataset | scripts/build_thesis_assets.py |

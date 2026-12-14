@@ -1,0 +1,738 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usepackage{calc}
+\usepackage{amsthm,amsmath,amssymb}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc,decorations.pathreplacing}
+
+\newtheorem{thm}{Theorem}
+\newtheorem{defn}{Definition}
+\setbeamertemplate{theorems}[numbered]
+\setbeamertemplate{caption}[numbered]
+
+\makeatletter
+\newcommand{\leqnomode}{\tagsleft@true}
+\newcommand{\reqnomode}{\tagsleft@false}
+\makeatother
+
+\newcommand{\Image}[1]{%
+    \sbox0{\includegraphics[height=0.65\paperheight]{#1}}%
+    \ifdim\wd0 < \textwidth
+    \includegraphics[height=0.65\paperheight]{#1}%
+    \else
+    \includegraphics[width=\textwidth]{#1}%
+    \fi%
+}
+
+\usetheme{hust}
+
+\tikzset{
+    flowbox/.style={rectangle, rounded corners=2pt, draw=hustred, thick,
+        fill=hustyellow0, align=center, minimum height=0.82cm, font=\scriptsize},
+    softbox/.style={rectangle, rounded corners=2pt, draw=gray!55,
+        fill=gray!5, align=center, minimum height=0.78cm, font=\scriptsize},
+    modulebox/.style={rectangle, rounded corners=2pt, draw=hustred, very thick,
+        fill=hustred!7, align=center, minimum height=0.76cm, font=\tiny},
+    dataartifact/.style={rectangle, rounded corners=8pt, draw=blue!60!black, thick,
+        fill=blue!14, align=center, minimum height=0.76cm, font=\tiny},
+    flowarrow/.style={-{Latex[length=2mm]}, thick, hustred},
+    mutedarrow/.style={-{Latex[length=2mm]}, thick, gray!65}
+}
+
+\newcommand{\Takeaway}[2]{%
+    \begin{tikzpicture}
+        \node[rectangle, rounded corners=2pt, draw=hustred, very thick,
+              fill=hustred!5, inner sep=6pt, text width=0.90\textwidth,
+              align=left] {\textbf{\color{hustred}#1}\par\small #2};
+    \end{tikzpicture}%
+}
+
+\title{LLM-Assisted Event-Based Stock Price Reaction Prediction for Vietnamese Corporate Actions with Selective XGBoost Modeling}
+\author{Vo Thanh Vinh -- 20226074\\ICT 02 - K67\\Supervisor: Assoc. Prof. Dr. Cao Tuan Dung}
+\date{Graduation Thesis Defense - Semester 2025.2, 2025 -- 2026}
+\titlegraphic{\includegraphics[height=1.55cm]{logo-soict-hust-1.png}}
+
+\begin{document}
+
+\begin{frame}[noframenumbering,Title]
+    \maketitle
+\end{frame}
+
+\begin{frame}{Presentation Outline}
+    \tableofcontents
+\end{frame}
+
+\section{Research Context}
+
+\begin{frame}{Motivation}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.52\textwidth}
+            \centering
+            \begin{tikzpicture}[node distance=0.5cm]
+                \node[flowbox, minimum width=3.75cm] (news) {Vietnamese financial news\\\tiny unstructured announcements};
+                \node[flowbox, below=of news, minimum width=3.75cm] (events) {Corporate actions\\\tiny dividends, rights, mixed events};
+                \node[softbox, below left=0.58cm and -0.05cm of events, minimum width=1.65cm, font=\tiny] (noise) {Noisy\\reactions};
+                \node[softbox, below right=0.58cm and -0.05cm of events, minimum width=1.65cm, font=\tiny] (context) {Context\\dependence};
+                \node[flowbox, below=1.65cm of events, minimum width=3.75cm, fill=hustred!10] (select) {Selective event prediction};
+                \draw[flowarrow] (news) -- (events);
+                \draw[mutedarrow] (events) -- (noise);
+                \draw[mutedarrow] (events) -- (context);
+                \draw[flowarrow] (noise) -- (select);
+                \draw[flowarrow] (context) -- (select);
+            \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.44\textwidth}
+            \centering
+            \begin{tikzpicture}[node distance=0.3cm]
+                \node[rectangle, rounded corners=2pt, draw=gray!60, thick, fill=gray!5,
+                      text width=4.6cm, align=left, inner sep=6pt] (gap)
+                      {\textbf{\color{hustred}Research gap}\\Treating every corporate action as one homogeneous problem weakens the signal.};
+                \node[rectangle, rounded corners=2pt, draw=hustred, thick, fill=hustred!5,
+                      below=of gap, text width=4.6cm, align=left, inner sep=6pt]
+                      {\textbf{\color{hustred}Core idea}\\Extract events, model context, and predict only when evidence is stable.};
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Research Objective}
+    \centering
+    \begin{tikzpicture}[node distance=0.55cm]
+        \node[flowbox, minimum width=3.0cm, minimum height=1.1cm] (text) {Financial news\\\tiny Vietnamese text};
+        \node[flowbox, right=of text, minimum width=3.0cm, minimum height=1.1cm] (event) {Structured events\\\tiny rule-first + LLM fallback};
+        \node[flowbox, right=of event, minimum width=3.0cm, minimum height=1.1cm] (price) {Event-price data\\\tiny real OHLCV windows};
+        \node[flowbox, right=of price, minimum width=3.0cm, minimum height=1.1cm, fill=hustred!12] (signal) {Selective signal\\\tiny direction or abstention};
+        \draw[flowarrow] (text) -- (event);
+        \draw[flowarrow] (event) -- (price);
+        \draw[flowarrow] (price) -- (signal);
+    \end{tikzpicture}
+    \vspace{0.45cm}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.31\textwidth}
+            \centering
+            \begin{tikzpicture}\node[rectangle,rounded corners=2pt,draw=hustred,thick,
+                fill=hustred!5,text width=3.35cm,align=left,inner sep=5pt]
+                {\textbf{\color{hustred}Extraction}\\LLMs structure text; they do not forecast prices.};\end{tikzpicture}
+        \end{column}
+        \begin{column}{0.31\textwidth}
+            \centering
+            \begin{tikzpicture}\node[rectangle,rounded corners=2pt,draw=hustred,thick,
+                fill=hustred!5,text width=3.35cm,align=left,inner sep=5pt]
+                {\textbf{\color{hustred}Prediction}\\XGBoost is central; three classical models provide comparison.};\end{tikzpicture}
+        \end{column}
+        \begin{column}{0.31\textwidth}
+            \centering
+            \begin{tikzpicture}\node[rectangle,rounded corners=2pt,draw=hustred,thick,
+                fill=hustred!5,text width=3.35cm,align=left,inner sep=5pt]
+                {\textbf{\color{hustred}Decision}\\The system may abstain when evidence is unstable.};\end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Research Questions}
+    \centering
+    \begin{tikzpicture}[node distance=0.45cm and 0.55cm]
+        \node[flowbox, text width=5.2cm, minimum height=1.55cm] (q1) {\textbf{RQ1 -- Extraction}\\Can Vietnamese news be transformed into reliable structured events?};
+        \node[flowbox, right=of q1, text width=5.2cm, minimum height=1.55cm] (q2) {\textbf{RQ2 -- Reaction}\\Do corporate actions produce measurable abnormal returns?};
+        \node[flowbox, below=of q1, text width=5.2cm, minimum height=1.55cm] (q3) {\textbf{RQ3 -- Models}\\Which model works best across short- and medium-term horizons?};
+        \node[flowbox, right=of q3, text width=5.2cm, minimum height=1.55cm, fill=hustred!10] (q4) {\textbf{RQ4 -- Selectivity}\\Where is prediction more reliable than the all-event setting?};
+    \end{tikzpicture}
+    \par\vspace{0.25cm}
+    \Takeaway{Scope}{Corporate-action reaction prediction, not general market forecasting.}
+\end{frame}
+
+\begin{frame}{Why LLM-Assisted Extraction?}
+    \centering
+    \begin{tikzpicture}[node distance=0.5cm and 0.75cm]
+        \node[flowbox, minimum width=2.5cm] (article) {CafeF article};
+        \node[flowbox, right=of article, minimum width=2.8cm] (rule) {Rule-based\\extractor first};
+        \node[diamond, aspect=2.0, draw=hustred, thick, fill=hustyellow0,
+              right=of rule, align=center, font=\scriptsize] (check) {Complete and\\valid?};
+        \node[flowbox, right=of check, minimum width=2.5cm, fill=hustred!10] (json) {Validated\\event JSON};
+        \node[flowbox, below=0.8cm of check, minimum width=2.8cm] (gemma) {Local Gemma\\fallback};
+        \draw[flowarrow] (article) -- (rule);
+        \draw[flowarrow] (rule) -- (check);
+        \draw[flowarrow] (check) -- node[above, font=\tiny]{yes} (json);
+        \draw[flowarrow] (check) -- node[right, font=\tiny]{no} (gemma);
+        \draw[flowarrow] (gemma) -| (json);
+    \end{tikzpicture}
+    \par\vspace{0.35cm}
+    \Takeaway{Separation of roles}{Gemma converts difficult text to JSON. Rule-based validation controls the schema. XGBoost performs the price-reaction prediction.}
+\end{frame}
+
+\section{Framework}
+
+\begin{frame}{Framework Overview}
+    \centering
+    \includegraphics[width=0.86\linewidth]{assets/framework_overview_system.png}
+    \par\vspace{0.04cm}
+    \begin{tikzpicture}
+        \node[rectangle,rounded corners=2pt,draw=hustred,very thick,fill=hustred!5,
+              text width=0.94\textwidth,align=left,inner sep=3pt]
+              {\tiny\textbf{\color{hustred}Three-layer flow:} event--price windows $\rightarrow$ XGBoost/baselines $\rightarrow$ selective prediction $\rightarrow$ reports and reaction analysis.};
+    \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Data Pipeline}
+    \centering
+    \begin{tikzpicture}[node distance=0.25cm]
+        \node[flowbox, minimum width=2.35cm] (news) {CafeF news\\\tiny corporate actions};
+        \node[flowbox, right=of news, minimum width=2.35cm] (events) {Validated events\\\tiny 01/2020--05/2026};
+        \node[flowbox, right=of events, minimum width=2.35cm] (prices) {Real OHLCV\\\tiny vnstock + CafeF};
+        \node[flowbox, right=of prices, minimum width=2.35cm] (join) {Ticker-date join\\\tiny adjusted ex-right date};
+        \node[flowbox, right=of join, minimum width=2.35cm, fill=hustred!10] (dataset) {ML datasets\\\tiny windows + labels};
+        \draw[flowarrow] (news) -- (events);
+        \draw[flowarrow] (events) -- (prices);
+        \draw[flowarrow] (prices) -- (join);
+        \draw[flowarrow] (join) -- (dataset);
+    \end{tikzpicture}
+    \vspace{0.55cm}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.31\textwidth}
+            \centering
+            \begin{tikzpicture}\node[rectangle,rounded corners=2pt,draw=hustred,thick,
+                fill=hustred!5,text width=3.35cm,align=center,inner sep=6pt]
+                {\Large\color{hustred}237,683\\[-1pt]\normalsize real daily price rows};\end{tikzpicture}
+        \end{column}
+        \begin{column}{0.31\textwidth}
+            \centering
+            \begin{tikzpicture}\node[rectangle,rounded corners=2pt,draw=hustred,thick,
+                fill=hustred!5,text width=3.35cm,align=center,inner sep=6pt]
+                {\Large\color{hustred}219\\[-1pt]\normalsize priced tickers};\end{tikzpicture}
+        \end{column}
+        \begin{column}{0.31\textwidth}
+            \centering
+            \begin{tikzpicture}\node[rectangle,rounded corners=2pt,draw=hustred,thick,
+                fill=hustred!5,text width=3.35cm,align=center,inner sep=6pt]
+                {\Large\color{hustred}0\\[-1pt]\normalsize mock rows used in training};\end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Dataset Summary}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.37\textwidth}
+            \centering
+            \small
+            \setlength{\tabcolsep}{2.5pt}
+            \begin{tabular}{lr}
+                \toprule
+                Component & Size \\
+                \midrule
+                CafeF articles & 1,596 \\
+                Real price rows & 237,683 \\
+                Tickers & 219 \\
+                T+3 samples & 1,682 \\
+                T+7 samples & 2,015 \\
+                T+10 samples & 2,107 \\
+                Model runs & 160 \\
+                \bottomrule
+            \end{tabular}
+            \vspace{0.2cm}
+            {\scriptsize Data period: 01/01/2020--20/05/2026}
+        \end{column}
+        \begin{column}{0.61\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,trim=0 35 0 35,clip]{assets/event_type_distribution.png}
+            \vspace{-0.2cm}
+            {\tiny The final sample is dominated by mixed-dividend events.}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Event Extraction and Validation}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.51\textwidth}
+            \centering
+            \begin{tikzpicture}[node distance=0.38cm]
+                \node[softbox, text width=5.35cm, minimum height=1.05cm, font=\small] (raw) {\textbf{Input block}\\``FPT: ex-right date 12/03/2025, cash dividend 20\%''};
+                \node[flowbox, below=of raw, minimum width=5.7cm, minimum height=0.95cm, font=\small] (parse) {Block-aware parsing + context propagation};
+                \node[flowbox, below=of parse, minimum width=5.7cm, minimum height=1.25cm, font=\small, fill=hustred!10] (out) {ticker: FPT\\event: cash dividend\\ex-right: 2025-03-12};
+                \draw[flowarrow] (raw) -- (parse);
+                \draw[flowarrow] (parse) -- (out);
+            \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.45\textwidth}
+            \centering
+            {\color{hustred}\large Validation gates}\par\vspace{0.12cm}
+            \begin{tikzpicture}[node distance=0.27cm]
+                \node[softbox, minimum width=5.0cm, minimum height=0.82cm, font=\small] (a) {Ticker and event type};
+                \node[softbox, below=of a, minimum width=5.0cm, minimum height=0.82cm, font=\small] (b) {Date format and ordering};
+                \node[softbox, below=of b, minimum width=5.0cm, minimum height=0.82cm, font=\small] (c) {Dividend / rights logic};
+                \node[softbox, below=of c, minimum width=5.0cm, minimum height=0.82cm, font=\small] (d) {Valid, warning, or invalid};
+                \draw[mutedarrow] (a)--(b); \draw[mutedarrow] (b)--(c); \draw[mutedarrow] (c)--(d);
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+    \par\vspace{0.18cm}
+    \Takeaway{Why both stages are required}{Block-level extraction preserves ticker-date context; deterministic validation prevents malformed events from entering price-window construction.}
+\end{frame}
+
+\begin{frame}{Event Window Construction}
+    \centering
+    \begin{tikzpicture}[x=0.62cm,y=1cm]
+        \draw[thick, gray!70] (-10,0) -- (10,0);
+        \foreach \x in {-10,-5,-3,-1,0,1,3,5,7,10}{
+            \draw[thick] (\x,0.12)--(\x,-0.12);
+        }
+        \node[below, font=\tiny] at (-10,-0.12) {$T-10$};
+        \node[below, font=\tiny] at (-5,-0.12) {$T-5$};
+        \node[below, font=\tiny] at (-3,-0.12) {$T-3$};
+        \node[below, font=\tiny] at (-1,-0.12) {$T-1$};
+        \node[below, font=\bfseries\scriptsize, text=hustred] at (0,-0.12) {$T$};
+        \node[below, font=\tiny] at (1,-0.12) {$T+1$};
+        \node[below, font=\tiny] at (3,-0.12) {$T+3$};
+        \node[below, font=\tiny] at (5,-0.12) {$T+5$};
+        \node[below, font=\tiny] at (7,-0.12) {$T+7$};
+        \node[below, font=\tiny] at (10,-0.12) {$T+10$};
+        \fill[hustred] (0,0) circle (3pt);
+        \draw[decorate,decoration={brace,amplitude=4pt},hustred,thick] (-10,0.55)--(0,0.55)
+            node[midway,above=4pt,font=\small]{pre-event features};
+        \draw[decorate,decoration={brace,amplitude=4pt},gray!70,thick] (0,0.55)--(10,0.55)
+            node[midway,above=4pt,font=\small]{labels and reaction only};
+    \end{tikzpicture}
+    \vspace{0.48cm}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.47\textwidth}
+            \centering
+            \begin{tikzpicture}
+                \node[rectangle, rounded corners=2pt, draw=hustred, thick, fill=hustred!5,
+                      text width=5.25cm, align=left, inner sep=6pt]
+                      {\textbf{\color{hustred}Anchor adjustment}\\Non-trading ex-right dates are mapped to the nearest valid ticker-level trading session.};
+            \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.47\textwidth}
+            \centering
+            \begin{tikzpicture}
+                \node[rectangle, rounded corners=2pt, draw=hustred, thick, fill=hustred!5,
+                      text width=5.25cm, align=left, inner sep=6pt]
+                      {\textbf{\color{hustred}Minimum valid window}\\Ticker, adjusted $T$, $close[T]$, and $close[T+h]$ must be available.};
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\section{Modeling Setup}
+
+\begin{frame}{Feature Engineering}
+    \centering
+    \begin{tikzpicture}[node distance=0.55cm and 0.65cm]
+        \node[circle, draw=hustred, thick, fill=hustred!10, minimum size=2.15cm,
+              align=center, font=\small\bfseries] (center) {Feature\\vector at $T$};
+        \node[flowbox, above left=of center, text width=3.2cm] (event) {Event terms\\\tiny type, yield, rights discount};
+        \node[flowbox, above right=of center, text width=3.2cm] (momentum) {Momentum\\\tiny pre-return 1/3/5/10d};
+        \node[flowbox, left=of center, text width=3.2cm] (risk) {Risk\\\tiny rolling volatility, trend};
+        \node[flowbox, right=of center, text width=3.2cm] (volume) {Liquidity\\\tiny volume spike, anomaly};
+        \node[flowbox, below left=of center, text width=3.2cm] (market) {Market context\\\tiny bullish / bearish regime};
+        \node[flowbox, below right=of center, text width=3.2cm] (interact) {Interactions\\\tiny event $\times$ context};
+        \foreach \n in {event,momentum,risk,volume,market,interact}{\draw[mutedarrow] (\n) -- (center);}
+    \end{tikzpicture}
+    \par\vspace{0.20cm}
+    \Takeaway{Feature timing}{Every predictive feature is observable no later than the event anchor $T$.}
+\end{frame}
+
+\begin{frame}{Leakage Prevention}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.47\textwidth}
+            \begin{block}{\centering Model input}
+                \centering
+                \begin{tikzpicture}[node distance=0.25cm]
+                    \node[softbox, minimum width=4.7cm] (a) {Event attributes at $T$};
+                    \node[softbox, below=of a, minimum width=4.7cm] (b) {Pre-event returns};
+                    \node[softbox, below=of b, minimum width=4.7cm] (c) {Historical price and volume};
+                    \node[softbox, below=of c, minimum width=4.7cm] (d) {Market regime at $T$};
+                \end{tikzpicture}
+            \end{block}
+        \end{column}
+        \begin{column}{0.47\textwidth}
+            \begin{alertblock}{\centering Excluded from input}
+                \centering
+                \begin{tikzpicture}[node distance=0.25cm]
+                    \node[softbox, draw=hustred, minimum width=4.7cm] (a) {\texttt{close\_a\_plus\_*}};
+                    \node[softbox, draw=hustred, below=of a, minimum width=4.7cm] (b) {\texttt{post\_return\_*}};
+                    \node[softbox, draw=hustred, below=of b, minimum width=4.7cm] (c) {\texttt{abnormal\_return\_*}};
+                    \node[softbox, draw=hustred, below=of c, minimum width=4.7cm] (d) {all label columns};
+                \end{tikzpicture}
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+    \par\vspace{0.12cm}
+    \Takeaway{Legend}{\fcolorbox{gray!60}{gray!5}{\strut Eligible input} = observable at or before $T$; \fcolorbox{hustred}{hustred!7}{\strut Excluded} = future or target-only data. The same gate is applied to all four models.}
+\end{frame}
+
+\begin{frame}{Label Construction}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.46\textwidth}
+            \begin{align*}
+                r^{stock}_{h} &= \frac{close[T+h]}{close[T]} - 1 \\
+                AR_h &= r^{stock}_{h} - r^{market}_{h}
+            \end{align*}
+            \begin{tikzpicture}
+                \node[rectangle, rounded corners=2pt, draw=hustred, thick, fill=hustred!5,
+                      text width=5.0cm, align=left, inner sep=6pt]
+                      {\textbf{\color{hustred}Horizons}\\T+1, T+3, T+7, and T+10 trading sessions.};
+            \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \centering
+            \begin{tikzpicture}[x=1.8cm,y=1cm]
+                \draw[thick,->] (-1.55,0)--(1.65,0) node[right,font=\tiny]{$AR_h$};
+                \fill[hustred!18] (-0.5,-0.35) rectangle (0.5,0.35);
+                \draw[thick] (-0.5,-0.12)--(-0.5,0.12);
+                \draw[thick] (0.5,-0.12)--(0.5,0.12);
+                \node[below,font=\tiny] at (-0.5,-0.12) {$-1\%$};
+                \node[below,font=\tiny] at (0.5,-0.12) {$+1\%$};
+                \node[above,font=\scriptsize] at (-1.05,0.15) {class 0};
+                \node[above,font=\scriptsize] at (0,0.15) {neutral};
+                \node[above,font=\scriptsize] at (1.05,0.15) {class 1};
+            \end{tikzpicture}
+            \vspace{0.4cm}
+            \includegraphics[width=0.98\linewidth,trim=80 35 50 35,clip]{assets/label_distribution.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Models and Splits}
+    \centering
+    \begin{tikzpicture}[node distance=0.3cm]
+        \node[softbox, text width=2.55cm] (lr) {Logistic Regression\\\tiny linear baseline};
+        \node[softbox, right=of lr, text width=2.55cm] (rf) {Random Forest\\\tiny bagged trees};
+        \node[flowbox, right=of rf, text width=2.55cm] (lgbm) {LightGBM\\\tiny gradient boosting};
+        \node[flowbox, right=of lgbm, text width=2.55cm, fill=hustred!10] (xgb) {XGBoost\\\tiny central model};
+    \end{tikzpicture}
+    \vspace{0.45cm}
+    \begin{tikzpicture}[node distance=0.7cm]
+        \node[flowbox, text width=4.6cm, minimum height=1.2cm] (time) {\textbf{Time split}\\train through 2024 $\rightarrow$ test 2025+};
+        \node[softbox, right=of time, text width=4.6cm, minimum height=1.2cm] (random) {\textbf{Random split}\\stratified 80/20 diagnostic};
+    \end{tikzpicture}
+    \vspace{0.45cm}
+    \Takeaway{160 completed runs}{\centering 4 horizons $\times$ 5 event groups $\times$ 2 split strategies $\times$ 4 models}
+\end{frame}
+
+\begin{frame}{Time Split vs. Random Split}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Time split -- primary evidence}
+                \centering
+                \begin{tikzpicture}[x=0.75cm,y=1cm]
+                    \fill[hustred!18] (0,0) rectangle (4,0.55);
+                    \fill[gray!20] (4,0) rectangle (6,0.55);
+                    \draw[thick] (0,0) rectangle (6,0.55);
+                    \node[font=\scriptsize] at (2,0.275) {train: 2020--2024};
+                    \node[font=\scriptsize] at (5,0.275) {test: 2025+};
+                    \node[below,font=\tiny] at (0,0) {past};
+                    \node[below,font=\tiny] at (6,0) {future};
+                \end{tikzpicture}
+                \vspace{0.15cm}
+
+                Tests temporal generalization without shuffling.
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Random split -- diagnostic}
+                \centering
+                \begin{tikzpicture}[x=0.75cm,y=1cm]
+                    \foreach \x/\c in {0/hustred!18,1/hustred!18,2/gray!20,3/hustred!18,4/hustred!18,5/gray!20}
+                        \fill[\c] (\x,0) rectangle +(1,0.55);
+                    \draw[thick] (0,0) rectangle (6,0.55);
+                    \node[below,font=\tiny] at (1.5,0) {80\% train};
+                    \node[below,font=\tiny] at (4.8,0) {20\% test mixed by year};
+                \end{tikzpicture}
+                \vspace{0.15cm}
+
+                Measures feature-space separability with stratification.
+            \end{block}
+        \end{column}
+    \end{columns}
+    \vspace{0.25cm}
+    \Takeaway{Interpretation rule}{Random-split scores support subset discovery, but only time-split results approximate future-period use.}
+\end{frame}
+
+\section{Experimental Results}
+
+\begin{frame}{All-Event Time-Split Benchmark}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.56\textwidth}
+            \centering
+            \small
+            \setlength{\tabcolsep}{3.5pt}
+            \begin{tabular}{llcc}
+                \toprule
+                Horizon & Best model & Accuracy & AUC \\
+                \midrule
+                T+1 & LightGBM & 64.1\% & 66.9\% \\
+                T+3 & Random Forest & 62.7\% & 67.0\% \\
+                T+7 & LightGBM & 47.7\% & 58.2\% \\
+                T+10 & LightGBM & 52.1\% & 56.8\% \\
+                \bottomrule
+            \end{tabular}
+        \end{column}
+        \begin{column}{0.40\textwidth}
+            \centering
+            \resizebox{\linewidth}{!}{%
+            \begin{tikzpicture}[x=0.62cm,y=0.058cm]
+                \foreach \name/\val/\y in {T+1/64.1/3,T+3/62.7/2,T+7/47.7/1,T+10/52.1/0}{
+                    \fill[hustred!70] (0,\y*11) rectangle (\val/10,\y*11+6);
+                    \node[left,font=\tiny] at (0,\y*11+3) {\name};
+                    \node[right,font=\tiny] at (\val/10,\y*11+3) {\val\%};
+                }
+            \end{tikzpicture}
+            }
+        \end{column}
+    \end{columns}
+    \vspace{0.35cm}
+    \Takeaway{Interpretation}{Accuracy falls at medium horizons when economically different events are pooled into one distribution.}
+\end{frame}
+
+\begin{frame}{Selected Time-Split High-Signal Results}
+    \centering
+    \begin{tikzpicture}[x=0.11cm,y=1.0cm]
+        \foreach \label/\value/\auc/\y in {
+            {T+1 mixed + bearish}/77.8/77.4/4,
+            {T+1 bearish}/75.5/71.0/3,
+            {T+7 rights issue}/75.3/68.3/2,
+            {T+10 rights issue}/72.6/64.5/1,
+            {T+10 mixed + bearish}/87.0/52.6/0}{
+            \node[left,font=\scriptsize,align=right] at (0,\y) {\label};
+            \fill[hustred!70] (0,\y-0.25) rectangle (\value,\y+0.25);
+            \node[anchor=east,font=\scriptsize,text=white] at (\value-1,\y) {Acc. \value\% / AUC \auc\%};
+        }
+        \draw[gray!60,dashed] (75,-0.45)--(75,4.45);
+        \node[above,font=\tiny] at (75,4.45) {75\%};
+    \end{tikzpicture}
+    \vspace{0.25cm}
+    \Takeaway{Signal concentration}{Event type and pre-event market context isolate regimes that are more predictable than the pooled dataset.}
+\end{frame}
+
+\begin{frame}{Random Split as Separability Diagnostic}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.64\textwidth}
+            \centering
+            \small
+            \setlength{\tabcolsep}{3.5pt}
+            \begin{tabular}{llcc}
+                \toprule
+                Horizon & Group & Accuracy & AUC \\
+                \midrule
+                T+1 & rights issue & 95.8\% & 97.9\% \\
+                T+1 & mixed + bearish & 97.2\% & 98.8\% \\
+                T+3 & rights issue & 96.4\% & 99.0\% \\
+                T+7 & rights issue & 93.9\% & 98.9\% \\
+                T+10 & rights issue & 91.2\% & 93.0\% \\
+                \bottomrule
+            \end{tabular}
+        \end{column}
+        \begin{column}{0.32\textwidth}
+            \centering
+            \begin{tikzpicture}[node distance=0.28cm]
+                \node[rectangle, rounded corners=2pt, draw=hustred, very thick,
+                      fill=hustred!5, text width=3.55cm, align=center, inner sep=6pt] (range)
+                      {\textbf{\color{hustred}Random-split range}\\[-1pt]
+                       {\Huge\color{hustred}91--97\%}\\[-1pt]
+                       {\scriptsize observed accuracy}};
+                \node[rectangle, rounded corners=2pt, draw=gray!60, thick,
+                      fill=gray!5, below=of range, text width=3.55cm,
+                      align=center, inner sep=5pt] {\scriptsize Strong separability,\\not deployment evidence.};
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+    \vspace{0.3cm}
+    \Takeaway{Caution}{Mixed-year random splits are diagnostic. They must not be reported as future-period accuracy.}
+\end{frame}
+
+\begin{frame}{High-Signal Zone Validation}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.76\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio,
+                             trim=10 5 10 35,clip]{assets/coverage_vs_accuracy.png}
+        \end{column}
+        \begin{column}{0.20\textwidth}
+            \centering
+            \begin{tikzpicture}
+                \node[rectangle, rounded corners=2pt, draw=hustred, very thick,
+                      fill=hustred!5, text width=2.15cm, align=center, inner sep=5pt]
+                      {\scriptsize\textbf{XGBoost $\cdot$ T+1}\\[2pt]
+                       \textbf{\color{hustred}Bearish pretrend}\\[3pt]
+                       \Large 79.5\%\\[-2pt]\scriptsize accuracy\\[2pt]
+                       \Large 21.6\%\\[-2pt]\scriptsize coverage\\[2pt]
+                       \Large 0.872\\[-2pt]\scriptsize ROC-AUC};
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+    \vspace{-0.02cm}
+    \Takeaway{Validation setup}{\scriptsize Tuned XGBoost; abnormal-return T+1 target; stratified 80/20 split (155 train, 39 test); cutoff 0.60.\\This measures subset separability, not out-of-time performance.}
+\end{frame}
+
+\begin{frame}{Coverage--Accuracy Trade-off}
+    \centering
+    \begin{tikzpicture}[x=8.3cm,y=4.15cm]
+        \draw[->,thick] (0,0)--(1.08,0) node[right,font=\scriptsize]{coverage};
+        \draw[->,thick] (0,0)--(0,1.05) node[above,font=\scriptsize]{accuracy};
+        \draw[hustred,very thick] plot[smooth] coordinates {(0.08,0.90) (0.24,0.82) (0.48,0.70) (0.75,0.62) (1.0,0.53)};
+        \fill[hustred] (0.216,0.795) circle (2.5pt);
+        \node[above right,font=\scriptsize,align=left] at (0.216,0.795) {bearish pretrend\\79.5\% accuracy};
+        \fill[gray!70] (1.0,0.53) circle (2.5pt);
+        \node[above left,font=\scriptsize,align=right] at (1.0,0.53) {all events\\100\% coverage};
+        \node[below,font=\tiny] at (0.2,0) {selective};
+        \node[below,font=\tiny] at (0.95,0) {universal};
+    \end{tikzpicture}
+    \vspace{0.05cm}
+    \Takeaway{Decision-support principle}{Abstention is explicit: when no stable regime is found, \texttt{should\_predict = false}.}
+\end{frame}
+
+\begin{frame}{Selective Prediction Layer}
+    \centering
+    \begin{tikzpicture}[node distance=0.45cm and 0.55cm]
+        \node[flowbox, minimum width=2.6cm] (event) {New event};
+        \node[diamond, aspect=2.1, draw=hustred, thick, fill=hustyellow0,
+              right=of event, align=center, font=\scriptsize] (zone) {Stable signal\\zone?};
+        \node[flowbox, above right=0.15cm and 0.65cm of zone, minimum width=3.0cm,
+              fill=hustred!12] (predict) {Predict direction\\probability + reason};
+        \node[softbox, below right=0.15cm and 0.65cm of zone, minimum width=3.0cm] (abstain) {Abstain\\\texttt{should\_predict=false}};
+        \node[flowbox, right=0.8cm of predict, minimum width=2.8cm] (output) {Decision output\\high / medium signal};
+        \node[softbox, right=0.8cm of abstain, minimum width=2.8cm] (low) {Low-signal output\\explanation only};
+        \draw[flowarrow] (event)--(zone);
+        \draw[flowarrow] (zone)--node[above,font=\tiny]{yes}(predict);
+        \draw[mutedarrow] (zone)--node[below,font=\tiny]{no}(abstain);
+        \draw[flowarrow] (predict)--(output);
+        \draw[mutedarrow] (abstain)--(low);
+    \end{tikzpicture}
+    \vspace{0.45cm}
+    \Takeaway{Validated high-signal example}{Bearish pretrend: 21.6\% coverage, 79.5\% accuracy, F1 0.750, ROC-AUC 0.872.}
+\end{frame}
+
+\begin{frame}{Reaction Analysis}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.70\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,trim=55 35 30 30,clip]{assets/event_reaction_1d.png}
+        \end{column}
+        \begin{column}{0.27\textwidth}
+            \centering
+            \begin{tikzpicture}[node distance=0.28cm]
+                \node[rectangle,rounded corners=2pt,draw=hustred,thick,fill=hustred!5,
+                      text width=3.00cm,align=left,inner sep=5pt] (metric)
+                      {\textbf{\color{hustred}Measured by}\\\scriptsize Returns and win/loss rate;\\volatility, volume shock,\\and CAR.};
+                \node[rectangle,rounded corners=2pt,draw=hustred,thick,fill=hustred!5,
+                      below=of metric,text width=3.00cm,align=left,inner sep=5pt]
+                      {\textbf{\color{hustred}Purpose}\\\scriptsize Link event economics\\to observed reactions.};
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Event Reaction Learning}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.77\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,trim=35 265 20 45,clip]{assets/event_feature_importance.png}
+        \end{column}
+        \begin{column}{0.19\textwidth}
+            \begin{tikzpicture}[node distance=0.3cm]
+                \node[flowbox, text width=2.2cm] (history) {Historical event reactions};
+                \node[flowbox, below=of history, text width=2.2cm] (profile) {Reaction profiles};
+                \node[flowbox, below=of profile, text width=2.2cm, fill=hustred!10] (explain) {Prediction explanation};
+                \draw[flowarrow](history)--(profile);
+                \draw[flowarrow](profile)--(explain);
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\section{Discussion}
+
+\begin{frame}{Main Findings}
+    \centering
+    \begin{tikzpicture}[node distance=0.35cm]
+        \node[softbox, text width=10.8cm] (a) {\textbf{1. Heterogeneity matters} -- pooled corporate actions produce weak average performance.};
+        \node[flowbox, below=of a, text width=10.8cm] (b) {\textbf{2. Cleaner targets} -- abnormal returns and a neutral zone reduce directional noise.};
+        \node[softbox, below=of b, text width=10.8cm] (c) {\textbf{3. Domain zones outperform probability-only filtering.}};
+        \node[flowbox, below=of c, text width=10.8cm] (d) {\textbf{4. Stronger regimes} -- rights issues, mixed events, and bearish pretrends.};
+        \node[softbox, below=of d, text width=10.8cm] (e) {\textbf{5. No universal winner} -- XGBoost excels selectively; other models lead elsewhere.};
+        \draw[mutedarrow](a)--(b); \draw[mutedarrow](b)--(c);
+        \draw[mutedarrow](c)--(d); \draw[mutedarrow](d)--(e);
+    \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{What the Results Do Not Claim}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \begin{alertblock}{\centering $\times$ Universal 75\% accuracy}
+                \centering Accuracy above 75\% applies only to validated high-signal subsets.
+            \end{alertblock}
+            \begin{alertblock}{\centering $\times$ Random split = deployment}
+                \centering Random splits diagnose separability, not future performance.
+            \end{alertblock}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{alertblock}{\centering $\times$ General market forecast}
+                \centering The target is reaction to corporate actions, not market direction.
+            \end{alertblock}
+            \begin{alertblock}{\centering $\times$ LLM price prediction}
+                \centering Gemma extracts structured events; tabular ML predicts reactions.
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+    \vspace{0.15cm}
+    \centering
+    \Takeaway{Defensible claim}{Predictability is concentrated in specific event-market regimes.}
+\end{frame}
+
+\begin{frame}{Limitations}
+    \centering
+    \begin{tikzpicture}[node distance=0.45cm and 0.55cm]
+        \node[circle, draw=hustred, thick, fill=hustred!10, minimum size=2.2cm,
+              align=center, font=\small\bfseries] (core) {Study\\boundary};
+        \node[softbox, above left=of core, text width=3.4cm] (sample) {Limited samples in some high-signal subsets};
+        \node[softbox, above right=of core, text width=3.4cm] (years) {Sparse year-level folds for several regimes};
+        \node[softbox, left=of core, text width=3.4cm] (period) {Market coverage limited to 2020--2026};
+        \node[softbox, right=of core, text width=3.4cm] (extract) {Residual extraction uncertainty};
+        \node[softbox, below=of core, text width=4.3cm] (missing) {No sector-aware or intraday modeling};
+        \foreach \n in {sample,years,period,extract,missing}{\draw[gray!55] (\n)--(core);}
+    \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Future Work}
+    \centering
+    \begin{tikzpicture}[node distance=0.3cm]
+        \node[flowbox, text width=2.25cm, minimum height=1.25cm] (a) {More sources\\\tiny broader event coverage};
+        \node[flowbox, right=of a, text width=2.25cm, minimum height=1.25cm] (b) {Better taxonomy\\\tiny mixed-event detail};
+        \node[flowbox, right=of b, text width=2.25cm, minimum height=1.25cm] (c) {Sector + liquidity\\\tiny market structure};
+        \node[flowbox, right=of c, text width=2.25cm, minimum height=1.25cm] (d) {Out-of-time tests\\\tiny new future periods};
+        \node[flowbox, right=of d, text width=2.25cm, minimum height=1.25cm, fill=hustred!10] (e) {Intraday reaction\\\tiny finer event timing};
+        \draw[flowarrow](a)--(b); \draw[flowarrow](b)--(c);
+        \draw[flowarrow](c)--(d); \draw[flowarrow](d)--(e);
+    \end{tikzpicture}
+    \vspace{0.65cm}
+    \Takeaway{Priority}{The first validation priority is genuinely new out-of-time data for the current high-signal zones.}
+\end{frame}
+
+\begin{frame}{Conclusion}
+    \centering
+    \begin{tikzpicture}[node distance=0.55cm]
+        \node[flowbox, text width=2.65cm, minimum height=1.2cm] (extract) {LLM-assisted\\event extraction};
+        \node[flowbox, right=0.35cm of extract, text width=2.65cm, minimum height=1.2cm] (data) {Real OHLCV\\event windows};
+        \node[flowbox, right=0.35cm of data, text width=2.65cm, minimum height=1.2cm] (model) {XGBoost +\\three baselines};
+        \node[flowbox, right=0.35cm of model, text width=2.65cm, minimum height=1.2cm, fill=hustred!12] (decision) {Predict or\\abstain};
+        \draw[flowarrow](extract)--(data); \draw[flowarrow](data)--(model); \draw[flowarrow](model)--(decision);
+    \end{tikzpicture}
+    \par\vspace{0.8cm}
+    \Takeaway{Thesis conclusion}{Selective prediction is feasible for Vietnamese corporate-action reactions. Evidence supports specific event-market regimes, not universal stock-direction forecasting.}
+\end{frame}
+
+\begin{frame}{~}
+    \centering
+    \vspace{1.2cm}
+    {\Huge \color{hustred}{Thank you!}}
+
+    \vspace{0.7cm}
+    {\Large Questions and Discussion}
+\end{frame}
+
+\end{document}

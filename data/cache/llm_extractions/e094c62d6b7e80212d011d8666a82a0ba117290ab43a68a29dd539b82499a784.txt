@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "SAF",
+      "exchange": "CK",
+      "company_name": "CTCP Lương thực Thực phẩm Safoco",
+      "event_type": "cash_dividend",
+      "event_description": "Công ty thông báo chi trả cổ tức tiền mặt 30% cho cổ đông.",
+      "announcement_date": "04-24",
+      "ex_right_date": "04-23",
+      "record_date": null,
+      "payment_date": "05-08",
+      "cash_dividend_rate": 0.30,
+      "cash_dividend_per_share": 3000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

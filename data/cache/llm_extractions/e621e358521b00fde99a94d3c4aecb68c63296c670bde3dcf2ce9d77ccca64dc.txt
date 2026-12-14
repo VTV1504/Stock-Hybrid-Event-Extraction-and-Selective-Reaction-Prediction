@@ -1,0 +1,36 @@
+{
+  "events": [
+    {
+      "ticker": "DBC",
+      "exchange": "HoSE",
+      "company_name": "Công ty cổ phần Tập đoàn Dabaco Việt Nam",
+      "event_type": "cash_dividend",
+      "event_description": "Trả cổ tức bằng tiền",
+      "announcement_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": 0.03,
+      "cash_dividend_per_share": 300,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "DBC",
+      "exchange": "HoSE",
+      "company_name": "Công ty cổ phần Tập đoàn Dabaco Việt Nam",
+      "event_type": "stock_dividend",
+      "event_description": "Trả cổ tức bằng cổ phiếu",
+      "announcement_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": 0.12,
+      "rights_ratio": 100.0 / 12.0,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

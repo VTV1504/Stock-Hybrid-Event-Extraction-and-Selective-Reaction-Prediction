@@ -1,0 +1,346 @@
+LLM-Assisted Event-Based Stock Price Reaction Prediction for Vietnamese Corporate Actions
+
+Methodology
+
+1. Overview
+
+This research develops an event-based stock price reaction prediction framework for Vietnamese corporate actions. The central objective is not to forecast the entire stock market or predict the direction of every listed stock. Instead, the framework studies whether structured information extracted from corporate-action news can be used to predict short-horizon abnormal price reactions under specific event regimes. The final system is therefore designed as a selective prediction pipeline: it produces predictions only when an event belongs to a regime that has shown sufficiently strong empirical signal, and it explicitly abstains from prediction for low-signal regimes.
+
+The system uses financial news articles and corporate-action announcements collected from CafeF, with emphasis on ex-right schedules, dividend distributions, rights issues, and additional share issuance events. These news articles are transformed into structured event records through a rule-first extraction pipeline, assisted by a local large language model only when the rule-based extractor cannot confidently recover the required fields. Daily OHLCV price data are collected from real market sources, primarily vnstock, with CafeF historical price data used as a fallback. Synthetic or mock price data are not used in the final modeling pipeline.
+
+The language model is not used as a price predictor. Its role is limited to converting unstructured Vietnamese financial text into structured event features such as ticker, event type, ex-right date, record date, dividend rate, rights ratio, and issue price. The price reaction prediction itself is performed by tabular machine learning models, with XGBoost used as the central model because of its suitability for structured financial datasets, nonlinear interactions, modest sample sizes, and interpretable feature importance.
+
+The full research pipeline can be summarized as follows:
+
+Financial News
+-> Rule-based / LLM-assisted Event Extraction
+-> Event Validation
+-> Price Window Construction
+-> Feature Engineering
+-> Abnormal-return Labeling
+-> XGBoost Prediction
+-> Selective Output Layer
+-> Reaction Analysis
+
+This structure separates data extraction, event validation, financial labeling, predictive modeling, and explanatory reaction analysis. The separation is important because each step has a different source of uncertainty. Text extraction uncertainty is handled by validation and fallback logic. Market uncertainty is handled by abnormal-return labeling and neutral zones. Prediction uncertainty is handled by selective output rules and coverage-aware evaluation. The final result is not presented as a universal event predictor. Instead, the framework identifies where event-based information appears predictive and where the system should abstain.
+
+
+2. Event Collection and Extraction Module
+
+2.1 Objective
+
+The objective of the event collection and extraction module is to transform Vietnamese financial news articles into structured corporate-action event records. The input is raw or semi-structured news text; the output is a validated event schema suitable for merging with historical stock prices. This module is designed to maximize coverage while reducing extraction noise, especially for ticker symbols and key event dates.
+
+2.2 News Input
+
+The news input consists of CafeF articles collected over a user-specified date range. The crawler focuses on listing pages related to dividends, ex-right schedules, securities market news, and corporate announcements. Candidate articles are filtered using Vietnamese keywords associated with corporate actions, including terms such as ex-right date, record date, cash dividend, stock dividend, rights issue, share issuance, and purchase rights.
+
+The crawler does not rely on a single hard-coded article URL in full mode. Instead, it scans listing pages, follows pagination, filters candidate titles, removes duplicate URLs, and retrieves article content for all relevant articles within the specified date range. This design allows the dataset to grow as more articles become available.
+
+2.3 Rule-based Extraction
+
+The extraction pipeline follows a rule-first design. The rule-based extractor is applied before any LLM call. This is important for two reasons. First, many CafeF corporate-action articles follow repeated formats, including rows or blocks that contain tickers, ex-right dates, record dates, payment dates, dividend rates, and issue prices. Second, rule-based extraction is fast, reproducible, and less costly than running a local language model on every article.
+
+The rule-based extractor handles common Vietnamese financial patterns such as ticker symbols at the beginning of a line, ticker references inside parentheses, company names followed by stock codes, and article blocks containing multiple events. Context propagation is used when a ticker appears in one line and subsequent lines in the same block contain dividend or ex-right information. The extractor also normalizes Vietnamese date formats, including day/month/year formats, abbreviated dates, and textual forms such as "ngay dang ky cuoi cung" or "ngay giao dich khong huong quyen".
+
+2.4 LLM-assisted Fallback Extraction
+
+The LLM component is used only as an assisted extraction fallback. A local Gemma model, served through an Ollama-compatible API, can be called when the rule-based extractor returns incomplete or invalid results. The fallback policy is conservative. The LLM is used when the event type is unknown, the ticker is missing, the ex-right date is missing, or the rule-based validation flags serious errors. In fallback mode, the system sends only the article title and relevant snippets rather than the full article whenever possible. This reduces latency and limits irrelevant context.
+
+The LLM prompt instructs the model to return a strict JSON object and not to generate price forecasts, trading advice, or sentiment predictions. Its output is parsed, normalized, and then passed through the same validation module as rule-based events. If the LLM fails, returns invalid JSON, or the local inference server is unavailable, the pipeline falls back to rule-based results and continues without crashing.
+
+2.5 Event Schema
+
+Each extracted event is represented using a fixed schema. The most important fields are:
+
+- ticker
+- event_type
+- ex_right_date
+- record_date
+- payment_date
+- cash_dividend_rate
+- stock_dividend_rate
+- rights_ratio
+- issue_price
+- confidence
+- validation_status
+
+Additional metadata such as source URL, source title, extraction method, and validation errors are retained for auditability. The event_type is normalized into categories such as cash_dividend, stock_dividend, mixed_dividend, rights_issue, public_offering, or unknown.
+
+2.6 Validation
+
+Validation is applied after extraction. The validator checks whether the event type belongs to the allowed set, whether dates follow the YYYY-MM-DD format, whether dividend rates and issue prices are numerically plausible, and whether ex-right dates occur before or on record dates when both are available. Missing tickers and missing ex-right dates are treated as serious warnings because they prevent reliable event-window construction. Validation does not automatically delete events; instead, it marks them as valid, warning, or invalid and records validation errors for downstream filtering.
+
+
+3. Price Data and Event Window Construction Module
+
+3.1 Objective
+
+The objective of the price data and event window construction module is to align validated corporate-action events with real historical stock prices. This step transforms an event record into a time-indexed price window around the event date, allowing both feature construction and reaction labeling.
+
+3.2 Price Input Representation
+
+Daily OHLCV price data are represented with the following columns:
+
+- ticker
+- date
+- open
+- high
+- low
+- close
+- volume
+
+The final dataset uses real price data from vnstock and CafeF fallback sources. The price collector explicitly avoids mock, synthetic, or random-walk fallback prices. This is essential because synthetic price data can create artificial label distributions and misleading model performance. Price data also include source metadata, such as price_source and is_mock_price, so downstream scripts can reject training if mock prices are detected.
+
+3.3 Trading-day Adjustment
+
+The primary event date is the ex-right date, denoted as a. If the extracted ex-right date is not a trading day for the ticker, the event window builder adjusts it to the nearest appropriate trading day. The preferred adjustment is the next available trading day after the ex-right date. If no later trading day exists, the closest previous trading day is used. The adjusted date is stored as adjusted_event_date, and the adjustment direction is recorded for transparency.
+
+This adjustment prevents the system from dropping events simply because the ex-right date falls on a weekend, holiday, or non-trading day. However, the adjusted date is still audited because date recovery and adjustment introduce uncertainty.
+
+3.4 Event Window Construction
+
+For each event, the builder groups price data by ticker, sorts each ticker's price series by date, and locates the index of the adjusted event date. The event window is then constructed using trading-day offsets rather than calendar-day offsets. For example, close_a_plus_3 is the close price three trading sessions after the adjusted event date, not necessarily three calendar days later.
+
+The window includes prices and volumes around the event, such as:
+
+- close_a_minus_10
+- close_a_minus_5
+- close_a_minus_3
+- close_a_minus_1
+- close_a
+- close_a_plus_1
+- close_a_plus_3
+- close_a_plus_5
+- close_a_plus_10
+- volume_a_minus_5
+- volume_a_minus_1
+- volume_a
+- volume_a_plus_3
+
+The module does not require the entire window to be complete. For label construction at horizon h, the minimum requirement is close_a and close_a_plus_h. Other missing values are handled later by feature imputation where appropriate.
+
+3.5 Output
+
+The output of this module is an event-window dataset in which each row corresponds to one event aligned with its ticker-level price path. This dataset is the basis for feature engineering, label generation, model training, and reaction analysis.
+
+
+4. Feature Engineering Module
+
+4.1 Objective
+
+The feature engineering module converts event windows and event metadata into leakage-safe tabular features for machine learning. The objective is to capture event intensity, pre-event trend, volatility, volume shock, and market context without using future price information as model input.
+
+4.2 Event Features
+
+Event features describe the corporate action itself. They include event_type, cash dividend rate, stock dividend rate, rights ratio, issue price, and derived variables such as dividend_yield and rights_issue_discount. The dividend_yield feature measures payout size relative to the event-date stock price. The rights_issue_discount feature measures the discount of the issue price relative to close_a. An event_size_score combines payout intensity, stock dividend rate, and rights issue discount into a compact proxy for event magnitude.
+
+4.3 Market Features
+
+Because official VNINDEX data are not always available in the price dataset, the current implementation uses an equal-weighted market proxy derived from the available price universe. Market pre-return features are computed from historical prices before the event date. These features support market-context classification, such as bullish, bearish, or sideways regimes.
+
+4.4 Financial Features
+
+Pre-event return features are calculated at multiple horizons:
+
+- pre_return_1d
+- pre_return_3d
+- pre_return_5d
+- pre_return_10d
+
+Rolling volatility features capture the uncertainty of the stock before the event. Volume-based features include volume_spike_ratio and abnormal_volume_zscore, which measure whether trading activity around the event is unusually high relative to recent history.
+
+4.5 Regime Features
+
+The system derives regime indicators such as bullish_pretrend and bearish_pretrend from pre-event returns. These variables became important in the research because high-signal zones were concentrated in particular pre-event regimes. The event_signal_score combines dividend yield, abnormal volume, event size, rights discount, and volatility into a domain-informed signal-strength proxy.
+
+4.6 Leakage Prevention
+
+Leakage prevention is a central design requirement. Future prices and future returns are not used as model inputs. Columns such as close_a_plus_1, close_a_plus_3, close_a_plus_5, close_a_plus_10, post_return_h, stock_return_h, abnormal_return_h, and label_h are used only for labeling or evaluation. They are explicitly excluded from the feature set during model training.
+
+
+5. Labeling and Reaction Target Module
+
+5.1 Objective
+
+The labeling module defines the target variables used for training and evaluation. Since raw stock returns can be dominated by market-wide movements, the framework uses abnormal-return labels as the main research target.
+
+5.2 Raw Return Labeling
+
+For a given horizon h, the raw stock return is defined as:
+
+stock_return_h = close[a+h] / close[a] - 1
+
+Here, close[a] is the closing price on the adjusted event date, and close[a+h] is the closing price h trading sessions after the event date.
+
+5.3 Abnormal Return Labeling
+
+To remove broad market movement, abnormal return is defined as:
+
+abnormal_return_h = stock_return_h - market_return_h
+
+The market_return_h term is computed from a market benchmark. When VNINDEX is unavailable, the system uses an equal-weighted proxy from the available price universe and records this limitation in the reports.
+
+5.4 Neutral Zone
+
+A neutral zone is introduced to reduce label noise. If the abnormal return is small, the event is treated as neutral rather than forced into a positive or negative class. With threshold t:
+
+label = 1 if abnormal_return_h > t
+label = 0 if abnormal_return_h < -t
+label = neutral if -t <= abnormal_return_h <= t
+
+Neutral samples are retained in the full analysis dataset but excluded from binary classifier training. This prevents the model from learning from price movements that are too small to be economically meaningful.
+
+5.5 Multi-horizon Targets
+
+The framework constructs labels for multiple horizons:
+
+- 1 trading day
+- 3 trading days
+- 5 trading days
+- 10 trading days
+
+This allows the research to compare short-term and slightly longer-term event reactions. In the current results, the strongest validated high-signal behavior is observed in the 1-day abnormal reaction setting.
+
+
+6. XGBoost Prediction Module
+
+6.1 Objective
+
+The prediction module estimates the probability that a corporate-action event will be followed by a positive abnormal stock reaction at a given horizon. The model is trained on structured event, price, volume, and regime features.
+
+6.2 Model Choice
+
+XGBoost is selected as the central model for this research. It is well suited for tabular data, can model nonlinear feature interactions, performs well on medium-sized datasets, and provides feature importance measures for interpretation. Compared with deep learning models, XGBoost is more appropriate for the current dataset size and research objective.
+
+6.3 Training Setup
+
+The model is trained on binary abnormal-return labels after removing neutral samples. Numeric features are imputed using median values, and categorical features are imputed and one-hot encoded. Class imbalance is addressed using scale_pos_weight where appropriate. Hyperparameter tuning is kept moderate to avoid overengineering and reduce overfitting risk.
+
+6.4 Time Split
+
+The preferred evaluation method is time-based splitting. Training data are drawn from earlier periods, while later years are used for testing when enough samples are available. Stratified random splits are used only as reference checks and are not treated as the main evidence.
+
+6.5 Metrics
+
+The evaluation metrics include:
+
+- accuracy
+- precision
+- recall
+- F1 score
+- ROC-AUC
+- confusion matrix
+
+The all-event model has relatively low accuracy because it pools heterogeneous event types, market regimes, and reaction mechanisms. This motivates the selective prediction layer.
+
+
+7. Selective Prediction Output Layer
+
+7.1 Objective
+
+The selective prediction output layer converts model scores and regime validation results into conservative user-facing predictions. The system is not required to predict every event. Instead, it decides whether a prediction is justified based on historical validation of the event regime.
+
+7.2 Signal Zone Qualification
+
+Events are assigned to signal zones:
+
+- high_signal
+- medium_signal
+- low_signal
+
+The high_signal zone currently corresponds primarily to bearish_pretrend events. Medium-signal zones include mixed_event and mixed_bullish_pretrend cases, which show some predictive value but are less stable. Low-signal events are those for which no stable predictive signal has been found.
+
+7.3 Prediction Decision
+
+If an event belongs to a low_signal regime, the system sets should_predict to false and does not output a directional forecast. The reason field explains that no stable predictive signal was found for that event regime. If an event belongs to high_signal, the system can return predicted_direction, predicted_probability, confidence_level, expected_accuracy_group, and a reason. Medium-signal predictions are marked as cautious research outputs.
+
+7.4 Output Format
+
+Each output event contains:
+
+- ticker
+- event_type
+- event_date
+- market_context
+- signal_zone
+- should_predict
+- prediction_horizon
+- predicted_direction
+- predicted_probability
+- confidence_level
+- coverage_group
+- expected_accuracy_group
+- reason
+
+This format makes the abstention decision explicit. It also prevents the system from hiding uncertainty behind a single prediction probability.
+
+7.5 Coverage-Accuracy Trade-off
+
+The final evaluation shows a clear coverage-accuracy trade-off:
+
+Group                      Coverage    Accuracy    F1       ROC-AUC
+all_events_full            100.0%      56.2%       0.625    0.598
+mixed_event                76.5%       67.2%       0.628    0.687
+bearish_pretrend           21.6%       79.5%       0.750    0.872
+bullish_pretrend           35.6%       69.0%       0.415    0.660
+dividend_yield_top25       22.2%       60.6%       0.494    0.654
+market_regime=bullish      50.1%       63.0%       0.747    0.510
+
+The result above 75% is achieved only in the bearish_pretrend high-signal subset. It is not an all-event result. The bearish_pretrend subset contains 194 samples and covers approximately 21.6% of the binary abnormal-label dataset. The corresponding test accuracy is 79.5%, with F1 of 0.750 and ROC-AUC of 0.872. However, yearly validation is sample-limited, so this result should be interpreted as evidence of a strong candidate high-signal zone rather than a production-level generalization claim.
+
+
+8. Reaction Analysis Module
+
+8.1 Objective
+
+The reaction analysis module complements predictive modeling by describing how different event types and market contexts are associated with observed price reactions. Its purpose is explanatory rather than predictive.
+
+8.2 Event-level Reaction Statistics
+
+For each event group and horizon, the module computes:
+
+- sample count
+- average return
+- median return
+- average abnormal return
+- median abnormal return
+- win rate
+- loss rate
+- volatility
+- average volume change
+- CAR[-3,+3] when available
+- CAR[-5,+5] when available
+
+8.3 Event-type Comparison
+
+The module compares reactions across cash dividends, stock dividends, rights issues, and mixed events. In the current dataset, rights issues show the strongest 3-day average abnormal return, but sample sizes and event mechanics differ by group. Therefore, these comparisons are used as descriptive evidence, not direct trading rules.
+
+8.4 Market-context Comparison
+
+The module also compares bearish_pretrend, bullish_pretrend, and sideways or unclear pretrend contexts. Bearish_pretrend differs from bullish_pretrend because it captures a possible reversal or oversold regime rather than simple trend continuation. This helps explain why domain-zone filtering can isolate stronger signals than raw model confidence.
+
+8.5 Output
+
+The reaction analysis outputs are CSV summaries by event type, market context, and signal zone, plus a concise written summary. The module helps explain the relationship between corporate actions and observed price behavior.
+
+
+9. Experimental Findings Summary
+
+The experiments indicate that all-event prediction is noisy because multiple event types and market contexts are mixed together. Corporate actions do not have a uniform impact on price reactions. Cash dividends, stock dividends, rights issues, and mixed events can reflect different mechanisms and investor expectations.
+
+Abnormal-return labeling and the neutral zone improve the research design by reducing broad-market noise and excluding small, ambiguous reactions. The results also show that domain-zone filtering is more effective than confidence filtering based only on model probability. In other words, the model's probability score is not sufficient to identify predictable events. Predictability is concentrated in specific regimes.
+
+The bearish_pretrend subset is the strongest candidate high-signal zone identified so far. Its 79.5% accuracy should be understood as selective accuracy on a limited subset, not as universal accuracy across all corporate actions. Bullish regimes and other high-signal candidates are less stable after validation.
+
+
+10. Limitations
+
+Several limitations remain. First, the bearish_pretrend subset has a relatively small sample size. Although its test accuracy is high, the confidence interval remains wide and yearly validation has insufficient samples in several years. Second, the dataset covers only the period from 2020 to the currently collected data. Third, event extraction uncertainty remains, especially for complex articles containing multiple tickers and dates. Fourth, the current event taxonomy can be improved; mixed_event may still contain several distinct mechanisms. Fifth, the current system is not sector-aware, and sector-specific reactions may be important in the Vietnamese market. Finally, the study uses daily prices and does not model intraday reactions.
+
+
+11. Future Work
+
+Future work should expand both the event dataset and the price history. Additional data sources can improve coverage and reduce extraction bias. Sector regimes and liquidity regimes should be added because corporate-action reactions may differ across banking, real estate, industrial, consumer, and small-cap groups. Intraday data could help distinguish immediate reactions from delayed drift. The event taxonomy should be refined to separate mixed dividend events into more precise subtypes. Finally, stronger out-of-time validation should be performed as new data become available, especially for the bearish_pretrend high-signal zone.
+
+The main methodological conclusion is that event-based prediction should be selective. The framework should not force predictions for every event. Instead, it should identify regimes where historical evidence supports prediction, report coverage and uncertainty, and abstain when the event regime has not shown stable predictive signal.

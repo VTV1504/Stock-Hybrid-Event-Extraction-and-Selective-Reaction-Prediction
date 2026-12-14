@@ -1,0 +1,121 @@
+horizon,subset,split_kind,split_method,model,status,reason,samples,coverage,train_rows,test_rows,target,artifact_path
+T+1,mixed_event_bearish_pretrend,random,stratified_random_80_20,Logistic Regression,trained,,177,0.16404077849860982,141,36,label_abnormal_1d,models\baseline\logistic_regression_tplus1_mixed_event_bearish_pretrend_random.pkl
+T+1,mixed_event_bearish_pretrend,random,stratified_random_80_20,Random Forest,trained,,177,0.16404077849860982,141,36,label_abnormal_1d,models\baseline\random_forest_tplus1_mixed_event_bearish_pretrend_random.pkl
+T+1,mixed_event_bearish_pretrend,random,stratified_random_80_20,LightGBM,trained,,177,0.16404077849860982,141,36,label_abnormal_1d,models\baseline\lightgbm_tplus1_mixed_event_bearish_pretrend_random.pkl
+T+1,mixed_event_bearish_pretrend,time,time_split_adjusted_event_date,Logistic Regression,trained,,177,0.16404077849860982,141,36,label_abnormal_1d,models\baseline\logistic_regression_tplus1_mixed_event_bearish_pretrend_time.pkl
+T+1,mixed_event_bearish_pretrend,time,time_split_adjusted_event_date,Random Forest,trained,,177,0.16404077849860982,141,36,label_abnormal_1d,models\baseline\random_forest_tplus1_mixed_event_bearish_pretrend_time.pkl
+T+1,mixed_event_bearish_pretrend,time,time_split_adjusted_event_date,LightGBM,trained,,177,0.16404077849860982,141,36,label_abnormal_1d,models\baseline\lightgbm_tplus1_mixed_event_bearish_pretrend_time.pkl
+T+1,rights_issue,random,stratified_random_80_20,Logistic Regression,trained,,116,0.10750695088044486,92,24,label_abnormal_1d,models\baseline\logistic_regression_tplus1_rights_issue_random.pkl
+T+1,rights_issue,random,stratified_random_80_20,Random Forest,trained,,116,0.10750695088044486,92,24,label_abnormal_1d,models\baseline\random_forest_tplus1_rights_issue_random.pkl
+T+1,rights_issue,random,stratified_random_80_20,LightGBM,trained,,116,0.10750695088044486,92,24,label_abnormal_1d,models\baseline\lightgbm_tplus1_rights_issue_random.pkl
+T+1,rights_issue,time,time_split_adjusted_event_date,Logistic Regression,trained,,116,0.10750695088044486,52,64,label_abnormal_1d,models\baseline\logistic_regression_tplus1_rights_issue_time.pkl
+T+1,rights_issue,time,time_split_adjusted_event_date,Random Forest,trained,,116,0.10750695088044486,52,64,label_abnormal_1d,models\baseline\random_forest_tplus1_rights_issue_time.pkl
+T+1,rights_issue,time,time_split_adjusted_event_date,LightGBM,trained,,116,0.10750695088044486,52,64,label_abnormal_1d,models\baseline\lightgbm_tplus1_rights_issue_time.pkl
+T+1,all_events_full,random,stratified_random_80_20,Logistic Regression,trained,,1079,1.0,863,216,label_abnormal_1d,models\baseline\logistic_regression_tplus1_all_events_full_random.pkl
+T+1,all_events_full,random,stratified_random_80_20,Random Forest,trained,,1079,1.0,863,216,label_abnormal_1d,models\baseline\random_forest_tplus1_all_events_full_random.pkl
+T+1,all_events_full,random,stratified_random_80_20,LightGBM,trained,,1079,1.0,863,216,label_abnormal_1d,models\baseline\lightgbm_tplus1_all_events_full_random.pkl
+T+1,all_events_full,time,time_split_adjusted_event_date,Logistic Regression,trained,,1079,1.0,658,421,label_abnormal_1d,models\baseline\logistic_regression_tplus1_all_events_full_time.pkl
+T+1,all_events_full,time,time_split_adjusted_event_date,Random Forest,trained,,1079,1.0,658,421,label_abnormal_1d,models\baseline\random_forest_tplus1_all_events_full_time.pkl
+T+1,all_events_full,time,time_split_adjusted_event_date,LightGBM,trained,,1079,1.0,658,421,label_abnormal_1d,models\baseline\lightgbm_tplus1_all_events_full_time.pkl
+T+1,bearish_pretrend,random,stratified_random_80_20,Logistic Regression,trained,,228,0.211306765523633,182,46,label_abnormal_1d,models\baseline\logistic_regression_tplus1_bearish_pretrend_random.pkl
+T+1,bearish_pretrend,random,stratified_random_80_20,Random Forest,trained,,228,0.211306765523633,182,46,label_abnormal_1d,models\baseline\random_forest_tplus1_bearish_pretrend_random.pkl
+T+1,bearish_pretrend,random,stratified_random_80_20,LightGBM,trained,,228,0.211306765523633,182,46,label_abnormal_1d,models\baseline\lightgbm_tplus1_bearish_pretrend_random.pkl
+T+1,bearish_pretrend,time,time_split_adjusted_event_date,Logistic Regression,trained,,228,0.211306765523633,179,49,label_abnormal_1d,models\baseline\logistic_regression_tplus1_bearish_pretrend_time.pkl
+T+1,bearish_pretrend,time,time_split_adjusted_event_date,Random Forest,trained,,228,0.211306765523633,179,49,label_abnormal_1d,models\baseline\random_forest_tplus1_bearish_pretrend_time.pkl
+T+1,bearish_pretrend,time,time_split_adjusted_event_date,LightGBM,trained,,228,0.211306765523633,179,49,label_abnormal_1d,models\baseline\lightgbm_tplus1_bearish_pretrend_time.pkl
+T+1,cash_dividend,random,stratified_random_80_20,Logistic Regression,trained,,107,0.09916589434661724,85,22,label_abnormal_1d,models\baseline\logistic_regression_tplus1_cash_dividend_random.pkl
+T+1,cash_dividend,random,stratified_random_80_20,Random Forest,trained,,107,0.09916589434661724,85,22,label_abnormal_1d,models\baseline\random_forest_tplus1_cash_dividend_random.pkl
+T+1,cash_dividend,random,stratified_random_80_20,LightGBM,trained,,107,0.09916589434661724,85,22,label_abnormal_1d,models\baseline\lightgbm_tplus1_cash_dividend_random.pkl
+T+1,cash_dividend,time,time_split_adjusted_event_date,Logistic Regression,trained,,107,0.09916589434661724,45,62,label_abnormal_1d,models\baseline\logistic_regression_tplus1_cash_dividend_time.pkl
+T+1,cash_dividend,time,time_split_adjusted_event_date,Random Forest,trained,,107,0.09916589434661724,45,62,label_abnormal_1d,models\baseline\random_forest_tplus1_cash_dividend_time.pkl
+T+1,cash_dividend,time,time_split_adjusted_event_date,LightGBM,trained,,107,0.09916589434661724,45,62,label_abnormal_1d,models\baseline\lightgbm_tplus1_cash_dividend_time.pkl
+T+3,mixed_event_bearish_pretrend,random,stratified_random_80_20,Logistic Regression,trained,,221,0.1313912009512485,176,45,label_abnormal_3d,models\baseline\logistic_regression_tplus3_mixed_event_bearish_pretrend_random.pkl
+T+3,mixed_event_bearish_pretrend,random,stratified_random_80_20,Random Forest,trained,,221,0.1313912009512485,176,45,label_abnormal_3d,models\baseline\random_forest_tplus3_mixed_event_bearish_pretrend_random.pkl
+T+3,mixed_event_bearish_pretrend,random,stratified_random_80_20,LightGBM,trained,,221,0.1313912009512485,176,45,label_abnormal_3d,models\baseline\lightgbm_tplus3_mixed_event_bearish_pretrend_random.pkl
+T+3,mixed_event_bearish_pretrend,time,time_split_adjusted_event_date,Logistic Regression,trained,,221,0.1313912009512485,186,35,label_abnormal_3d,models\baseline\logistic_regression_tplus3_mixed_event_bearish_pretrend_time.pkl
+T+3,mixed_event_bearish_pretrend,time,time_split_adjusted_event_date,Random Forest,trained,,221,0.1313912009512485,186,35,label_abnormal_3d,models\baseline\random_forest_tplus3_mixed_event_bearish_pretrend_time.pkl
+T+3,mixed_event_bearish_pretrend,time,time_split_adjusted_event_date,LightGBM,trained,,221,0.1313912009512485,186,35,label_abnormal_3d,models\baseline\lightgbm_tplus3_mixed_event_bearish_pretrend_time.pkl
+T+3,rights_issue,random,stratified_random_80_20,Logistic Regression,trained,,138,0.08204518430439953,110,28,label_abnormal_3d,models\baseline\logistic_regression_tplus3_rights_issue_random.pkl
+T+3,rights_issue,random,stratified_random_80_20,Random Forest,trained,,138,0.08204518430439953,110,28,label_abnormal_3d,models\baseline\random_forest_tplus3_rights_issue_random.pkl
+T+3,rights_issue,random,stratified_random_80_20,LightGBM,trained,,138,0.08204518430439953,110,28,label_abnormal_3d,models\baseline\lightgbm_tplus3_rights_issue_random.pkl
+T+3,rights_issue,time,time_split_adjusted_event_date,Logistic Regression,trained,,138,0.08204518430439953,52,86,label_abnormal_3d,models\baseline\logistic_regression_tplus3_rights_issue_time.pkl
+T+3,rights_issue,time,time_split_adjusted_event_date,Random Forest,trained,,138,0.08204518430439953,52,86,label_abnormal_3d,models\baseline\random_forest_tplus3_rights_issue_time.pkl
+T+3,rights_issue,time,time_split_adjusted_event_date,LightGBM,trained,,138,0.08204518430439953,52,86,label_abnormal_3d,models\baseline\lightgbm_tplus3_rights_issue_time.pkl
+T+3,all_events_full,random,stratified_random_80_20,Logistic Regression,trained,,1682,1.0,1345,337,label_abnormal_3d,models\baseline\logistic_regression_tplus3_all_events_full_random.pkl
+T+3,all_events_full,random,stratified_random_80_20,Random Forest,trained,,1682,1.0,1345,337,label_abnormal_3d,models\baseline\random_forest_tplus3_all_events_full_random.pkl
+T+3,all_events_full,random,stratified_random_80_20,LightGBM,trained,,1682,1.0,1345,337,label_abnormal_3d,models\baseline\lightgbm_tplus3_all_events_full_random.pkl
+T+3,all_events_full,time,time_split_adjusted_event_date,Logistic Regression,trained,,1682,1.0,969,713,label_abnormal_3d,models\baseline\logistic_regression_tplus3_all_events_full_time.pkl
+T+3,all_events_full,time,time_split_adjusted_event_date,Random Forest,trained,,1682,1.0,969,713,label_abnormal_3d,models\baseline\random_forest_tplus3_all_events_full_time.pkl
+T+3,all_events_full,time,time_split_adjusted_event_date,LightGBM,trained,,1682,1.0,969,713,label_abnormal_3d,models\baseline\lightgbm_tplus3_all_events_full_time.pkl
+T+3,bearish_pretrend,random,stratified_random_80_20,Logistic Regression,trained,,266,0.1581450653983353,212,54,label_abnormal_3d,models\baseline\logistic_regression_tplus3_bearish_pretrend_random.pkl
+T+3,bearish_pretrend,random,stratified_random_80_20,Random Forest,trained,,266,0.1581450653983353,212,54,label_abnormal_3d,models\baseline\random_forest_tplus3_bearish_pretrend_random.pkl
+T+3,bearish_pretrend,random,stratified_random_80_20,LightGBM,trained,,266,0.1581450653983353,212,54,label_abnormal_3d,models\baseline\lightgbm_tplus3_bearish_pretrend_random.pkl
+T+3,bearish_pretrend,time,time_split_adjusted_event_date,Logistic Regression,trained,,266,0.1581450653983353,219,47,label_abnormal_3d,models\baseline\logistic_regression_tplus3_bearish_pretrend_time.pkl
+T+3,bearish_pretrend,time,time_split_adjusted_event_date,Random Forest,trained,,266,0.1581450653983353,219,47,label_abnormal_3d,models\baseline\random_forest_tplus3_bearish_pretrend_time.pkl
+T+3,bearish_pretrend,time,time_split_adjusted_event_date,LightGBM,trained,,266,0.1581450653983353,219,47,label_abnormal_3d,models\baseline\lightgbm_tplus3_bearish_pretrend_time.pkl
+T+3,cash_dividend,random,stratified_random_80_20,Logistic Regression,trained,,134,0.07966706302021404,107,27,label_abnormal_3d,models\baseline\logistic_regression_tplus3_cash_dividend_random.pkl
+T+3,cash_dividend,random,stratified_random_80_20,Random Forest,trained,,134,0.07966706302021404,107,27,label_abnormal_3d,models\baseline\random_forest_tplus3_cash_dividend_random.pkl
+T+3,cash_dividend,random,stratified_random_80_20,LightGBM,trained,,134,0.07966706302021404,107,27,label_abnormal_3d,models\baseline\lightgbm_tplus3_cash_dividend_random.pkl
+T+3,cash_dividend,time,time_split_adjusted_event_date,Logistic Regression,trained,,134,0.07966706302021404,59,75,label_abnormal_3d,models\baseline\logistic_regression_tplus3_cash_dividend_time.pkl
+T+3,cash_dividend,time,time_split_adjusted_event_date,Random Forest,trained,,134,0.07966706302021404,59,75,label_abnormal_3d,models\baseline\random_forest_tplus3_cash_dividend_time.pkl
+T+3,cash_dividend,time,time_split_adjusted_event_date,LightGBM,trained,,134,0.07966706302021404,59,75,label_abnormal_3d,models\baseline\lightgbm_tplus3_cash_dividend_time.pkl
+T+7,mixed_event_bearish_pretrend,random,stratified_random_80_20,Logistic Regression,trained,,256,0.1270471464019851,204,52,label_T7_binary,models\baseline\logistic_regression_tplus7_mixed_event_bearish_pretrend_random.pkl
+T+7,mixed_event_bearish_pretrend,random,stratified_random_80_20,Random Forest,trained,,256,0.1270471464019851,204,52,label_T7_binary,models\baseline\random_forest_tplus7_mixed_event_bearish_pretrend_random.pkl
+T+7,mixed_event_bearish_pretrend,random,stratified_random_80_20,LightGBM,trained,,256,0.1270471464019851,204,52,label_T7_binary,models\baseline\lightgbm_tplus7_mixed_event_bearish_pretrend_random.pkl
+T+7,mixed_event_bearish_pretrend,time,time_split_adjusted_event_date,Logistic Regression,trained,,256,0.1270471464019851,219,37,label_T7_binary,models\baseline\logistic_regression_tplus7_mixed_event_bearish_pretrend_time.pkl
+T+7,mixed_event_bearish_pretrend,time,time_split_adjusted_event_date,Random Forest,trained,,256,0.1270471464019851,219,37,label_T7_binary,models\baseline\random_forest_tplus7_mixed_event_bearish_pretrend_time.pkl
+T+7,mixed_event_bearish_pretrend,time,time_split_adjusted_event_date,LightGBM,trained,,256,0.1270471464019851,219,37,label_T7_binary,models\baseline\lightgbm_tplus7_mixed_event_bearish_pretrend_time.pkl
+T+7,rights_issue,random,stratified_random_80_20,Logistic Regression,trained,,165,0.08188585607940446,132,33,label_T7_binary,models\baseline\logistic_regression_tplus7_rights_issue_random.pkl
+T+7,rights_issue,random,stratified_random_80_20,Random Forest,trained,,165,0.08188585607940446,132,33,label_T7_binary,models\baseline\random_forest_tplus7_rights_issue_random.pkl
+T+7,rights_issue,random,stratified_random_80_20,LightGBM,trained,,165,0.08188585607940446,132,33,label_T7_binary,models\baseline\lightgbm_tplus7_rights_issue_random.pkl
+T+7,rights_issue,time,time_split_adjusted_event_date,Logistic Regression,trained,,165,0.08188585607940446,68,97,label_T7_binary,models\baseline\logistic_regression_tplus7_rights_issue_time.pkl
+T+7,rights_issue,time,time_split_adjusted_event_date,Random Forest,trained,,165,0.08188585607940446,68,97,label_T7_binary,models\baseline\random_forest_tplus7_rights_issue_time.pkl
+T+7,rights_issue,time,time_split_adjusted_event_date,LightGBM,trained,,165,0.08188585607940446,68,97,label_T7_binary,models\baseline\lightgbm_tplus7_rights_issue_time.pkl
+T+7,all_events_full,random,stratified_random_80_20,Logistic Regression,trained,,2015,1.0,1612,403,label_T7_binary,models\baseline\logistic_regression_tplus7_all_events_full_random.pkl
+T+7,all_events_full,random,stratified_random_80_20,Random Forest,trained,,2015,1.0,1612,403,label_T7_binary,models\baseline\random_forest_tplus7_all_events_full_random.pkl
+T+7,all_events_full,random,stratified_random_80_20,LightGBM,trained,,2015,1.0,1612,403,label_T7_binary,models\baseline\lightgbm_tplus7_all_events_full_random.pkl
+T+7,all_events_full,time,time_split_adjusted_event_date,Logistic Regression,trained,,2015,1.0,1129,886,label_T7_binary,models\baseline\logistic_regression_tplus7_all_events_full_time.pkl
+T+7,all_events_full,time,time_split_adjusted_event_date,Random Forest,trained,,2015,1.0,1129,886,label_T7_binary,models\baseline\random_forest_tplus7_all_events_full_time.pkl
+T+7,all_events_full,time,time_split_adjusted_event_date,LightGBM,trained,,2015,1.0,1129,886,label_T7_binary,models\baseline\lightgbm_tplus7_all_events_full_time.pkl
+T+7,bearish_pretrend,random,stratified_random_80_20,Logistic Regression,trained,,304,0.15086848635235733,243,61,label_T7_binary,models\baseline\logistic_regression_tplus7_bearish_pretrend_random.pkl
+T+7,bearish_pretrend,random,stratified_random_80_20,Random Forest,trained,,304,0.15086848635235733,243,61,label_T7_binary,models\baseline\random_forest_tplus7_bearish_pretrend_random.pkl
+T+7,bearish_pretrend,random,stratified_random_80_20,LightGBM,trained,,304,0.15086848635235733,243,61,label_T7_binary,models\baseline\lightgbm_tplus7_bearish_pretrend_random.pkl
+T+7,bearish_pretrend,time,time_split_adjusted_event_date,Logistic Regression,trained,,304,0.15086848635235733,255,49,label_T7_binary,models\baseline\logistic_regression_tplus7_bearish_pretrend_time.pkl
+T+7,bearish_pretrend,time,time_split_adjusted_event_date,Random Forest,trained,,304,0.15086848635235733,255,49,label_T7_binary,models\baseline\random_forest_tplus7_bearish_pretrend_time.pkl
+T+7,bearish_pretrend,time,time_split_adjusted_event_date,LightGBM,trained,,304,0.15086848635235733,255,49,label_T7_binary,models\baseline\lightgbm_tplus7_bearish_pretrend_time.pkl
+T+7,cash_dividend,random,stratified_random_80_20,Logistic Regression,trained,,176,0.08734491315136476,140,36,label_T7_binary,models\baseline\logistic_regression_tplus7_cash_dividend_random.pkl
+T+7,cash_dividend,random,stratified_random_80_20,Random Forest,trained,,176,0.08734491315136476,140,36,label_T7_binary,models\baseline\random_forest_tplus7_cash_dividend_random.pkl
+T+7,cash_dividend,random,stratified_random_80_20,LightGBM,trained,,176,0.08734491315136476,140,36,label_T7_binary,models\baseline\lightgbm_tplus7_cash_dividend_random.pkl
+T+7,cash_dividend,time,time_split_adjusted_event_date,Logistic Regression,trained,,176,0.08734491315136476,73,103,label_T7_binary,models\baseline\logistic_regression_tplus7_cash_dividend_time.pkl
+T+7,cash_dividend,time,time_split_adjusted_event_date,Random Forest,trained,,176,0.08734491315136476,73,103,label_T7_binary,models\baseline\random_forest_tplus7_cash_dividend_time.pkl
+T+7,cash_dividend,time,time_split_adjusted_event_date,LightGBM,trained,,176,0.08734491315136476,73,103,label_T7_binary,models\baseline\lightgbm_tplus7_cash_dividend_time.pkl
+T+10,mixed_event_bearish_pretrend,random,stratified_random_80_20,Logistic Regression,trained,,274,0.13004271476032273,219,55,label_T10_binary,models\baseline\logistic_regression_tplus10_mixed_event_bearish_pretrend_random.pkl
+T+10,mixed_event_bearish_pretrend,random,stratified_random_80_20,Random Forest,trained,,274,0.13004271476032273,219,55,label_T10_binary,models\baseline\random_forest_tplus10_mixed_event_bearish_pretrend_random.pkl
+T+10,mixed_event_bearish_pretrend,random,stratified_random_80_20,LightGBM,trained,,274,0.13004271476032273,219,55,label_T10_binary,models\baseline\lightgbm_tplus10_mixed_event_bearish_pretrend_random.pkl
+T+10,mixed_event_bearish_pretrend,time,time_split_adjusted_event_date,Logistic Regression,trained,,274,0.13004271476032273,228,46,label_T10_binary,models\baseline\logistic_regression_tplus10_mixed_event_bearish_pretrend_time.pkl
+T+10,mixed_event_bearish_pretrend,time,time_split_adjusted_event_date,Random Forest,trained,,274,0.13004271476032273,228,46,label_T10_binary,models\baseline\random_forest_tplus10_mixed_event_bearish_pretrend_time.pkl
+T+10,mixed_event_bearish_pretrend,time,time_split_adjusted_event_date,LightGBM,trained,,274,0.13004271476032273,228,46,label_T10_binary,models\baseline\lightgbm_tplus10_mixed_event_bearish_pretrend_time.pkl
+T+10,rights_issue,random,stratified_random_80_20,Logistic Regression,trained,,169,0.08020882771713336,135,34,label_T10_binary,models\baseline\logistic_regression_tplus10_rights_issue_random.pkl
+T+10,rights_issue,random,stratified_random_80_20,Random Forest,trained,,169,0.08020882771713336,135,34,label_T10_binary,models\baseline\random_forest_tplus10_rights_issue_random.pkl
+T+10,rights_issue,random,stratified_random_80_20,LightGBM,trained,,169,0.08020882771713336,135,34,label_T10_binary,models\baseline\lightgbm_tplus10_rights_issue_random.pkl
+T+10,rights_issue,time,time_split_adjusted_event_date,Logistic Regression,trained,,169,0.08020882771713336,74,95,label_T10_binary,models\baseline\logistic_regression_tplus10_rights_issue_time.pkl
+T+10,rights_issue,time,time_split_adjusted_event_date,Random Forest,trained,,169,0.08020882771713336,74,95,label_T10_binary,models\baseline\random_forest_tplus10_rights_issue_time.pkl
+T+10,rights_issue,time,time_split_adjusted_event_date,LightGBM,trained,,169,0.08020882771713336,74,95,label_T10_binary,models\baseline\lightgbm_tplus10_rights_issue_time.pkl
+T+10,all_events_full,random,stratified_random_80_20,Logistic Regression,trained,,2107,1.0,1685,422,label_T10_binary,models\baseline\logistic_regression_tplus10_all_events_full_random.pkl
+T+10,all_events_full,random,stratified_random_80_20,Random Forest,trained,,2107,1.0,1685,422,label_T10_binary,models\baseline\random_forest_tplus10_all_events_full_random.pkl
+T+10,all_events_full,random,stratified_random_80_20,LightGBM,trained,,2107,1.0,1685,422,label_T10_binary,models\baseline\lightgbm_tplus10_all_events_full_random.pkl
+T+10,all_events_full,time,time_split_adjusted_event_date,Logistic Regression,trained,,2107,1.0,1190,917,label_T10_binary,models\baseline\logistic_regression_tplus10_all_events_full_time.pkl
+T+10,all_events_full,time,time_split_adjusted_event_date,Random Forest,trained,,2107,1.0,1190,917,label_T10_binary,models\baseline\random_forest_tplus10_all_events_full_time.pkl
+T+10,all_events_full,time,time_split_adjusted_event_date,LightGBM,trained,,2107,1.0,1190,917,label_T10_binary,models\baseline\lightgbm_tplus10_all_events_full_time.pkl
+T+10,bearish_pretrend,random,stratified_random_80_20,Logistic Regression,trained,,325,0.15424774560987187,260,65,label_T10_binary,models\baseline\logistic_regression_tplus10_bearish_pretrend_random.pkl
+T+10,bearish_pretrend,random,stratified_random_80_20,Random Forest,trained,,325,0.15424774560987187,260,65,label_T10_binary,models\baseline\random_forest_tplus10_bearish_pretrend_random.pkl
+T+10,bearish_pretrend,random,stratified_random_80_20,LightGBM,trained,,325,0.15424774560987187,260,65,label_T10_binary,models\baseline\lightgbm_tplus10_bearish_pretrend_random.pkl
+T+10,bearish_pretrend,time,time_split_adjusted_event_date,Logistic Regression,trained,,325,0.15424774560987187,263,62,label_T10_binary,models\baseline\logistic_regression_tplus10_bearish_pretrend_time.pkl
+T+10,bearish_pretrend,time,time_split_adjusted_event_date,Random Forest,trained,,325,0.15424774560987187,263,62,label_T10_binary,models\baseline\random_forest_tplus10_bearish_pretrend_time.pkl
+T+10,bearish_pretrend,time,time_split_adjusted_event_date,LightGBM,trained,,325,0.15424774560987187,263,62,label_T10_binary,models\baseline\lightgbm_tplus10_bearish_pretrend_time.pkl
+T+10,cash_dividend,random,stratified_random_80_20,Logistic Regression,trained,,179,0.08495491219743712,143,36,label_T10_binary,models\baseline\logistic_regression_tplus10_cash_dividend_random.pkl
+T+10,cash_dividend,random,stratified_random_80_20,Random Forest,trained,,179,0.08495491219743712,143,36,label_T10_binary,models\baseline\random_forest_tplus10_cash_dividend_random.pkl
+T+10,cash_dividend,random,stratified_random_80_20,LightGBM,trained,,179,0.08495491219743712,143,36,label_T10_binary,models\baseline\lightgbm_tplus10_cash_dividend_random.pkl
+T+10,cash_dividend,time,time_split_adjusted_event_date,Logistic Regression,trained,,179,0.08495491219743712,77,102,label_T10_binary,models\baseline\logistic_regression_tplus10_cash_dividend_time.pkl
+T+10,cash_dividend,time,time_split_adjusted_event_date,Random Forest,trained,,179,0.08495491219743712,77,102,label_T10_binary,models\baseline\random_forest_tplus10_cash_dividend_time.pkl
+T+10,cash_dividend,time,time_split_adjusted_event_date,LightGBM,trained,,179,0.08495491219743712,77,102,label_T10_binary,models\baseline\lightgbm_tplus10_cash_dividend_time.pkl

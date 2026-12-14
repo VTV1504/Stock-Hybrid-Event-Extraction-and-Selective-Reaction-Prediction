@@ -1,0 +1,55 @@
+{
+  "events": [
+    {
+      "ticker": "TPBank",
+      "exchange": null,
+      "company_name": "TPBank",
+      "event_type": "mixed_dividend",
+      "event_description": "Thông qua phương án chi trả cổ tức tổng tỷ lệ 20%, trong đó chỉ 5% bằng tiền mặt và tới 15% bằng cổ phiếu.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": 5.0,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": 15.0,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.7
+    },
+    {
+      "ticker": "MSB",
+      "exchange": null,
+      "company_name": "MSB",
+      "event_type": "stock_dividend",
+      "event_description": "Được thông qua phương án phát hành cổ phiếu thưởng với tỷ lệ 20% từ nguồn vốn chủ sở hữu.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": 20.0,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.7
+    },
+    {
+      "ticker": "HDBank",
+      "exchange": null,
+      "company_name": "HDBank",
+      "event_type": "stock_dividend",
+      "event_description": "Được cổ đông thông qua phương án chia cổ tức bằng cổ phiếu với tỷ lệ dự kiến lên tới 30%.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": 30.0,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.7
+    }
+  ]
+}

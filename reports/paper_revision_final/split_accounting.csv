@@ -1,0 +1,17 @@
+horizon,partition,evidence_class,original,purged,embargoed,missing_outcome,final,event_min,event_max,outcome_max
+1,train,confirmatory_revision_v1,601,0,0,0,601,2020-12-30,2023-11-09,2023-11-23
+1,calibration_fit,confirmatory_revision_v1,27,5,0,0,22,2024-01-31,2024-05-23,2024-06-06
+1,calibration_policy,confirmatory_revision_v1,30,8,0,0,22,2024-07-04,2024-12-05,2024-12-19
+1,final_test,confirmatory_revision_v1,421,0,0,37,384,2025-01-09,2026-05-05,2026-05-19
+3,train,confirmatory_revision_v1,854,1,0,0,853,2020-12-30,2023-11-20,2023-12-04
+3,calibration_fit,confirmatory_revision_v1,75,14,4,0,57,2024-01-22,2024-06-03,2024-06-17
+3,calibration_policy,confirmatory_revision_v1,40,11,1,0,28,2024-07-04,2024-12-05,2024-12-19
+3,final_test,confirmatory_revision_v1,713,0,0,37,676,2025-01-07,2026-05-05,2026-05-19
+7,train,supplementary_posthoc_horizon_amendment,989,0,0,0,989,2020-12-30,2023-12-11,2023-12-25
+7,calibration_fit,supplementary_posthoc_horizon_amendment,83,12,0,0,71,2024-01-22,2024-06-03,2024-06-17
+7,calibration_policy,supplementary_posthoc_horizon_amendment,57,13,1,0,43,2024-07-04,2024-12-12,2024-12-26
+7,final_test,supplementary_posthoc_horizon_amendment,886,0,0,29,857,2025-01-07,2026-05-05,2026-05-19
+10,train,confirmatory_revision_v1,1045,1,0,0,1044,2020-12-30,2023-12-11,2023-12-25
+10,calibration_fit,confirmatory_revision_v1,87,14,0,0,73,2024-01-22,2024-06-03,2024-06-17
+10,calibration_policy,confirmatory_revision_v1,58,8,1,0,49,2024-07-04,2024-12-12,2024-12-26
+10,final_test,confirmatory_revision_v1,917,0,0,0,917,2025-01-09,2026-05-05,2026-05-19

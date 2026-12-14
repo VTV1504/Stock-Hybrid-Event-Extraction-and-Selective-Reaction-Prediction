@@ -1,0 +1,16 @@
+{
+  "events": [
+    {
+      "ticker": "MEF",
+      "exchange": null,
+      "company_name": "CTCP Meinfa",
+      "event_type": "cash_dividend",
+      "event_description": "Thông báo trả cổ tức tiền mặt 2025",
+      "announcement_date": "2025-05-22",
+      "payment_date": "2026-06-01",
+      "cash_dividend_rate": 0.60,
+      "cash_dividend_per_share": 6000,
+      "confidence": 1.0
+    }
+  ]
+}

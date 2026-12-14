@@ -1,0 +1,48 @@
+{
+  "events": [
+    {
+      "ticker": "NFC",
+      "exchange": null,
+      "company_name": "Công ty Cổ phần Phân lân Ninh Bình",
+      "event_type": "cash_dividend",
+      "event_description": "Chốt danh sách cổ đông để chi trả cổ tức năm 2025 bằng tiền mặt với tỷ lệ 50%, tương ứng mỗi cổ phiếu nhận 5.000 đồng.",
+      "announcement_date": "05-08-2025",
+      "payment_date": "18-05-2026",
+      "cash_dividend_per_share": 5000,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "PTG",
+      "exchange": null,
+      "company_name": "Công ty Cổ phần May Xuất khẩu Phan Thiết",
+      "event_type": "cash_dividend",
+      "event_description": "Chốt danh sách cổ đông để chi trả cổ tức năm 2025 bằng tiền mặt với tỷ lệ 50%, tương ứng mỗi cổ phiếu nhận 5.000 đồng.",
+      "announcement_date": "05-08-2025",
+      "payment_date": "11-06-2026",
+      "cash_dividend_per_share": 5000,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "GEX",
+      "exchange": null,
+      "company_name": "CTCP Tập đoàn GELEX",
+      "event_type": "mixed_dividend",
+      "event_description": "Chốt danh sách cổ đông để thực hiện quyền nhận cổ tức năm 2025 bằng cổ phiếu và nhận cổ phiếu thưởng. Phát hành cổ phiếu trả cổ tức với tỷ lệ 25% và cổ phiếu thưởng với tỷ lệ 20%.",
+      "announcement_date": "05-05-2025",
+      "record_date": "06-05-2025",
+      "rights_ratio": 45,
+      "confidence": 0.9
+    },
+    {
+      "ticker": "PDB",
+      "exchange": null,
+      "company_name": "CTCP Tập đoàn Đầu tư DIN Capital",
+      "event_type": "cash_dividend",
+      "event_description": "Chốt quyền trả cổ tức tiền mặt năm 2025. Tỷ lệ thực hiện 40%, tương đương 1 cp được nhận 4.000 đồng.",
+      "ex_right_date": "05-05-2025",
+      "payment_date": "20-05-2025",
+      "cash_dividend_per_share": 4000,
+      "confidence": 1.0
+    }
+  ]
+}

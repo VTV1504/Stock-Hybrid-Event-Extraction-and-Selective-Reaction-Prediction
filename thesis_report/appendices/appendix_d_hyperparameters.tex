@@ -1,0 +1,251 @@
+﻿\chapter{Model Hyperparameters and Training Details}\label{app:hyperparameters}
+
+\section{XGBoost Hyperparameter Configuration}
+
+\subsection{Primary Hyperparameters}
+
+\begin{table}[H]
+\centering
+\caption{XGBoost Hyperparameter Settings}
+\label{tab:xgb_hyperparams}
+\begin{tabular}{lll}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Rationale} \\
+\midrule
+\multicolumn{3}{c}{\textit{Tree Parameters}} \\
+\texttt{max\_depth} & 3 & Limit tree complexity on small event subsets \\
+\texttt{min\_child\_weight} & 1 & Allow nodes with single child (high regularization) \\
+\texttt{subsample} & 0.8 & Row sampling for variance reduction \\
+\texttt{colsample\_bytree} & 0.8 & Feature sampling for robustness \\
+\texttt{gamma} & 0 & No additional split complexity penalty \\
+\midrule
+\multicolumn{3}{c}{\textit{Boosting Parameters}} \\
+\texttt{learning\_rate} & 0.07 & Conservative shrinkage for tabular event subsets \\
+\texttt{n\_estimators} & 200 & Number of boosting rounds in the final matrix \\
+\texttt{early\_stopping\_rounds} & Not used & Final matrix trains fixed-size estimators \\
+\texttt{eval\_metric} & \texttt{logloss} & Training metric (binary cross-entropy) \\
+\midrule
+\multicolumn{3}{c}{\textit{Regularization}} \\
+\texttt{reg\_lambda} (L2) & 1.0 & Leaf weight regularization \\
+\texttt{reg\_alpha} (L1) & 0.0 & No L1 regularization \\
+\texttt{scale\_pos\_weight} & Not set & Class balance is monitored through stratified splits and metrics \\
+\midrule
+\multicolumn{3}{c}{\textit{Objective and Loss}} \\
+\texttt{objective} & \texttt{binary:logistic} & Binary classification \\
+\texttt{loss\_function} & Cross-entropy & Standard for classification \\
+\midrule
+\multicolumn{3}{c}{\textit{Data Handling}} \\
+\texttt{missing} & \texttt{nan} & Handle missing values (imputed pre-input) \\
+\texttt{seed} & 42 & Reproducibility \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Hyperparameter Justification}
+\textbf{Max Depth = 3:} Typical range for XGBoost is 3–8. Depth of 3 limits tree complexity and reduces the risk of overfitting on small event-specific subsets.
+\textbf{Subsample = Colsample = 0.8:} Standard values providing variance reduction without excessive bias; recommend 0.7–0.9 for most datasets.
+\textbf{Learning Rate = 0.07:} A lower learning rate is paired with 200 estimators to provide smoother boosting updates.
+\textbf{L2 Regularization = 1.0:} Moderate regularization on leaf weights. Larger values ($\geq 2$) introduce additional bias; smaller values ($< 0.5$) reduce regularization.
+\textbf{Early Stopping:} Early stopping is not used in the final experiment matrix so that all models are evaluated with fixed estimator sizes across subsets and horizons.
+\textbf{Scale Pos Weight:} This parameter is not explicitly set in the final XGBoost matrix; class balance is instead reported for every subset and split.
+
+
+\section{Walk-Forward Validation Configuration}
+
+\subsection{Time-Series Cross-Validation Protocol}
+
+\begin{table}[H]
+\centering
+\caption{Walk-Forward Validation Setup}
+\label{tab:walkforward_config}
+\begin{tabular}{lll}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Description} \\
+\midrule
+Validation method & Walk-forward & No look-ahead; train on past, test on future \\
+Temporal unit & Year (2020--2026) & Split by calendar year \\
+Training data & Pre-2025 & Events before 2025-01-01 \\
+Test data & 2025 onward & Events from 2025-01-01 onward \\
+Number of folds & Main split plus subset diagnostics & Pre-2025 vs. 2025 onward, with random split fallback \\
+Minimum training samples & Subset-dependent & Small subsets are reported with caution \\
+\midrule
+Validation metric & ROC-AUC & Threshold-independent discrimination \\
+Early stopping trigger & Not used & Fixed estimator sizes in final matrix \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Fold Details}
+
+\begin{table}[H]
+\centering
+\caption{Walk-Forward Folds and Sample Sizes}
+\label{tab:walkforward_folds}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Fold} & \textbf{Train Years} & \textbf{Test Year} & \textbf{Train Samples} & \textbf{Test Samples} \\
+\midrule
+Primary time split & 2020--2024 & 2025--2026 & Subset-dependent & Subset-dependent \\
+Random fallback & Stratified 80\% & Stratified 20\% & Subset-dependent & Subset-dependent \\
+\midrule
+Reported experiments & --- & --- & Subset-dependent & Subset-dependent \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The final evaluation uses the pre-2025 versus 2025-onward time split as the primary temporal validation design. Stratified random 80/20 splits are reported separately for small event-specific subsets where chronological splitting leaves too few observations or only one class in the test partition.
+
+\section{Baseline Models}
+
+For comparison, we also trained baseline models with different algorithms:
+
+\subsection{Logistic Regression}
+
+\begin{table}[H]
+\centering
+\caption{Logistic Regression Configuration}
+\label{tab:logistic_config}
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Solver & lbfgs (L-BFGS-B) \\
+Regularization & L2 (ridge), C=1.0 \\
+Class weight & Balanced \\
+Max iterations & 1000 \\
+Random state & 42 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Logistic regression provides a linear baseline for comparison with tree-based methods.
+
+\subsection{Random Forest}
+
+\begin{table}[H]
+\centering
+\caption{Random Forest Configuration}
+\label{tab:rf_config_appendix}
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Number of trees & 200 \\
+Max depth & 8 \\
+Min samples split & 2 \\
+Min samples leaf & 5 \\
+Max features & $\sqrt{p}$ \\
+Bootstrap & True \\
+Class weight & Balanced \\
+Random state & 42 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Random forest serves as an ensemble baseline comparable in capacity to XGBoost but without boosting's sequential correction mechanism.
+
+\subsection{LightGBM}
+
+\begin{table}[H]
+\centering
+\caption{LightGBM Configuration}
+\label{tab:lgbm_config_appendix}
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Number of leaves & 31 \\
+Max depth & -1 \\
+Min data in leaf & 5 \\
+Learning rate & 0.1 \\
+Number of estimators & 100 \\
+Feature fraction & 0.8 \\
+Bagging fraction & 0.8 \\
+Class weight & Balanced \\
+Random state & 42 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+LightGBM is included as a second gradient boosting baseline using histogram-based split construction and leaf-wise tree growth.
+
+\section{Feature Scaling and Encoding}
+
+\subsection{Preprocessing Pipeline}
+\textbf{Numerical Features:} Impute missing values using the training-set median. The final matrix does not apply standard scaling to tree-model inputs, and the same leakage-safe preprocessing structure is retained for the linear baseline for comparability.
+\textbf{Categorical Features:} One-hot encode categorical variables after imputing missing categories with the training-set mode.
+\textbf{Missing Values:} Impute before encoding using training-set medians for numerical variables and modes for categorical variables.
+\textbf{Feature Order:} Maintain consistent feature column ordering across training and test sets.
+
+
+\subsection{Train-Test Leakage Prevention}
+All preprocessing statistics ($\mu$, $\sigma$, median, mode) are computed on the training set only.
+Test set is transformed using training set statistics, not test set statistics.
+This procedure is strictly followed in walk-forward validation: each year's test set is transformed using only that year's training set statistics.
+
+
+\section{Hyperparameter Tuning History}
+
+Initial exploration tested alternative configurations:
+
+\begin{table}[H]
+\centering
+\caption{Hyperparameter Tuning Exploration}
+\label{tab:tuning_exploration}
+\begin{tabular}{llrr}
+\toprule
+\textbf{Config ID} & \textbf{Key Difference} & \textbf{Max Depth} & \textbf{Final Accuracy} \\
+\midrule
+Config A (final) & Conservative depth & 3 & Reported in Chapter 6 \\
+Config B & Deeper exploratory trees & 6 & Not selected \\
+Config C & Higher learning rate & 3 & Not selected \\
+Config D & Lower subsampling & 3 & Not selected \\
+Config E & Fixed estimator matrix & 3 & Adopted for final comparison \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The selected configuration (Config A) achieved the best overall performance on hold-out validation folds. No exhaustive hyperparameter search (grid/random search) was performed; configuration was selected based on domain knowledge and limited exploration.
+
+\section{Computational Requirements}
+
+\subsection{Training Time}
+
+\begin{table}[H]
+\centering
+\caption{Model Training Time}
+\label{tab:training_time}
+\begin{tabular}{ll}
+\toprule
+\textbf{Model} & \textbf{Training Time (CPU)} \\
+\midrule
+All-event XGBoost (single fold) & $\sim$2–5 seconds \\
+Event-specific models (per event, single fold) & $\sim$0.5–2 seconds \\
+Regime-specific models (single fold) & $\sim$1–3 seconds \\
+Full walk-forward (7 folds) & $\sim$60–90 seconds \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Training is computationally efficient due to modest dataset size and depth constraints.
+
+\subsection{Inference Time}
+
+\begin{table}[H]
+\centering
+\caption{Model Inference Time}
+\label{tab:inference_time}
+\begin{tabular}{ll}
+\toprule
+\textbf{Task} & \textbf{Time} \\
+\midrule
+Single sample prediction (trained model) & $\sim$1 ms \\
+Batch prediction (100 samples) & $\sim$10 ms \\
+Batch prediction (1,000 samples) & $\sim$50 ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Inference is extremely fast, suitable for real-time applications.
+
+

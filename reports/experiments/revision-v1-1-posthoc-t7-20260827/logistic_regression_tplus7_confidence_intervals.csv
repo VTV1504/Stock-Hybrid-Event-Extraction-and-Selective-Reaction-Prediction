@@ -1,0 +1,7 @@
+model,horizon,metric,bootstrap_n,estimate_mean,ci_lower_95,ci_upper_95,scope
+logistic_regression,7,accuracy,500,0.3535648204194375,0.24180113466280845,0.4691422585397093,all_final_test
+logistic_regression,7,balanced_accuracy,500,0.49308619963681366,0.46741738586770654,0.5148133632936839,all_final_test
+logistic_regression,7,f1,500,0.5066238337234367,0.37193374060150375,0.6304012417457733,all_final_test
+logistic_regression,7,pr_auc,500,0.3771634372065764,0.21420545154996035,0.5293944248531586,all_final_test
+logistic_regression,7,selective_accuracy,500,0.2763577079377434,0.15225694444444446,0.4239316239316237,selected_final_test
+logistic_regression,7,risk,500,0.7236422920622565,0.576068376068376,0.8477430555555555,selected_final_test

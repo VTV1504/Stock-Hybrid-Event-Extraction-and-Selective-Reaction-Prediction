@@ -1,0 +1,16 @@
+{
+  "events": [
+    {
+      "ticker": "TNG",
+      "exchange": "HNX",
+      "company_name": "Công ty Cổ phần Đầu tư và Thương mại TNG",
+      "event_type": "cash_dividend",
+      "event_description": "TNG chia cổ tức năm 2025 lần thứ 4 với tỷ lệ 5% bằng tiền mặt.",
+      "announcement_date": "2026-05-07",
+      "payment_date": "2026-05-22",
+      "cash_dividend_rate": 5.0,
+      "cash_dividend_per_share": 500,
+      "confidence": 1.0
+    }
+  ]
+}

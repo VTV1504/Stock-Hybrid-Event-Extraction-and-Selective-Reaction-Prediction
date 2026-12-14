@@ -1,0 +1,26 @@
+{
+  "events": [
+    {
+      "ticker": "FPTS",
+      "exchange": "HoSE",
+      "company_name": "CTCP Chứng khoán FPT",
+      "event_type": "cash_dividend",
+      "event_description": "Chi trả cổ tức năm 2025 bằng tiền mặt",
+      "announcement_date": "22/5/2026",
+      "payment_date": "11/6/2026",
+      "cash_dividend_rate": 0.05,
+      "cash_dividend_per_share": 500,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "FPTS",
+      "exchange": "HoSE",
+      "company_name": "CTCP Chứng khoán FPT",
+      "event_type": "stock_dividend",
+      "event_description": "Phát hành cổ phiếu thưởng",
+      "announcement_date": "22/5/2026",
+      "rights_ratio": 10,
+      "confidence": 1.0
+    }
+  ]
+}

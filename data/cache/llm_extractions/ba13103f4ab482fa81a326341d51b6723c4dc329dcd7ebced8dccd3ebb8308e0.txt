@@ -1,0 +1,20 @@
+{
+  "events": [
+    {
+      "ticker": "DVP",
+      "exchange": "HOSE",
+      "company_name": "CTCP Đầu tư và Phát triển Cảng Đình Vũ",
+      "event_type": "cash_dividend",
+      "event_description": "Chi trả cổ tức đợt 1 năm 2025 bằng tiền mặt với tỷ lệ 50% (5.000 đồng/cp).",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": "2026-06-29",
+      "cash_dividend_per_share": 5000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

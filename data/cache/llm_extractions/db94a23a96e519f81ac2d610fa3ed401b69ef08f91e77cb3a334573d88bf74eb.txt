@@ -1,0 +1,20 @@
+{
+  "events": [
+    {
+      "ticker": "CCV",
+      "exchange": null,
+      "company_name": "CTCP Tư vấn Xây dựng Công nghiệp và Đô thị Việt Nam",
+      "event_type": "cash_dividend",
+      "event_description": "Chốt quyền chia cổ tức năm 2025 bằng tiền mặt",
+      "announcement_date": "2025-05-25",
+      "record_date": "2025-05-25",
+      "payment_date": "2025-06-09",
+      "cash_dividend_rate": 63.16,
+      "cash_dividend_per_share": 6.316,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

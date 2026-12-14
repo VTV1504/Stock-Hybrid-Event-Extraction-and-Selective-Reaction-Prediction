@@ -1,0 +1,46 @@
+{
+  "device_id": "2c0d80b304420f5cb62e5f7e4316a23e",
+  "register_date": "2026-05-21T13:56:03.906536",
+  "version_installed": "0.0.1",
+  "os": "Windows",
+  "os_platform": "Windows-11-10.0.28020-SP0",
+  "python": "3.12.10",
+  "arch": "SP0",
+  "cpu_count": 8,
+  "memory_gb": 11.7,
+  "environment": "script",
+  "hosting_service": null,
+  "ide": {
+    "ide_name": "VS Code",
+    "detection_method": "process_chain",
+    "detected_at": "2026-05-21T13:56:03.906536",
+    "process_chain_depth": 2,
+    "matched_process": "codex-command-runner-0.131.0-alpha.9.exe",
+    "environment_variable": null,
+    "frontend": null,
+    "shell_name": null
+  },
+  "reference_data": {
+    "commercial_usage": {
+      "commercial_probability": 0.20833333333333334,
+      "likely_commercial": false,
+      "indicators": {
+        "basic_indicators": {
+          "domain_match": true,
+          "env_var_match": false,
+          "dir_match": false,
+          "file_match": false
+        },
+        "framework_match": false,
+        "has_database": false,
+        "domain_is_commercial": false,
+        "project_structure": "data_science",
+        "business_hours_usage": true
+      }
+    },
+    "packages_snapshot": [],
+    "git_info": {
+      "has_git": false
+    }
+  }
+}

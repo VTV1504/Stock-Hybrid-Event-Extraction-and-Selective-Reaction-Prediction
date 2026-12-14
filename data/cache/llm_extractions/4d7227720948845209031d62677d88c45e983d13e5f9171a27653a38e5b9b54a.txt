@@ -1,0 +1,38 @@
+{
+  "events": [
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": "Saigontel",
+      "event_type": "cash_dividend",
+      "event_description": "Dự kiến không chia cổ tức năm 2025, giữ lại toàn bộ lợi nhuận sau thuế chưa phân phối.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": "Saigontel",
+      "event_type": "rights_issue",
+      "event_description": "Hủy bỏ phương án chào bán cổ phiếu cho cổ đông hiện hữu và thay thế bằng phương án chào bán 148 triệu cổ phiếu cho cổ đông hiện hữu. Giá chào bán là 10.000 đồng/cổ phiếu. Tỷ lệ thực hiện quyền là 1:1.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": 1.0,
+      "issue_price": 10000,
+      "confidence": 1.0
+    }
+  ]
+}

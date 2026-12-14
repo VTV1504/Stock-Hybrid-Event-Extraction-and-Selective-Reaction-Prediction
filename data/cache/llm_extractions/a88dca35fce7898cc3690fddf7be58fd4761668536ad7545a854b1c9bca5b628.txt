@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "CPH",
+      "exchange": null,
+      "company_name": "CTCP Phục vụ Mai táng Hải Phòng",
+      "event_type": "cash_dividend",
+      "event_description": "Công bố ngày giao dịch không hưởng quyền trả cổ tức 2025 bằng tiền.",
+      "announcement_date": null,
+      "ex_right_date": "2025-05-12",
+      "record_date": "2026-05-13",
+      "payment_date": null,
+      "cash_dividend_rate": 0.2022,
+      "cash_dividend_per_share": 2.022,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "KHD",
+      "exchange": null,
+      "company_name": "CTCP Khai thác, Chế biến khoáng sản Hải Dương",
+      "event_type": "cash_dividend",
+      "event_description": "Chốt danh sách cổ đông nhận cổ tức 25% bằng tiền mặt",
+      "announcement_date": null,
+      "ex_right_date": "05-08-2026",
+      "record_date": "05-11-2026",
+      "payment_date": "05-28-2026",
+      "cash_dividend_rate": 0.25,
+      "cash_dividend_per_share": 2500,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

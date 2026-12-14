@@ -1,0 +1,19 @@
+{
+  "events": [
+    {
+      "ticker": "CCV",
+      "exchange": null,
+      "company_name": "Công ty CP Tư vấn Xây dựng Công nghiệp và Đô thị Việt Nam",
+      "event_type": "cash_dividend",
+      "event_description": "Công bố cổ tức tiền mặt năm 2025",
+      "announcement_date": "05-25",
+      "payment_date": "06-09",
+      "cash_dividend_rate": 63.16,
+      "cash_dividend_per_share": 6.316,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

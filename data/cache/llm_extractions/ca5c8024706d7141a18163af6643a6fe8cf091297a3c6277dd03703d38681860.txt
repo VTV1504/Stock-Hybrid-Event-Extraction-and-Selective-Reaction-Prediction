@@ -1,0 +1,34 @@
+{
+  "events": [
+    {
+      "ticker": "TAL",
+      "exchange": "HoSE",
+      "company_name": "CTCP Đầu tư Bất động sản Taseco (Taseco Land)",
+      "event_type": "cash_dividend",
+      "event_description": "Chi trả cổ tức năm 2025 bằng tiền mặt",
+      "announcement_date": "2026-05-28",
+      "payment_date": "2026-06-15",
+      "cash_dividend_rate": 0.05,
+      "cash_dividend_per_share": 500,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "TAL",
+      "exchange": "HoSE",
+      "company_name": "CTCP Đầu tư Bất động sản Taseco (Taseco Land)",
+      "event_type": "stock_dividend",
+      "event_description": "Phát hành cổ phiếu thưởng (cổ tức bằng cổ phiếu) theo tỷ lệ 10:1",
+      "announcement_date": "2026-05-28",
+      "confidence": 1.0
+    },
+    {
+      "ticker": "TAL",
+      "exchange": "HoSE",
+      "company_name": "CTCP Đầu tư Bất động sản Taseco (Taseco Land)",
+      "event_type": "rights_issue",
+      "event_description": "Phát hành cổ phiếu tăng vốn từ nguồn vốn chủ sở hữu theo tỷ lệ 10:3",
+      "announcement_date": "2026-05-28",
+      "confidence": 1.0
+    }
+  ]
+}

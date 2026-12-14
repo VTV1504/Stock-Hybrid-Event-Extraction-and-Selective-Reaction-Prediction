@@ -1,0 +1,14 @@
+{
+  "events": [
+    {
+      "ticker": "HSG",
+      "exchange": "HoSE",
+      "company_name": "Tập đoàn Hoa Sen (Hoa Sen Group)",
+      "event_type": "stock_dividend",
+      "event_description": "Hoàn tất phân phối gần 186,3 triệu cổ phiếu trả cổ tức cho cổ đông.",
+      "announcement_date": "05-05",
+      "rights_ratio": "100:30",
+      "confidence": 1.0
+    }
+  ]
+}

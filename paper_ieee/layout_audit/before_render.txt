@@ -1,0 +1,5 @@
+log4cxx: setFile(C:\Users\Admin\AppData\Local\MiKTeX\miktex\log/pdftoppm.log,true) call failed.
+log4cxx: IO Exception : status code = 720005(Access is denied.  )
+
+
+MiKTeX requires Windows 10 (or greater): https://miktex.org/announcement/legacy-windows-deprecation

@@ -1,0 +1,79 @@
+```json
+[
+  {
+    "ticker": "MC",
+    "dividend_type": "cash",
+    "amount": 0,
+    "record_date": null,
+    "payment_date": null,
+    "ex_dividend_date": null,
+    "amount_per_share": 0,
+    "currency": "VND",
+    "dividend_date": null,
+    "ex_dividend_date": null,
+    "payment_date": null,
+    "amount": 0,
+    "currency": "VND"
+  },
+  {
+    "ticker": "MC",
+    "dividend_type": "cash",
+    "amount": 0,
+    "record_date": null,
+    "payment_date": null,
+    "ex_dividend_date": null,
+    "amount_per_share": 0,
+    "currency": "VND",
+    "dividend_date": null,
+    "ex_dividend_date": null,
+    "payment_date": null,
+    "amount": 0,
+    "currency": "VND"
+  },
+  {
+    "ticker": "MC",
+    "dividend_type": "cash",
+    "amount": 0,
+    "record_date": null,
+    "payment_date": null,
+    "ex_dividend_date": null,
+    "amount_per_share": 0,
+    "currency": "VND",
+    "dividend_date": null,
+    "ex_dividend_date": null,
+    "payment_date": null,
+    "amount": 0,
+    "currency": "VND"
+  },
+  {
+    "ticker": "MC",
+    "dividend_type": "cash",
+    "amount": 0,
+    "record_date": null,
+    "payment_date": null,
+    "ex_dividend_date": null,
+    "amount_per_share": 0,
+    "currency": "VND",
+    "dividend_date": null,
+    "ex_dividend_date": null,
+    "payment_date": null,
+    "amount": 0,
+    "currency": "VND"
+  },
+  {
+    "ticker": "MC",
+    "dividend_type": "cash",
+    "amount": 0,
+    "record_date": null,
+    "payment_date": null,
+    "ex_dividend_date": null,
+    "amount_per_share": 0,
+    "currency": "VND",
+    "dividend_date": null,
+    "ex_dividend_date": null,
+    "payment_date": null,
+    "amount": 0,
+    "currency": "VND"
+  }
+]
+```

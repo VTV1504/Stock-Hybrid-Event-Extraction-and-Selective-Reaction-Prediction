@@ -1,0 +1,25 @@
+{
+  "events": [
+    {
+      "ticker": "VHM",
+      "exchange": null,
+      "company_name": "CTCP Vinhomes",
+      "event_type": "cash_dividend",
+      "event_description": "Thông qua kế hoạch chi trả cổ tức tiền mặt 60% vốn điều lệ.",
+      "announcement_date": "2026-04-21",
+      "cash_dividend_per_share": 6000,
+      "cash_dividend_rate": 0.6,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "VHM",
+      "exchange": null,
+      "company_name": "CTCP Vinhomes",
+      "event_type": "stock_dividend",
+      "event_description": "Thông qua kế hoạch cổ tức bằng cổ phiếu với tỷ lệ 100%.",
+      "announcement_date": "2026-04-21",
+      "rights_ratio": 1.0,
+      "confidence": 1.0
+    }
+  ]
+}

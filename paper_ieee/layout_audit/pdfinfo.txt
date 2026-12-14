@@ -1,0 +1,25 @@
+Title:           Hybrid Financial Event Extraction and Out-of-Time Prediction of Corporate-Action Price Reactions in Vietnam
+Author:          Dung T. Cao and Vinh T. Vo
+Creator:         TeX
+Producer:        MiKTeX pdfTeX-1.40.25
+CreationDate:    Mon Nov 23 17:43:52 2026 SE Asia Standard Time
+ModDate:         Mon Nov 23 17:43:52 2026 SE Asia Standard Time
+Custom Metadata: yes
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           6
+Encrypted:       no
+Page size:       595.276 x 841.89 pts (A4)
+Page rot:        0
+File size:       230553 bytes
+Optimized:       no
+PDF version:     1.6
+log4cxx: setFile(C:\Users\Admin\AppData\Local\MiKTeX\miktex\log/pdfinfo.log,true) call failed.
+log4cxx: IO Exception : status code = 720005(Access is denied.  )
+
+
+MiKTeX requires Windows 10 (or greater): https://miktex.org/announcement/legacy-windows-deprecation

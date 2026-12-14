@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "SSB",
+      "exchange": null,
+      "company_name": "SeABank",
+      "event_type": "stock_dividend",
+      "event_description": "Phát hành 583,8 triệu cổ phiếu để trả cổ tức với tỷ lệ 20,5%.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": 20.5,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": 20.5,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

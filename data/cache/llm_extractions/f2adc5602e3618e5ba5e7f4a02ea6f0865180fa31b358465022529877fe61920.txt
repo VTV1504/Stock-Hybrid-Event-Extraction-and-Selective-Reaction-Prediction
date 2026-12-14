@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "NHT",
+      "exchange": null,
+      "company_name": "Nhà sản xuất đồ chơi gỗ Nam Hoa",
+      "event_type": "cash_dividend",
+      "event_description": "Trả cổ tức tiền mặt 30% sau tái cấu trúc.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": "2026-05-25",
+      "payment_date": "2026-06-11",
+      "cash_dividend_rate": 0.30,
+      "cash_dividend_per_share": 3000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

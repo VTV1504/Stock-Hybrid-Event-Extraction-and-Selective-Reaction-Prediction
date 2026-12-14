@@ -1,0 +1,19 @@
+{
+  "analysis_status": "retrospective_rule_only_replay_not_matched_ablation",
+  "articles": 1596,
+  "article_errors": 0,
+  "price_ticker_universe": 219,
+  "events": 6548,
+  "validation_status": {
+    "warning": 4232,
+    "valid": 2289,
+    "invalid": 27
+  },
+  "parseable_ex_right_date": 2648,
+  "parse_rate": 0.4043982895540623,
+  "window_rows": 2543,
+  "extraction_seconds": 10.792271300000039,
+  "window_seconds": 1.6340910999999778,
+  "llm_calls": 0,
+  "separate_conservative_recovery_applied": false
+}

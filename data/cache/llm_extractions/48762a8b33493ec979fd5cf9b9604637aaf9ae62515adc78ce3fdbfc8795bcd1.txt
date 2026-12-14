@@ -1,0 +1,14 @@
+{
+  "events": [
+    {
+      "ticker": "PVT",
+      "exchange": "HoSE",
+      "company_name": "Tổng Công ty Cổ phần Vận tải Dầu khí",
+      "event_type": "rights_issue",
+      "event_description": "Phát hành cổ phiếu trả cổ tức cho cổ đông với tỷ lệ thực hiện quyền 100:10.",
+      "announcement_date": "2026-04-21",
+      "rights_ratio": "100:10",
+      "confidence": 1.0
+    }
+  ]
+}

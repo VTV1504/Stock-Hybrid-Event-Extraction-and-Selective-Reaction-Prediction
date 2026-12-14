@@ -1,0 +1,195 @@
+
+\chapter{Results and Discussion}
+
+\section{Overview of the Final Experiment Matrix}
+
+This chapter reports the final model comparison after completing the full horizon--subset--split experiment matrix. The experiments evaluate Logistic Regression, Random Forest, LightGBM, and XGBoost across four post-event horizons, namely T+1, T+3, T+7, and T+10. All horizons are anchored at the validated and trading-day-adjusted ex-right date. The evaluated event groups are the pooled all-event dataset, cash dividends, rights issues, mixed events under bearish pretrend, and all bearish-pretrend events. Each group is evaluated under both a chronological time split and a stratified random 80/20 split. The completed matrix contains 160 model runs, corresponding to four horizons, five event groups, two split strategies, and four models. All 160 runs completed successfully.
+
+The time split uses events before 2025 as training data and events from 2025 onward as test data. This split is the primary evidence for temporal generalization because it approximates the deployment setting in which the model is trained on historical data and applied to future events. The random split preserves class balance but mixes years between the training and test sets; it is therefore used as a diagnostic of feature-space separability and high-signal-zone discovery, not as the main estimate of future-period performance. All reported rows use the same leakage-safe feature filtering procedure and exclude future close prices, post-event returns, abnormal returns, and label variables from model input.
+
+\section{All-Event Pooled Results}
+
+The all-event pooled experiments provide the most conservative benchmark because they combine heterogeneous event types and market contexts. Table~\ref{tab:all_event_time_matrix} reports the all-event time-split results. The best all-event time-split accuracy is 64.1\% at T+1 with LightGBM, while T+3 reaches 62.7\% with Random Forest. Medium-term pooled prediction remains weaker: LightGBM reaches 47.7\% at T+7 and 52.1\% at T+10, while XGBoost has the strongest T+10 ROC-AUC at 60.8\%. These results confirm that pooled corporate-action prediction is noisy when evaluated out of time.
+
+\begin{table}[H]
+\centering
+\caption{All-Event Time-Split Results Across Horizons}
+\label{tab:all_event_time_matrix}
+\small
+\begin{tabular}{llrrrrrr}
+\toprule
+\textbf{Horizon} & \textbf{Model} & \textbf{Test} & \textbf{Thr.} & \textbf{Acc.} & \textbf{Prec.} & \textbf{F1} & \textbf{ROC-AUC} \\
+\midrule
+T+1 & Logistic Regression & 421 & 0.42 & 61.5\% & 52.7\% & 64.0\% & 70.9\% \\
+T+1 & Random Forest & 421 & 0.40 & 58.2\% & 50.2\% & 63.2\% & 68.4\% \\
+T+1 & LightGBM & 421 & 0.18 & 64.1\% & 55.3\% & 64.3\% & 66.9\% \\
+T+1 & XGBoost & 421 & 0.10 & 50.8\% & 46.0\% & 62.4\% & 63.3\% \\
+T+3 & Logistic Regression & 713 & 0.38 & 58.6\% & 49.9\% & 64.6\% & 73.3\% \\
+T+3 & Random Forest & 713 & 0.40 & 62.7\% & 53.1\% & 64.2\% & 67.0\% \\
+T+3 & LightGBM & 713 & 0.16 & 53.4\% & 44.3\% & 47.3\% & 56.3\% \\
+T+3 & XGBoost & 713 & 0.10 & 55.0\% & 47.7\% & 63.1\% & 60.4\% \\
+T+7 & Logistic Regression & 886 & 0.50 & 43.9\% & 37.4\% & 53.1\% & 54.3\% \\
+T+7 & Random Forest & 886 & 0.28 & 40.2\% & 36.5\% & 53.3\% & 54.1\% \\
+T+7 & LightGBM & 886 & 0.10 & 47.7\% & 36.7\% & 48.2\% & 58.2\% \\
+T+7 & XGBoost & 886 & 0.10 & 43.0\% & 37.1\% & 53.0\% & 56.5\% \\
+T+10 & Logistic Regression & 917 & 0.32 & 36.2\% & 36.2\% & 52.9\% & 46.1\% \\
+T+10 & Random Forest & 917 & 0.38 & 45.3\% & 39.4\% & 55.4\% & 56.5\% \\
+T+10 & LightGBM & 917 & 0.10 & 52.1\% & 40.8\% & 51.4\% & 56.8\% \\
+T+10 & XGBoost & 917 & 0.24 & 50.9\% & 41.8\% & 56.6\% & 60.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:all_event_random_matrix} reports the corresponding random-split all-event results. Random splits produce much higher accuracy and ROC-AUC, particularly for LightGBM and XGBoost. This gap is informative but should not be overinterpreted: when years are mixed between training and test partitions, issuer-specific patterns, repeated event templates, and market-regime overlap can make the classification task easier than realistic future-period prediction. The random-split all-event rows therefore demonstrate separability in the available sample, whereas the time-split rows remain the primary basis for out-of-time claims.
+
+\begin{table}[H]
+\centering
+\caption{All-Event Stratified Random-Split Results Across Horizons}
+\label{tab:all_event_random_matrix}
+\small
+\begin{tabular}{llrrrrrr}
+\toprule
+\textbf{Horizon} & \textbf{Model} & \textbf{Test} & \textbf{Thr.} & \textbf{Acc.} & \textbf{Prec.} & \textbf{F1} & \textbf{ROC-AUC} \\
+\midrule
+T+1 & Logistic Regression & 216 & 0.40 & 54.6\% & 47.2\% & 60.8\% & 65.7\% \\
+T+1 & Random Forest & 216 & 0.48 & 82.4\% & 75.8\% & 79.8\% & 90.5\% \\
+T+1 & LightGBM & 216 & 0.58 & 94.0\% & 96.3\% & 92.4\% & 97.7\% \\
+T+1 & XGBoost & 216 & 0.42 & 89.8\% & 87.6\% & 87.6\% & 94.6\% \\
+T+3 & Logistic Regression & 337 & 0.34 & 49.3\% & 41.4\% & 57.6\% & 64.1\% \\
+T+3 & Random Forest & 337 & 0.56 & 84.9\% & 78.6\% & 79.5\% & 92.4\% \\
+T+3 & LightGBM & 337 & 0.52 & 96.4\% & 98.3\% & 95.0\% & 99.3\% \\
+T+3 & XGBoost & 337 & 0.42 & 93.2\% & 91.7\% & 90.5\% & 96.7\% \\
+T+7 & Logistic Regression & 403 & 0.10 & 33.0\% & 32.7\% & 49.2\% & 50.5\% \\
+T+7 & Random Forest & 403 & 0.56 & 87.8\% & 91.8\% & 78.6\% & 91.0\% \\
+T+7 & LightGBM & 403 & 0.64 & 96.5\% & 98.3\% & 94.4\% & 99.0\% \\
+T+7 & XGBoost & 403 & 0.40 & 89.6\% & 86.2\% & 83.5\% & 95.1\% \\
+T+10 & Logistic Regression & 422 & 0.44 & 39.1\% & 35.1\% & 51.4\% & 59.5\% \\
+T+10 & Random Forest & 422 & 0.52 & 84.1\% & 79.5\% & 75.1\% & 89.5\% \\
+T+10 & LightGBM & 422 & 0.54 & 94.1\% & 92.1\% & 91.1\% & 98.4\% \\
+T+10 & XGBoost & 422 & 0.34 & 87.7\% & 80.4\% & 82.1\% & 92.4\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Best Models by Horizon, Event Group, and Split}
+
+Table~\ref{tab:best_time_matrix} summarizes the best model in each horizon--event-group cell under the time split. These rows are the most relevant for conclusions about temporal generalization. The results show that no single model dominates across event groups or horizons. At T+1, LightGBM leads the pooled all-event task, Logistic Regression leads the rights issue and mixed-event bearish-pretrend groups, and XGBoost leads the cash dividend and bearish-pretrend groups. At T+3, Random Forest leads the pooled task, Logistic Regression leads several time-split subsets, and XGBoost is strongest for cash dividends. At T+7 and T+10, several subset-level time-split results exceed the pooled benchmark, most notably T+7 rights issues with XGBoost at 75.3\% and T+10 mixed-event bearish-pretrend with XGBoost at 87.0\%.
+
+\begin{table}[H]
+\centering
+\caption{Best Time-Split Model by Horizon and Event Group}
+\label{tab:best_time_matrix}
+\scriptsize
+\begin{tabular}{lllrrrrr}
+\toprule
+\textbf{Horizon} & \textbf{Subset} & \textbf{Model} & \textbf{Test} & \textbf{Thr.} & \textbf{Acc.} & \textbf{F1} & \textbf{ROC-AUC} \\
+\midrule
+T+1 & all\_events\_full & LightGBM & 421 & 0.18 & 64.1\% & 64.3\% & 66.9\% \\
+T+1 & cash\_dividend & XGBoost & 62 & 0.12 & 72.6\% & 19.0\% & 48.0\% \\
+T+1 & rights\_issue & Logistic Regression & 64 & 0.10 & 70.3\% & 77.6\% & 70.0\% \\
+T+1 & mixed\_event\_bearish\_pretrend & Logistic Regression & 36 & 0.52 & 77.8\% & 73.3\% & 77.4\% \\
+T+1 & bearish\_pretrend & XGBoost & 49 & 0.76 & 75.5\% & 60.0\% & 71.0\% \\
+T+3 & all\_events\_full & Random Forest & 713 & 0.40 & 62.7\% & 64.2\% & 67.0\% \\
+T+3 & cash\_dividend & XGBoost & 75 & 0.66 & 66.7\% & 7.4\% & 16.7\% \\
+T+3 & rights\_issue & Logistic Regression & 86 & 0.10 & 60.5\% & 65.3\% & 62.2\% \\
+T+3 & mixed\_event\_bearish\_pretrend & Logistic Regression & 35 & 0.30 & 62.9\% & 64.9\% & 52.9\% \\
+T+3 & bearish\_pretrend & Logistic Regression & 47 & 0.40 & 63.8\% & 65.3\% & 61.5\% \\
+T+7 & all\_events\_full & LightGBM & 886 & 0.10 & 47.7\% & 48.2\% & 58.2\% \\
+T+7 & cash\_dividend & LightGBM & 103 & 0.18 & 59.2\% & 8.7\% & 41.9\% \\
+T+7 & rights\_issue & XGBoost & 97 & 0.32 & 75.3\% & 71.4\% & 68.3\% \\
+T+7 & mixed\_event\_bearish\_pretrend & Logistic Regression & 37 & 0.46 & 67.6\% & 62.5\% & 68.9\% \\
+T+7 & bearish\_pretrend & Logistic Regression & 49 & 0.18 & 53.1\% & 62.3\% & 47.4\% \\
+T+10 & all\_events\_full & LightGBM & 917 & 0.10 & 52.1\% & 51.4\% & 56.8\% \\
+T+10 & cash\_dividend & LightGBM & 102 & 0.14 & 60.8\% & 20.0\% & 36.7\% \\
+T+10 & rights\_issue & XGBoost & 95 & 0.60 & 72.6\% & 69.0\% & 64.5\% \\
+T+10 & mixed\_event\_bearish\_pretrend & XGBoost & 46 & 0.86 & 87.0\% & 40.0\% & 52.6\% \\
+T+10 & bearish\_pretrend & Random Forest & 62 & 0.56 & 67.7\% & 37.5\% & 54.2\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:best_random_matrix} summarizes the best random-split model in each cell. These results are substantially higher and reveal candidate high-signal zones. The strongest random-split rows include cash dividend at T+3 with Random Forest at 100\% accuracy on 27 test observations, mixed-event bearish-pretrend at T+1 with LightGBM at 97.2\%, rights issue at T+3 with XGBoost at 96.4\%, and rights issue at T+7 with XGBoost at 93.9\%. Because these experiments use random splits and small test sets, they should be interpreted as exploratory evidence of concentrated signal rather than deployable accuracy.
+
+\begin{table}[H]
+\centering
+\caption{Best Stratified Random-Split Model by Horizon and Event Group}
+\label{tab:best_random_matrix}
+\scriptsize
+\begin{tabular}{lllrrrrr}
+\toprule
+\textbf{Horizon} & \textbf{Subset} & \textbf{Model} & \textbf{Test} & \textbf{Thr.} & \textbf{Acc.} & \textbf{F1} & \textbf{ROC-AUC} \\
+\midrule
+T+1 & all\_events\_full & LightGBM & 216 & 0.58 & 94.0\% & 92.4\% & 97.7\% \\
+T+1 & cash\_dividend & Random Forest & 22 & 0.42 & 81.8\% & 60.0\% & 78.8\% \\
+T+1 & rights\_issue & LightGBM & 24 & 0.88 & 95.8\% & 96.0\% & 97.9\% \\
+T+1 & mixed\_event\_bearish\_pretrend & LightGBM & 36 & 0.68 & 97.2\% & 97.0\% & 98.8\% \\
+T+1 & bearish\_pretrend & LightGBM & 46 & 0.44 & 93.5\% & 92.7\% & 98.3\% \\
+T+3 & all\_events\_full & LightGBM & 337 & 0.52 & 96.4\% & 95.0\% & 99.3\% \\
+T+3 & cash\_dividend & Random Forest & 27 & 0.42 & 100.0\% & 100.0\% & 100.0\% \\
+T+3 & rights\_issue & XGBoost & 28 & 0.10 & 96.4\% & 96.0\% & 99.0\% \\
+T+3 & mixed\_event\_bearish\_pretrend & XGBoost & 45 & 0.24 & 84.4\% & 84.4\% & 90.3\% \\
+T+3 & bearish\_pretrend & XGBoost & 54 & 0.74 & 88.9\% & 87.0\% & 94.5\% \\
+T+7 & all\_events\_full & LightGBM & 403 & 0.64 & 96.5\% & 94.4\% & 99.0\% \\
+T+7 & cash\_dividend & XGBoost & 36 & 0.34 & 83.3\% & 70.0\% & 79.6\% \\
+T+7 & rights\_issue & XGBoost & 33 & 0.10 & 93.9\% & 93.3\% & 98.9\% \\
+T+7 & mixed\_event\_bearish\_pretrend & LightGBM & 52 & 0.38 & 94.2\% & 93.6\% & 98.3\% \\
+T+7 & bearish\_pretrend & XGBoost & 61 & 0.24 & 88.5\% & 85.7\% & 90.7\% \\
+T+10 & all\_events\_full & LightGBM & 422 & 0.54 & 94.1\% & 91.1\% & 98.4\% \\
+T+10 & cash\_dividend & LightGBM & 36 & 0.10 & 86.1\% & 73.7\% & 85.4\% \\
+T+10 & rights\_issue & XGBoost & 34 & 0.12 & 91.2\% & 89.7\% & 93.0\% \\
+T+10 & mixed\_event\_bearish\_pretrend & XGBoost & 55 & 0.16 & 87.3\% & 85.7\% & 94.6\% \\
+T+10 & bearish\_pretrend & LightGBM & 65 & 0.20 & 83.1\% & 78.4\% & 92.7\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{High-Signal Random-Split Zones}
+
+Table~\ref{tab:strong_random_zones} lists the strongest random-split subset signals. These rows are important for high-signal-zone discovery because they show that certain event-market regimes are highly separable in the feature space. However, they should not be presented as out-of-time generalization results. The cash-dividend T+3 Random Forest result, for example, is perfect on the random split but has only 27 test observations. Similarly, the rights-issue and mixed-event bearish-pretrend rows have strong accuracy and ROC-AUC but require future-period validation with locked thresholds before deployment claims can be made.
+
+\begin{table}[H]
+\centering
+\caption{Strongest Random-Split Subset Signals}
+\label{tab:strong_random_zones}
+\small
+\begin{tabular}{lllrrrr}
+\toprule
+\textbf{Horizon} & \textbf{Subset} & \textbf{Model} & \textbf{Test} & \textbf{Acc.} & \textbf{F1} & \textbf{ROC-AUC} \\
+\midrule
+T+3 & cash\_dividend & Random Forest & 27 & 100.0\% & 100.0\% & 100.0\% \\
+T+1 & mixed\_event\_bearish\_pretrend & LightGBM & 36 & 97.2\% & 97.0\% & 98.8\% \\
+T+3 & rights\_issue & XGBoost & 28 & 96.4\% & 96.0\% & 99.0\% \\
+T+1 & rights\_issue & LightGBM & 24 & 95.8\% & 96.0\% & 97.9\% \\
+T+7 & mixed\_event\_bearish\_pretrend & LightGBM & 52 & 94.2\% & 93.6\% & 98.3\% \\
+T+7 & rights\_issue & XGBoost & 33 & 93.9\% & 93.3\% & 98.9\% \\
+T+1 & bearish\_pretrend & LightGBM & 46 & 93.5\% & 92.7\% & 98.3\% \\
+T+10 & rights\_issue & XGBoost & 34 & 91.2\% & 89.7\% & 93.0\% \\
+T+3 & bearish\_pretrend & XGBoost & 54 & 88.9\% & 87.0\% & 94.5\% \\
+T+7 & bearish\_pretrend & XGBoost & 61 & 88.5\% & 85.7\% & 90.7\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Short-Term Results: T+1 and T+3}
+
+The short-term horizons show the clearest distinction between time-split generalization and random-split separability. Under the time split, all-event accuracy remains in the low-to-mid 60\% range. LightGBM is best at T+1 with 64.1\% accuracy, while Random Forest is best at T+3 with 62.7\% accuracy. Logistic Regression remains competitive because some short-term abnormal-return relationships appear approximately linear after feature engineering. XGBoost does not dominate the all-event pooled task, which reinforces the thesis claim that no single model is universally optimal across all corporate-action events.
+
+At the subset level, random-split short-term results are much stronger. Rights issue and mixed-event bearish-pretrend groups show especially high separability. For T+3, XGBoost reaches 96.4\% on rights issues and 88.9\% on bearish-pretrend events under random split, while Random Forest reaches 100\% on cash dividends. These values should be treated as high-signal discovery results. The time-split equivalents are generally lower, indicating that some of the apparent signal depends on temporal overlap and sample-specific regularities.
+
+\section{Medium-Term Results: T+7 and T+10}
+
+Medium-term pooled prediction remains difficult. At T+7, the best all-event time-split accuracy is 47.7\% with LightGBM, while XGBoost provides the strongest all-event ROC-AUC among medium-term models. At T+10, LightGBM reaches 52.1\% all-event accuracy and XGBoost reaches 60.8\% ROC-AUC. These metrics indicate that pooled medium-term prediction contains weak ranking signal but limited classification reliability.
+
+Event-specific medium-term results are more informative. Rights issue at T+7 reaches 75.3\% with XGBoost under the time split, and mixed-event bearish-pretrend at T+10 reaches 87.0\% with XGBoost under the time split. These rows suggest that some event mechanisms persist beyond the immediate ex-right reaction window. Nevertheless, the moderate sample sizes and optimized thresholds require cautious interpretation. The medium-term evidence supports selective prediction but does not justify a universal medium-term model.
+
+\section{Model-Level Discussion}
+
+The final matrix shows that model performance depends strongly on horizon, event group, and split strategy. Logistic Regression is not merely a weak baseline; it is competitive in several time-split settings, especially when the event-return relationship is close to linear. Random Forest often performs well in random-split subset experiments and can exploit nonlinear feature interactions, but its advantage is less stable under time splits. LightGBM achieves the strongest random-split all-event performance and several strong subset results, suggesting high sample separability, but it does not consistently dominate future-period evaluation. XGBoost remains central to the framework because it performs well in selected regimes, produces strong probability-ranking results at medium horizons, and is suitable for interpreting nonlinear event-feature interactions, yet the final results do not support a claim that XGBoost is universally superior.
+
+\section{Research Interpretation}
+
+The empirical results support the selective prediction framing of the thesis. All-event prediction is noisy because corporate actions have heterogeneous economic meanings and because market context changes the direction and magnitude of reaction. Cash dividends, rights issues, mixed events, and bearish-pretrend regimes do not behave as interchangeable samples from a single distribution. A pooled model averages across these mechanisms and therefore loses discriminative power.
+
+The contrast between time split and random split is one of the most important empirical findings. Random-split results show that the engineered features can separate many event subsets very well, but time-split results show that this separability does not always transfer to future periods. The appropriate conclusion is therefore conservative: the framework identifies promising high-signal zones and provides a basis for selective prediction, but high random-split accuracies should be reported with split type, test size, and threshold-selection caveats.
+
+Overall, the evidence indicates that corporate-action reaction prediction in the Vietnamese market is feasible only in a selective sense. The system should not be interpreted as a universal stock direction predictor. Its practical value lies in detecting event-market regimes where the historical evidence supports a prediction and abstaining from low-signal regimes where the evidence is weak.

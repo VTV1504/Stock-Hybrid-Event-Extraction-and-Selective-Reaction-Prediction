@@ -1,0 +1,96 @@
+﻿\chapter{Introduction}
+
+\section{Background}
+
+The Vietnamese stock market has experienced substantial growth over the past two decades, with the Ho Chi Minh City Stock Exchange (HOSE) and Hanoi Stock Exchange (HNX) now comprising over 2,500 listed companies. As institutional participation increases and foreign investment expands, the need for sophisticated analytical frameworks to understand market dynamics becomes increasingly critical.
+
+Corporate actions---including cash dividends, stock dividends, rights issues, and share issuances---represent material events that convey information about company financial health, capital structure decisions, and shareholder distributions. These events are typically announced through financial news channels, company disclosures, and financial portals. However, this information is frequently embedded in unstructured natural language text, making systematic extraction and quantitative analysis challenging.
+
+Stock price reactions to corporate actions depend on multiple factors: the intrinsic economic content of the event, the company's historical performance, market conditions, and investor sentiment. The efficient market hypothesis suggests that prices should instantly reflect the information content of events \cite{fama1970efficient}; however, empirical evidence from event studies demonstrates that prices often exhibit measurable abnormal returns around event dates, particularly when considering event-specific and market-regime contexts \cite{mackinlay1997event,brown1985daily}.
+
+Financial news mining and event extraction from unstructured text have emerged as active research areas. Recent advances in large language models (LLMs) enable more flexible and context-aware information extraction compared to rule-based approaches \cite{brown2020language,vaswani2017attention}. However, most prior work in this domain focuses on developed markets with abundant historical data and standardized reporting. The Vietnamese financial market, while growing, presents distinct challenges: smaller sample sizes for individual event types, limited historical depth, and language-specific nuances in corporate action terminology \cite{dao2017exdividend}.
+
+\section{Problem Statement}
+
+Despite the significance of corporate actions in financial markets, systematic event-based prediction for Vietnamese stocks faces several interconnected challenges. Corporate action announcements in Vietnamese financial news are embedded in free-form text, often with inconsistent formatting and terminology across news sources, a heterogeneity that complicates automated extraction. Further, critical event details such as ticker symbols, event types, dates, and dividend amounts may be scattered across multiple sentences or articles, with no standardized schema existing for Vietnamese corporate action reporting.
+
+Different corporate actions---including cash dividends, stock dividends, and rights issues---have distinct economic mechanisms and expected market reactions. A single pooled prediction model that treats all events identically will necessarily conflate distinct causal structures and fail to capture event-specific dynamics. The market context, characterized by recent price trends and overall market sentiment, modulates price reaction magnitude and direction. Pre-event bullish or bearish market conditions may amplify or suppress event reactions, a phenomenon inadequately captured by single-regime models.
+
+Universal stock prediction systems claiming high accuracy across all events are intrinsically limited by market randomness and the fundamental unpredictability of future prices. However, conditional prediction within specific event-market subsets may exhibit higher signal concentration. Distinguishing genuine predictive signals from random noise or overfitting requires careful dataset construction, leakage prevention, walk-forward validation, and honest reporting of subset sample sizes. These challenges motivate a selective prediction approach rather than a universal one.
+
+The core insight underlying this thesis is that corporate-action stock price prediction should be \emph{selective} rather than universal. Rather than attempting to predict reactions for all events uniformly, we systematically identify high-signal event-market combinations and develop targeted models for those subsets, explicitly acknowledging the limitations of other combinations.
+
+\section{Research Objectives}
+
+This thesis pursues five interconnected research objectives. The first objective is to develop a hybrid event extraction pipeline combining rule-based patterns and LLM-assisted extraction to identify corporate actions from Vietnamese financial news, including extraction of ticker symbols, event types, dates, and relevant financial parameters. The second objective is to build a comprehensive, validated dataset of corporate action events with corresponding price data, abnormal returns computed using market-model estimation, and quality-control checks to ensure data integrity.
+
+The third objective is to develop a selective prediction framework that partitions the event space into subsets by event type and market regime, training specialized models only for subsets with sufficient sample sizes and detected signal concentration. The fourth objective is to quantify abnormal returns, cumulative abnormal returns, volume effects, and reaction patterns by event type and market regime to characterize the economic phenomena driving predictions. Finally, the fifth objective is to rigorously validate candidate high-signal event-market subsets through bootstrap confidence intervals, yearly stability checks, and transparent sample-size reporting to identify truly robust predictive zones.
+
+\section{Research Questions}
+
+This thesis addresses the following research questions:
+
+
+
+\textbf{RQ1:} Can a hybrid extraction methodology reliably extract corporate actions from Vietnamese financial news while maintaining acceptable quality and completeness?
+    
+
+\textbf{RQ2:} Do distinct event types (cash dividend, stock dividend, rights issue, mixed event) exhibit heterogeneous stock price reactions and varying predictability?
+    
+
+\textbf{RQ3:} Do market regimes (bullish pretrend, bearish pretrend) systematically modulate the magnitude and direction of price reactions to corporate actions?
+    
+
+\textbf{RQ4:} Can selective prediction---applied only to high-signal event-market subsets---achieve substantially higher accuracy than pooled prediction across all events?
+    
+
+\textbf{RQ5:} Which specific event-market combinations constitute validated high-signal zones suitable for reliable abnormal-return prediction?
+
+
+\section{Contributions}
+
+The thesis makes the following research contributions:
+
+
+
+\textbf{Methodological:} A complete event-driven framework for Vietnamese corporate actions combining LLM-assisted extraction, abnormal-return labeling, feature engineering, and selective prediction with transparent validation protocols.
+    
+
+\textbf{Empirical:} Demonstration that predictive accuracy varies dramatically across event types and market regimes, establishing empirical evidence for selective-prediction superiority over universal prediction in this domain.
+    
+
+\textbf{Practical:} Identification of high-signal zones (rights issues at 91.7\% accuracy, cash dividends at 86.4\%) within the Vietnamese corporate-action space, along with honest reporting of sample sizes and limitations.
+    
+
+\textbf{Theoretical:} Support for event-driven market efficiency hypothesis refined by market regime: financial markets may be efficient with respect to all corporate actions universally, but exhibit exploitable inefficiencies within specific event-regime combinations.
+    
+
+\textbf{Negative Results:} Clear documentation that all-event pooled prediction remains noisy (56.2\% accuracy) and that some event-regime combinations lack sufficient data for reliable modeling, establishing realistic performance boundaries.
+
+
+\section{Thesis Organization}
+
+This thesis is organized as follows:
+
+
+
+\textbf{Chapter 2} (Theoretical Background) reviews event study theory, corporate action economics, financial information extraction, large language models, machine learning classification, and selective prediction framework theory.
+    
+
+\textbf{Chapter 3} (Research Methodology) describes the research design, data collection procedures, event extraction methodology, price data collection, dataset construction, experimental design, and evaluation metrics.
+    
+
+\textbf{Chapter 4} (Proposed Framework) presents detailed technical specifications of each pipeline component: event collection and extraction, price data and event window construction, feature engineering, label construction, XGBoost prediction, selective prediction layer, and reaction analysis.
+    
+
+\textbf{Chapter 5} (Experimental Setup) documents the hardware environment, dataset statistics with actual numbers, event categories, feature groups, label construction procedures, model configurations, and evaluation protocols.
+    
+
+\textbf{Chapter 6} (Results and Discussion) reports actual validated results for all-event prediction, event-type specific predictions, market-regime specific predictions, selective prediction performance, reaction analysis, feature importance, and comprehensive discussion of findings.
+    
+
+\textbf{Chapter 7} (Conclusion) summarizes contributions, acknowledges limitations (particularly regarding subset sample sizes), and outlines future research directions.
+    
+
+\textbf{Appendices} provide event schema specifications, feature list documentation, dataset statistics, hyperparameter details, and supplementary experimental results.
+

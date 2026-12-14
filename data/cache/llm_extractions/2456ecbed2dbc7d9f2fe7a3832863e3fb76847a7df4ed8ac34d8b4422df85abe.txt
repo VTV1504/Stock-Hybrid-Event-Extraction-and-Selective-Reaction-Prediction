@@ -1,0 +1,54 @@
+{
+  "events": [
+    {
+      "ticker": "TCX",
+      "exchange": null,
+      "company_name": "CTCP Chứng khoán Kỹ thương",
+      "event_type": "cash_dividend",
+      "event_description": "Trả cổ tức năm 2024 bằng tiền mặt",
+      "announcement_date": "2024-04-08",
+      "record_date": "2024-04-08",
+      "payment_date": "2026-05-08",
+      "cash_dividend_rate": "5.00%",
+      "cash_dividend_per_share": "500",
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "TCX",
+      "exchange": null,
+      "company_name": "CTCP Chứng khoán Kỹ thương",
+      "event_type": "stock_dividend",
+      "event_description": "Phát hành cổ phiếu trả cổ tức năm 2024",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": "20.00%",
+      "rights_ratio": "5:1",
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "TCX",
+      "exchange": null,
+      "company_name": "CTCP Chứng khoán Kỹ thương",
+      "event_type": "public_offering",
+      "event_description": "Phát hành cổ phiếu theo chương trình ESOP",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": "10000",
+      "confidence": 1.0
+    }
+  ]
+}

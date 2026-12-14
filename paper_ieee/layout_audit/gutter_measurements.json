@@ -1,0 +1,127 @@
+{
+  "before": {
+    "panel_and_body_word_projection": {
+      "left_witness": {
+        "xMin": 279.112961,
+        "yMin": 186.663505,
+        "xMax": 297.460671,
+        "yMax": 195.06566,
+        "text": "2026"
+      },
+      "right_witness": {
+        "xMin": 303.615,
+        "yMin": 335.543357,
+        "xMax": 318.000994,
+        "yMax": 344.449922,
+        "text": "and"
+      },
+      "gap_bp": 6.154329000000018,
+      "gap_inches": 0.08547679166666693
+    },
+    "body_word_projection": {
+      "left_witness": {
+        "xMin": 277.273526,
+        "yMin": 479.603357,
+        "xMax": 291.65952,
+        "yMax": 488.509922,
+        "text": "and"
+      },
+      "right_witness": {
+        "xMin": 303.615,
+        "yMin": 335.543357,
+        "xMax": 318.000994,
+        "yMax": 344.449922,
+        "text": "and"
+      },
+      "gap_bp": 11.955480000000023,
+      "gap_inches": 0.16604833333333366
+    },
+    "raster_blank_pixels_300dpi": 0,
+    "raster_gap_inches": 0.0,
+    "raster_threshold": 180,
+    "excluded_spanning_caption_y_bp": [
+      210,
+      245
+    ]
+  },
+  "after": {
+    "panel_and_body_word_projection": {
+      "left_witness": {
+        "xMin": 273.616961,
+        "yMin": 186.663505,
+        "xMax": 291.964671,
+        "yMax": 195.06566,
+        "text": "2026"
+      },
+      "right_witness": {
+        "xMin": 303.243403,
+        "yMin": 91.647474,
+        "xMax": 314.710722,
+        "yMax": 100.049629,
+        "text": "0.6"
+      },
+      "gap_bp": 11.27873199999999,
+      "gap_inches": 0.15664905555555542
+    },
+    "body_word_projection": {
+      "left_witness": {
+        "xMin": 277.273526,
+        "yMin": 479.603357,
+        "xMax": 291.65952,
+        "yMax": 488.509922,
+        "text": "and"
+      },
+      "right_witness": {
+        "xMin": 303.615,
+        "yMin": 335.543357,
+        "xMax": 318.000994,
+        "yMax": 344.449922,
+        "text": "and"
+      },
+      "gap_bp": 11.955480000000023,
+      "gap_inches": 0.16604833333333366
+    },
+    "raster_blank_pixels_300dpi": 47,
+    "raster_gap_inches": 0.15666666666666668,
+    "raster_threshold": 180,
+    "excluded_spanning_caption_y_bp": [
+      210,
+      245
+    ]
+  },
+  "tables": [
+    {
+      "table": 1,
+      "width_tex_pt": 268.05544,
+      "available_tex_pt": 516.0
+    },
+    {
+      "table": 2,
+      "width_tex_pt": 154.69347,
+      "available_tex_pt": 252.0
+    },
+    {
+      "table": 3,
+      "width_tex_pt": 147.95175,
+      "available_tex_pt": 252.0
+    },
+    {
+      "table": 4,
+      "width_tex_pt": 161.99962,
+      "available_tex_pt": 252.0
+    }
+  ],
+  "template_dimensions": "AUDIT-DIMS column=252.0pt;sep=12.0pt;text=516.0pt",
+  "build_directory": "layout_audit\\build-9_a1q61_",
+  "before_pdf_sha256": "c379f844649a19a4d50cc32e7ee1ff979844cec93e7b3c395978c3a2043a453a",
+  "after_pdf_sha256": "89f96391554d34e35e9bfec86da597e61e5b7166196932438838b26b5faaf689",
+  "figure4_sha256": "021d5658e0c486d3b9ce9276287f8aa4110fd27f5cb99aa280ab14dadcd690d5",
+  "source_change_limited_to_figure4_placement": true,
+  "word_counts_unchanged_each_page": true,
+  "pdf_express_certified": false,
+  "underfull_notices": [
+    "Underfull \\hbox (badness 3769) in paragraph at lines 132--133",
+    "Underfull \\vbox (badness 10000) has occurred while \\output is active []",
+    "Underfull \\vbox (badness 3514) has occurred while \\output is active []"
+  ]
+}

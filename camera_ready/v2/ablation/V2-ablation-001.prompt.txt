@@ -1,0 +1,50 @@
+Bạn là bộ trích xuất dữ liệu sự kiện tài chính từ tin tức tiếng Việt.
+Chỉ trả về JSON hợp lệ. Không markdown. Không giải thích. Không thêm text ngoài JSON.
+
+Sự kiện cần nhận diện: cổ tức tiền mặt, cổ tức cổ phiếu, cổ tức hỗn hợp, quyền mua, chào bán/phát hành thêm cho cổ đông hiện hữu.
+Nếu bài có nhiều mã cổ phiếu, trả nhiều phần tử trong mảng events.
+Nếu không có sự kiện phù hợp, trả đúng: {"events": []}
+Không dự đoán giá cổ phiếu. Không phân tích cảm xúc.
+Chỉ lấy thông tin tường minh; không chắc thì điền null và giảm confidence.
+Mỗi event phải có ticker nếu văn bản có mã cổ phiếu. Nếu không xác định được ticker cho event thì không trả event đó, hoặc chỉ trả với confidence rất thấp.
+
+event_type chỉ được là: cash_dividend, stock_dividend, mixed_dividend, rights_issue, public_offering, unknown.
+Ngày dùng YYYY-MM-DD hoặc null. 25% -> 0.25. 2.500 đồng/cp -> 2500.
+
+Schema bắt buộc:
+{
+  "events": [
+    {
+      "ticker": null,
+      "exchange": null,
+      "company_name": null,
+      "event_type": "unknown",
+      "event_description": null,
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": null,
+      "cash_dividend_per_share": null,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 0.0
+    }
+  ]
+}
+
+Tiêu đề: Chứng khoán Bảo Việt chốt quyền cổ tức năm 2021 bằng tiền tỷ lệ 8%
+URL nguồn: https://cafef.vn/chung-khoan-bao-viet-chot-quyen-co-tuc-nam-2021-bang-tien-ty-le-8-20220926110642146.chn
+
+Văn bản:
+Chứng khoán Bảo Việt chốt quyền cổ tức năm 2021 bằng tiền tỷ lệ 8%
+5/10 là ngày đăng ký cuối cùng nhận cổ tức bằng tiền mặt năm 2021. Với 72,2 triệu cổ phiếu đang lưu hành, đơn vị dự chi 57,8 tỷ đồng để thanh toán cổ tức cho cổ đông vào ngày 20/10.
+Chứng khoán Bảo Việt (HNX:BVS) công bố ngày 5/10 là ngày đăng ký cuối cùng nhận cổ tức bằng tiền mặt năm 2021. Tỷ lệ thực hiện 8%, tương đương 800 đồng/cp. Với 72,2 triệu cổ phiếu đang lưu hành, đơn vị dự chi 57,8 tỷ đồng để thanh toán cổ tức cho cổ đông vào ngày 20/10.
+Cổ phiếu BVS kết phiên 22/9 tại 20.100 đồng/cp, tương đương giảm 55% so với mức đỉnh 44.700 đồng/cp cuối tháng 11 năm ngoái.
+Thị giá cổ phiếu BVS. Ảnh: TradingView.
+Theo BCTC quý II năm nay, Chứng khoán Bảo Việt ghi nhận doanh thu hoạt động giảm 32% so với cùng kỳ, xuống mức 234,5 tỷ đồng, chủ yếu do doanh thu môi giới, tự doanh sụt giảm.
+Cụ thể, lãi từ các tài sản tài chính qua lãi/lỗ (FVTPL) giảm sâu 65% xuống còn hơn 26 tỷ đồng. Trong khi đó lỗ tài sản tài chính FVTPL tăng 268% lên hơn 78 tỷ đồng. Theo đó, tự doanh Chứng khoán Bảo Việt lỗ gần 54 tỷ đồng. Lãi từ các khoản cho vay và phải thu cũng giảm 4%, đạt mức gần 106 tỷ đồng.
+Với sự sụt giảm về thanh khoản trên thị trường, doanh thu mảng môi giới chứng khoản giảm 41,3% xuống còn 80,2 tỷ đồng. Nguồn thu từ hoạt động bảo lãnh, đại lý phát hành chứng khoản giảm 70% còn hơn 2,5 tỷ đồng.
+Kết quả, Chứng khoán Bảo Việt báo lãi sau thuế sụt giảm 83% xuống gần 15,5 tỷ đồng. Kết quả này phản ánh bối cảnh thị trường đi xuống rõ rệt cả về điểm số và thanh khoản trong quý II. Lũy kế nửa đầu năm, Chứng khoán Bảo Việt ghi nhận tổng doanh thu hoạt động 484 tỷ đồng, giảm 13% so cùng kỳ. Đồng thời, lãi sau thuế giảm 58% còn 64 tỷ đồng.
+Source publication date: 2022-09-26

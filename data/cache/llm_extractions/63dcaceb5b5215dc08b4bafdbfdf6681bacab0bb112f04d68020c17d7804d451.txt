@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "DBC",
+      "exchange": "HoSE",
+      "company_name": "Tập đoàn Dabaco Việt Nam",
+      "event_type": "mixed_dividend",
+      "event_description": "Trả cổ tức tổng tỷ lệ 15%, trong đó 3% bằng tiền và 12% bằng cổ phiếu.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": 3.00,
+      "cash_dividend_per_share": 300,
+      "stock_dividend_rate": 12.00,
+      "rights_ratio": "100:12",
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

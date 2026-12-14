@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "SAB",
+      "exchange": "HoSE",
+      "company_name": "Tổng Công ty Cổ phần Bia - Rượu - Nước giải khát Sài Gòn (Sabeco)",
+      "event_type": "cash_dividend",
+      "event_description": "Chốt danh sách cổ đông để trả cổ tức năm 2025 còn lại bằng tiền mặt.",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": "2026-08-28",
+      "cash_dividend_rate": "30%",
+      "cash_dividend_per_share": 3000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

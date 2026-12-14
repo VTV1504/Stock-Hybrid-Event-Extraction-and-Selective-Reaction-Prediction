@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "ticker": "PEQ",
+      "exchange": "UpCOM",
+      "company_name": "CTCP Thiết bị Xăng dầu Petrolimex",
+      "event_type": "cash_dividend",
+      "event_description": "Thông báo ngày đăng ký cuối cùng để chốt danh sách cổ đông thực hiện chi trả cổ tức bằng tiền mặt.",
+      "announcement_date": null,
+      "ex_right_date": "2026-05-08",
+      "record_date": "2026-05-11",
+      "payment_date": "2026-05-28",
+      "cash_dividend_rate": 0.20,
+      "cash_dividend_per_share": 2000,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}

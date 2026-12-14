@@ -1,0 +1,2 @@
+model,candidate_id,fold,score
+majority_class,majority,fixed_or_no_fold,

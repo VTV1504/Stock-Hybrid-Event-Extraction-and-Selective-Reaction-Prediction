@@ -1,0 +1,38 @@
+{
+  "events": [
+    {
+      "ticker": "VSH",
+      "exchange": "HoSE",
+      "company_name": "CTCP Thuỷ điện Vĩnh Sơn - Sông Hinh",
+      "event_type": "cash_dividend",
+      "event_description": "Thông báo chia cổ tức đợt 4 năm 2025 với tỷ lệ 5%",
+      "announcement_date": null,
+      "ex_right_date": "2026-05-14",
+      "record_date": "2026-05-14",
+      "payment_date": "2026-05-29",
+      "cash_dividend_rate": 0.05,
+      "cash_dividend_per_share": 500,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    },
+    {
+      "ticker": "VSH",
+      "exchange": "HoSE",
+      "company_name": "CTCP Thuỷ điện Vĩnh Sơn - Sông Hinh",
+      "event_type": "cash_dividend",
+      "event_description": "Kế hoạch chi trả cổ tức bằng tiền mặt tại Đại hội đồng cổ đông thường niên 2026 với tỷ lệ 35%",
+      "announcement_date": null,
+      "ex_right_date": null,
+      "record_date": null,
+      "payment_date": null,
+      "cash_dividend_rate": 0.35,
+      "cash_dividend_per_share": 3500,
+      "stock_dividend_rate": null,
+      "rights_ratio": null,
+      "issue_price": null,
+      "confidence": 1.0
+    }
+  ]
+}
